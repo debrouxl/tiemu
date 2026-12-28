@@ -177,9 +177,7 @@ static void set_window(int full_redraw)
 		pixmap = cairo_image_surface_create(CAIRO_FORMAT_RGB24, wr.w, wr.h);
 		if(cairo_surface_status(pixmap) != CAIRO_STATUS_SUCCESS)
 		{
-			gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
-			tiemu_error(0, s);
-			g_free(s);
+			tiemu_err(0, _("Unable to create the image of the calculator."));
 			return;
 		}
 	}
@@ -477,8 +475,8 @@ int hid_init(void)
 	// Load kbd keymap
 	if(keymap_load(options.keys_file) == -1)
 	{
-		gchar *s = g_strdup_printf("unable to load this keymap: <%s>\n", options.keys_file);
-		tiemu_error(0, s);
+		gchar *s = g_strdup_printf(_("Unable to load this keymap: %s"), options.keys_file);
+		tiemu_err(0, s);
 		g_free(s);
 		return -1;
 	}
@@ -489,10 +487,17 @@ int hid_init(void)
 	// Load skin (2 parts)
 	if(skin_load(&skin_infos, options.skin_file) == -1) 
 	{
-		gchar *s = g_strdup_printf("unable to load this skin: <%s>\n", options.skin_file);
-		tiemu_error(0, s);
+		gchar *s = g_strdup_printf(_("Unable to load this skin: %s"), options.skin_file);
+		tiemu_err(0, s);
 		g_free(s);
-		return -1;
+
+		// try the default skin
+		g_free(options.skin_file);
+		options.skin_file = g_strdup("");
+		match_skin(tihw.calc_type);
+
+		if(skin_load(&skin_infos, options.skin_file) == -1)
+			return -1;
 	}
   
 	// Set skin keymap depending on calculator type
@@ -509,9 +514,7 @@ int hid_init(void)
 			break;
 		default:
 		{
-			gchar *s = g_strdup_printf("no skin found for this calc\n");
-			tiemu_error(0, s);
-			g_free(s);
+			tiemu_err(0, _("No skin found for this calculator."));
 			return -1;
 		}
 	}
@@ -528,9 +531,7 @@ int hid_init(void)
 	lcd_mem = gdk_pixbuf_new(GDK_COLORSPACE_RGB, FALSE, 8, LCDMEM_W, LCDMEM_H);
 	if(lcd_mem == NULL)
 	{
-		gchar *s = g_strdup_printf("unable to create LCD pixbuf.\n");
-		tiemu_error(0, s);
-		g_free(s);
+		tiemu_err(0, _("Unable to create the image of the screen."));
 		return -1;
 	}
 
@@ -551,9 +552,7 @@ int hid_init(void)
 	pixmap = cairo_image_surface_create(CAIRO_FORMAT_RGB24, wr.w, wr.h);
 	if(cairo_surface_status(pixmap) != CAIRO_STATUS_SUCCESS)
 	{
-		gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
-		tiemu_error(0, s);
-		g_free(s);
+		tiemu_err(0, _("Unable to create the image of the calculator."));
 		return -1;
 	}
 

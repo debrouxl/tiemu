@@ -305,8 +305,7 @@ int main(int argc, char **argv)
 		handle_error();
 		if(err)	return -1;
 
-		err = hid_init();
-		handle_error();
+		err = hid_init();	// shows its errors itself
 		if(err)	return -1;
 
 		/*
