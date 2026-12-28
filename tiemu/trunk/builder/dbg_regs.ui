@@ -436,7 +436,6 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	    </object>
 	    <packing>
 	      <property name="left_attach">12</property>
@@ -465,7 +464,6 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	    </object>
 	    <packing>
 	      <property name="left_attach">13</property>
@@ -494,7 +492,6 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	    </object>
 	    <packing>
 	      <property name="left_attach">14</property>
@@ -523,7 +520,6 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	    </object>
 	    <packing>
 	      <property name="left_attach">15</property>
@@ -552,7 +548,6 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	    </object>
 	    <packing>
 	      <property name="left_attach">16</property>
