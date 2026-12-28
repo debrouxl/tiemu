@@ -30,6 +30,7 @@
 #include "struct.h"
 #include "main_intf.h"
 #include "boxes_intf.h"
+#include "boxes_cb.h"
 #include "rubberbox.h"
 #include "utils.h"
 
@@ -151,11 +152,7 @@ button_press(GtkWidget *drawing_area, GdkEventButton *event, gpointer action)
 	  skin_infos.keys_pos[clist_row].bottom = tmp_rect.y + tmp_rect.h;
 	  skin_infos.keys_pos[clist_row].right = tmp_rect.x + tmp_rect.w;
 
-	  gtk_clist_moveto(GTK_CLIST(lookup_widget(GTK_WIDGET(list_keys_dialog), "list_keys")),
-			   (((clist_row + 1) < clist_max) ? (clist_row + 1) : 0), 0, 0.5, 0);
-
-	  gtk_clist_select_row(GTK_CLIST(lookup_widget(GTK_WIDGET(list_keys_dialog), "list_keys")),
-			       (((clist_row + 1) < clist_max) ? (clist_row + 1) : 0), 0);
+	  select_key(((clist_row + 1) < clist_max) ? (clist_row + 1) : 0);
 	}
     }
   

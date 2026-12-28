@@ -519,10 +519,11 @@ on_key_positions_activate              (GtkMenuItem     *menuitem,
   sel = gtk_tree_view_get_selection(GTK_TREE_VIEW(view));
   gtk_tree_selection_set_mode(sel, GTK_SELECTION_SINGLE);
 
-  gtk_widget_show(list_keys_dialog);
-
   g_signal_connect(G_OBJECT(sel), "changed",
 		   G_CALLBACK(on_list_keys_selection_changed), NULL);
+  select_key(0);
+
+  gtk_widget_show(list_keys_dialog);
 
   if (keys_mouse_motion == 0)
     keys_mouse_motion = g_signal_connect(drawingarea1, "motion_notify_event",

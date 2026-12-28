@@ -29,6 +29,9 @@
 extern int clist_row;
 
 void
+select_key(int row);
+
+void
 on_list_keys_selection_changed (GtkTreeSelection *sel,
 				gpointer user_data);
 

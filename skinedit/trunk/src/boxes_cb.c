@@ -58,6 +58,20 @@ int clist_row;
  * KEYS LIST
  */
 
+/* Select a key in the list and make it visible */
+void
+select_key(int row)
+{
+  GtkTreeView *view = GTK_TREE_VIEW(lookup_widget(list_keys_dialog, "list_keys"));
+  GtkTreePath *path = gtk_tree_path_new_from_indices(row, -1);
+
+  gtk_tree_view_set_cursor(view, path, NULL, FALSE);
+  gtk_tree_view_scroll_to_cell(view, path, NULL, TRUE, 0.5, 0);
+
+  gtk_tree_path_free(path);
+}
+
+
 void
 on_list_keys_selection_changed (GtkTreeSelection *sel,
 				gpointer user_data)
@@ -70,6 +84,8 @@ on_list_keys_selection_changed (GtkTreeSelection *sel,
   erase_rubberbox(drawingarea1);
 
   paths = gtk_tree_selection_get_selected_rows(sel, &model);
+  if (paths == NULL) /* nothing selected */
+    return;
 
   row = *gtk_tree_path_get_indices(g_list_nth_data(paths, 0));
 
