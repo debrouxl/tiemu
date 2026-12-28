@@ -278,13 +278,21 @@ GLADE_CB gboolean on_drawingarea1_configure_event (GtkWidget       *widget,
 	printf("on_drawingarea1_configure_event: f = %1.2f\n", factor);
 #endif
 
-	// if normal or large view then exits
-	if((factor == 1.0) || (factor == 2.0))
+	// if the size is right then exits
+	if(factor == sf)
 		return FALSE;
 
 	// set scaling factor
 	options.scale = sf = factor;
-	options.view = VIEW_CUSTOM;
+
+	if(gdk_window_get_state(gtk_widget_get_window(main_wnd)) & GDK_WINDOW_STATE_FULLSCREEN)
+		options.view = VIEW_CUSTOM;
+	else if(factor == 1.0)
+		options.view = VIEW_NORMAL;
+	else if(factor == 2.0)
+		options.view = VIEW_LARGE;
+	else
+		options.view = VIEW_CUSTOM;
 
 	// compute sizes
 	set_infos();
