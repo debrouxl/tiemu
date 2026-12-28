@@ -23,7 +23,7 @@
 #include <gtk/gtk.h>
 
 /*
-	Load a window, dialog box or menu from a file of the glade directory.
+	Load a window, dialog box or menu from a file of the builder directory.
 
 	filename: name of the file, without path
 	root:     id of the window, dialog box or menu to load

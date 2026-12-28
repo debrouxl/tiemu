@@ -219,7 +219,7 @@ gint display_main_wnd(void)
 	GtkBuilder *builder;
 	gchar *title;
 
-	builder = ui_builder_new("calc-2.glade", "calc_wnd", NULL);
+	builder = ui_builder_new("calc.ui", "calc_wnd", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

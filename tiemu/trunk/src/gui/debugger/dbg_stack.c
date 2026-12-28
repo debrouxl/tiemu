@@ -157,7 +157,7 @@ GtkWidget* dbgstack_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	builder = ui_builder_new("dbg_stack-2.glade", "dbgstack_window", NULL);
+	builder = ui_builder_new("dbg_stack.ui", "dbgstack_window", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -406,7 +406,7 @@ static GtkWidget* display_dbgstack_popup_menu(void)
 	GtkBuilder *builder;
 	GtkWidget *menu;
 
-	builder = ui_builder_new("dbg_stack-2.glade", "dbgstack_popup", NULL);
+	builder = ui_builder_new("dbg_stack.ui", "dbgstack_popup", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

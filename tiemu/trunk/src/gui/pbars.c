@@ -56,7 +56,7 @@ void create_pbar_type1(const gchar *title)
 
 	reset_counters();
 
-	builder = ui_builder_new("pbars-2.glade", "pbar1_dbox", NULL);
+	builder = ui_builder_new("pbars.ui", "pbar1_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -79,7 +79,7 @@ void create_pbar_type2(const gchar *title)
 
 	reset_counters();
 
-	builder = ui_builder_new("pbars-2.glade", "pbar2_dbox", NULL);
+	builder = ui_builder_new("pbars.ui", "pbar2_dbox", NULL);
 	if (!builder)
 		g_error("GUI loading failed !\n");
 	gtk_builder_connect_signals(builder, NULL);
@@ -101,7 +101,7 @@ void create_pbar_type3(const gchar *title)
 
 	reset_counters();
 
-	builder = ui_builder_new("pbars-2.glade", "pbar3_dbox", NULL);
+	builder = ui_builder_new("pbars.ui", "pbar3_dbox", NULL);
 	if (!builder)
 		g_error("GUI loading failed !\n");
 	gtk_builder_connect_signals(builder, NULL);
@@ -125,7 +125,7 @@ void create_pbar_type4(const gchar *title)
 
 	reset_counters();
 
-	builder = ui_builder_new("pbars-2.glade", "pbar4_dbox", NULL);
+	builder = ui_builder_new("pbars.ui", "pbar4_dbox", NULL);
 	if (!builder)
 		g_error("GUI loading failed !\n");
 	gtk_builder_connect_signals(builder, NULL);
@@ -150,7 +150,7 @@ void create_pbar_type5(const gchar *title)
 
 	reset_counters();
 
-	builder = ui_builder_new("pbars-2.glade", "pbar5_dbox", NULL);
+	builder = ui_builder_new("pbars.ui", "pbar5_dbox", NULL);
 	if (!builder)
 		g_error("GUI loading failed !\n");
 	gtk_builder_connect_signals(builder, NULL);

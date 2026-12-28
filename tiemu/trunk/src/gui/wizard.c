@@ -65,7 +65,7 @@ static gint display_msg_dbox(void)
 	GtkWidget *dbox;
 	gint result;
 
-    builder = ui_builder_new("wizard-2.glade", "msg_dbox", NULL);
+    builder = ui_builder_new("wizard.ui", "msg_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -89,7 +89,7 @@ static gint display_step1_dbox(void)
 	gint result = 0;
 	GtkWidget *dialog;
 
-    builder = ui_builder_new("wizard-2.glade", "step1_dbox", NULL);
+    builder = ui_builder_new("wizard.ui", "step1_dbox", NULL);
 	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
 	gtk_builder_connect_signals(builder, NULL);
@@ -174,7 +174,7 @@ static gint display_step3_dbox(void)
 	GtkWidget *data;
 	gint result;
 
-    builder = ui_builder_new("wizard-2.glade", "step3_dbox", NULL);
+    builder = ui_builder_new("wizard.ui", "step3_dbox", NULL);
 	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
 	gtk_builder_connect_signals(builder, NULL);
@@ -213,7 +213,7 @@ gint display_wait_dbox(void)
 	//GtkWidget *data;
 	gint result;
 
-    builder = ui_builder_new("wizard-2.glade", "wait_dbox", NULL);
+    builder = ui_builder_new("wizard.ui", "wait_dbox", NULL);
 	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
 	gtk_builder_connect_signals(builder, NULL);

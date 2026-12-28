@@ -43,7 +43,7 @@ gint display_infos_dbox()
 	gint result;
 	gchar *str;
 	
-	builder = ui_builder_new("infos-2.glade", "infos_dbox", NULL);
+	builder = ui_builder_new("infos.ui", "infos_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

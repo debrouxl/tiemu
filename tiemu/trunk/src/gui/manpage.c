@@ -65,7 +65,7 @@ gint display_manpage_dbox()
 		}
 	}
 
-	builder = ui_builder_new("manpage-2.glade", "manpage_dbox", "textbuffer1", NULL);
+	builder = ui_builder_new("manpage.ui", "manpage_dbox", "textbuffer1", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

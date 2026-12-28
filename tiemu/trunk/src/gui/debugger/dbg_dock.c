@@ -67,7 +67,7 @@ GtkWidget* dbgdock_create_window(void)
 	GtkBuilder  *builder;
 	GtkWidget *dbox;
 	
-	builder = ui_builder_new("dbg_dock-2.glade", "dbgdock_window", NULL);
+	builder = ui_builder_new("dbg_dock.ui", "dbgdock_window", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

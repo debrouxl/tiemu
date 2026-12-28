@@ -3,7 +3,7 @@
 ACLOCAL_AMFLAGS=-I m4
 
 # subdirectories to scan
-SUBDIRS = build glade help misc pedrom pixmaps po skins src
+SUBDIRS = build builder help misc pedrom pixmaps po skins src
 
 if USE_GROFF
 SUBDIRS += man
@@ -38,9 +38,9 @@ if NO_GDB
 	$(MAKE) install DESTDIR="$(DESTDIR)"
 else
 if USE_GROFF
-	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
+	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
 else
-	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
+	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
 endif
 	cd src && $(MAKE) install-without-tcl-tk DESTDIR="$(DESTDIR)"
 endif
@@ -50,9 +50,9 @@ if NO_GDB
 	$(MAKE) install DESTDIR="$(DESTDIR)"
 else
 if USE_GROFF
-	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
+	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
 else
-	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
+	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
 endif
 	cd src && $(MAKE) install-without-tcl-tk-itcl DESTDIR="$(DESTDIR)"
 endif

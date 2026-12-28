@@ -18,7 +18,7 @@ AC_CONFIG_FILES([
   Makefile
   build/Makefile
   build/mingw/Makefile
-  glade/Makefile
+  builder/Makefile
   help/Makefile
   man/Makefile
   misc/Makefile

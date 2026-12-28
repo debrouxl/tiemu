@@ -423,7 +423,7 @@ GtkWidget* dbgiop_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;	
 	
-	builder = ui_builder_new("dbg_ioports-2.glade", "dbgioports_window", NULL);
+	builder = ui_builder_new("dbg_ioports.ui", "dbgioports_window", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

@@ -138,7 +138,7 @@ gint dbgvectors_display_dbox(void)
 	GtkWidget *data;
 	gint result;
 	
-	builder = ui_builder_new("dbg_vectors-2.glade", "dbgvectors_dbox", NULL);
+	builder = ui_builder_new("dbg_vectors.ui", "dbgvectors_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

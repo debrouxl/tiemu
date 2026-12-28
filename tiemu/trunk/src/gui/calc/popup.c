@@ -636,7 +636,7 @@ GtkWidget* display_popup_menu(void)
 	gchar *s;
   
 	//menu = create_popup_menu();
-	builder = ui_builder_new("popup-2.glade", "popup_menu", "image124", "image125", "image126", NULL);
+	builder = ui_builder_new("popup.ui", "popup_menu", "image124", "image125", "image126", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

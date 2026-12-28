@@ -184,7 +184,7 @@ gint display_romversion_dbox(gboolean file_only)
     gint result;
     GtkListStore *store;
 	
-	builder = ui_builder_new("romversion-2.glade", "romversion_dbox", NULL);
+	builder = ui_builder_new("romversion.ui", "romversion_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

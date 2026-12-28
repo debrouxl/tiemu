@@ -351,7 +351,7 @@ GtkWidget* dbgcode_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;	
 	
-	builder = ui_builder_new("dbg_code-2.glade", "dbgcode_window",
+	builder = ui_builder_new("dbg_code.ui", "dbgcode_window",
 		"image312", "image313", "image314", "image315",
 		"image316", "image317", "image318", NULL);
 	if (!builder)
@@ -673,7 +673,7 @@ static GtkWidget* display_dbgcode_popup_menu(void)
 	GtkBuilder *builder2;
 	GtkWidget *menu;
 
-	builder2 = ui_builder_new("dbg_code-2.glade", "dbgcode_popup", NULL);
+	builder2 = ui_builder_new("dbg_code.ui", "dbgcode_popup", NULL);
 	if (!builder2)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder2, NULL);
@@ -1131,7 +1131,7 @@ on_font_activate                       (GtkMenuItem     *menuitem,
 	gpointer data;
 	gint result;
 	
-	builder2 = ui_builder_new("dbg_code-2.glade", "dbgcode_font", NULL);
+	builder2 = ui_builder_new("dbg_code.ui", "dbgcode_font", NULL);
 	if (!builder2)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder2, NULL);

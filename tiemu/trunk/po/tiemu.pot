@@ -392,7 +392,7 @@ msgid "User Interrupt vectors"
 msgstr ""
 
 #: src/core/type2str.c:192 src/core/type2str.c:208 src/core/type2str.c:221
-#: src/gui/debugger/dbg_bkpts.c:301 glade/dbg_cause-2.str:11
+#: src/gui/debugger/dbg_bkpts.c:301 builder/dbg_cause.str:11
 msgid "access"
 msgstr ""
 
@@ -674,7 +674,7 @@ msgid "Symbol"
 msgstr ""
 
 #: src/gui/debugger/dbg_bkpts.c:68 src/gui/romversion.c:88
-#: glade/dbg_data-2.str:22
+#: builder/dbg_data.str:22
 msgid "Type"
 msgstr ""
 
@@ -682,7 +682,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: src/gui/debugger/dbg_bkpts.c:68 glade/log_link-2.str:9
+#: src/gui/debugger/dbg_bkpts.c:68 builder/log_link.str:9
 msgid "Start"
 msgstr ""
 
@@ -690,7 +690,7 @@ msgstr ""
 msgid "End"
 msgstr ""
 
-#: src/gui/debugger/dbg_bkpts.c:68 glade/dbg_data-2.str:11
+#: src/gui/debugger/dbg_bkpts.c:68 builder/dbg_data.str:11
 msgid "Mode"
 msgstr ""
 
@@ -711,7 +711,7 @@ msgid "one-shot"
 msgstr ""
 
 #: src/gui/debugger/dbg_bkpts.c:431
-msgid "dbg_bkpts-2.glade: GUI loading failed !\n"
+msgid "dbg_bkpts.ui: GUI loading failed !\n"
 msgstr ""
 
 #: src/gui/debugger/dbg_code.c:81 src/gui/debugger/dbg_heap.c:60
@@ -771,7 +771,7 @@ msgstr ""
 msgid "Save file"
 msgstr ""
 
-#: src/gui/filesel.c:392 src/gui/filesel.c:701 glade/quicksend-2.str:9
+#: src/gui/filesel.c:392 src/gui/filesel.c:701 builder/quicksend.str:9
 msgid "Open file"
 msgstr ""
 
@@ -853,7 +853,7 @@ msgstr ""
 msgid "Initializing KDE..."
 msgstr ""
 
-#: src/gui/main.c:192 glade/device-2.str:15 glade/popup-2.str:78
+#: src/gui/main.c:192 builder/device.str:15 builder/popup.str:78
 msgid "TiEmu"
 msgstr ""
 
@@ -990,1595 +990,1595 @@ msgstr ""
 msgid "sound buffer full, dropping sample(s)"
 msgstr ""
 
-#: glade/calc-2.str:7
+#: builder/calc.str:7
 msgid "TiEmu 3"
 msgstr ""
 
-#: glade/calc-2.str:8
+#: builder/calc.str:8
 msgid "Use mouse or press a key."
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:7
+#: builder/dbg_bkpts.str:7
 msgid "Breakpoints"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:8
+#: builder/dbg_bkpts.str:8
 msgid "Add breakpoint"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:9
+#: builder/dbg_bkpts.str:9
 msgid "Remove breakpoint(s)"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:10
+#: builder/dbg_bkpts.str:10
 msgid "Disable breakpoint"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:11
+#: builder/dbg_bkpts.str:11
 msgid "Enable breakpoint"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:12
+#: builder/dbg_bkpts.str:12
 msgid "Go to breakpoint location"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:13
+#: builder/dbg_bkpts.str:13
 msgid "Double-click a row to edit breakpoint values."
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:14
+#: builder/dbg_bkpts.str:14
 msgid "Breakpoint context:"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:15
+#: builder/dbg_bkpts.str:15
 msgid "Bits"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:16
+#: builder/dbg_bkpts.str:16
 msgid "Data"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:17
+#: builder/dbg_bkpts.str:17
 msgid "Vectors"
 msgstr ""
 
-#: glade/dbg_bkpts-2.str:18
+#: builder/dbg_bkpts.str:18
 msgid "Prgm entry"
 msgstr ""
 
-#: glade/dbg_bits-2.str:7
+#: builder/dbg_bits.str:7
 msgid "Add Bit Breakpoint"
 msgstr ""
 
-#: glade/dbg_bits-2.str:8 glade/dbg_cause-2.str:8
+#: builder/dbg_bits.str:8 builder/dbg_cause.str:8
 msgid "Address:"
 msgstr ""
 
-#: glade/dbg_bits-2.str:9 glade/dbg_cause-2.str:10 glade/dbg_data-2.str:16
-#: glade/dbg_data-2.str:17 glade/dbg_data-2.str:18
+#: builder/dbg_bits.str:9 builder/dbg_cause.str:10 builder/dbg_data.str:16
+#: builder/dbg_data.str:17 builder/dbg_data.str:18
 msgid "0x000000"
 msgstr ""
 
-#: glade/dbg_bits-2.str:10
+#: builder/dbg_bits.str:10
 msgid "Checks:"
 msgstr ""
 
-#: glade/dbg_bits-2.str:11 glade/dbg_bits-2.str:20
+#: builder/dbg_bits.str:11 builder/dbg_bits.str:20
 msgid "7"
 msgstr ""
 
-#: glade/dbg_bits-2.str:12 glade/dbg_bits-2.str:21
+#: builder/dbg_bits.str:12 builder/dbg_bits.str:21
 msgid "6"
 msgstr ""
 
-#: glade/dbg_bits-2.str:13 glade/dbg_bits-2.str:22
+#: builder/dbg_bits.str:13 builder/dbg_bits.str:22
 msgid "5"
 msgstr ""
 
-#: glade/dbg_bits-2.str:14 glade/dbg_bits-2.str:23
+#: builder/dbg_bits.str:14 builder/dbg_bits.str:23
 msgid "4"
 msgstr ""
 
-#: glade/dbg_bits-2.str:15 glade/dbg_bits-2.str:24
+#: builder/dbg_bits.str:15 builder/dbg_bits.str:24
 msgid "3"
 msgstr ""
 
-#: glade/dbg_bits-2.str:16 glade/dbg_bits-2.str:25
+#: builder/dbg_bits.str:16 builder/dbg_bits.str:25
 msgid "2"
 msgstr ""
 
-#: glade/dbg_bits-2.str:17 glade/dbg_bits-2.str:26
+#: builder/dbg_bits.str:17 builder/dbg_bits.str:26
 msgid "1"
 msgstr ""
 
-#: glade/dbg_bits-2.str:18 glade/dbg_bits-2.str:27 glade/dbg_code-2.str:48
-#: glade/dbg_regs-2.str:13 glade/dbg_regs-2.str:15 glade/dbg_regs-2.str:16
-#: glade/dbg_regs-2.str:19 glade/dbg_regs-2.str:20 glade/dbg_regs-2.str:21
+#: builder/dbg_bits.str:18 builder/dbg_bits.str:27 builder/dbg_code.str:48
+#: builder/dbg_regs.str:13 builder/dbg_regs.str:15 builder/dbg_regs.str:16
+#: builder/dbg_regs.str:19 builder/dbg_regs.str:20 builder/dbg_regs.str:21
 msgid "0"
 msgstr ""
 
-#: glade/dbg_bits-2.str:19
+#: builder/dbg_bits.str:19
 msgid "States:"
 msgstr ""
 
-#: glade/dbg_cause-2.str:7
+#: builder/dbg_cause.str:7
 msgid "Breakpoint!"
 msgstr ""
 
-#: glade/dbg_cause-2.str:9 glade/dbg_cause-2.str:20
+#: builder/dbg_cause.str:9 builder/dbg_cause.str:20
 msgid "Type:"
 msgstr ""
 
-#: glade/dbg_cause-2.str:12
+#: builder/dbg_cause.str:12
 msgid "byte read"
 msgstr ""
 
-#: glade/dbg_cause-2.str:13
+#: builder/dbg_cause.str:13
 msgid "Mode:"
 msgstr ""
 
-#: glade/dbg_cause-2.str:14
+#: builder/dbg_cause.str:14
 msgid "A breakpoint has been encountered..."
 msgstr ""
 
-#: glade/dbg_cause-2.str:15
+#: builder/dbg_cause.str:15
 msgid "Target:"
 msgstr ""
 
-#: glade/dbg_cause-2.str:16
+#: builder/dbg_cause.str:16
 msgid "0x4c00"
 msgstr ""
 
-#: glade/dbg_cause-2.str:17 glade/dbg_cause-2.str:27
+#: builder/dbg_cause.str:17 builder/dbg_cause.str:27
 msgid "Id:"
 msgstr ""
 
-#: glade/dbg_cause-2.str:18 glade/dbg_cause-2.str:28
+#: builder/dbg_cause.str:18 builder/dbg_cause.str:28
 msgid "#0"
 msgstr ""
 
-#: glade/dbg_cause-2.str:19
+#: builder/dbg_cause.str:19
 msgid "Exception!"
 msgstr ""
 
-#: glade/dbg_cause-2.str:21
+#: builder/dbg_cause.str:21
 msgid "PC (pushed):"
 msgstr ""
 
-#: glade/dbg_cause-2.str:22
+#: builder/dbg_cause.str:22
 msgid "illegal instr"
 msgstr ""
 
-#: glade/dbg_cause-2.str:23 glade/dbg_mem-2.str:15
+#: builder/dbg_cause.str:23 builder/dbg_mem.str:15
 msgid "000000"
 msgstr ""
 
-#: glade/dbg_cause-2.str:24
+#: builder/dbg_cause.str:24
 msgid "0000"
 msgstr ""
 
-#: glade/dbg_cause-2.str:25
+#: builder/dbg_cause.str:25
 msgid "SR (pushed):"
 msgstr ""
 
-#: glade/dbg_cause-2.str:26
+#: builder/dbg_cause.str:26
 msgid "An exception has been encountered..."
 msgstr ""
 
-#: glade/dbg_code-2.str:7
+#: builder/dbg_code.str:7
 msgid "Disassembly"
 msgstr ""
 
-#: glade/dbg_code-2.str:8
+#: builder/dbg_code.str:8
 msgid "_Debug"
 msgstr ""
 
-#: glade/dbg_code-2.str:9
+#: builder/dbg_code.str:9
 msgid "_Run"
 msgstr ""
 
-#: glade/dbg_code-2.str:10
+#: builder/dbg_code.str:10
 msgid "Step into (single step)"
 msgstr ""
 
-#: glade/dbg_code-2.str:11
+#: builder/dbg_code.str:11
 msgid "Step _in"
 msgstr ""
 
-#: glade/dbg_code-2.str:12
+#: builder/dbg_code.str:12
 msgid "Step over (skip subroutine)"
 msgstr ""
 
-#: glade/dbg_code-2.str:13
+#: builder/dbg_code.str:13
 msgid "Step _over"
 msgstr ""
 
-#: glade/dbg_code-2.str:14
+#: builder/dbg_code.str:14
 msgid "Step out (return to caller)"
 msgstr ""
 
-#: glade/dbg_code-2.str:15
+#: builder/dbg_code.str:15
 msgid "Step ou_t"
 msgstr ""
 
-#: glade/dbg_code-2.str:16
+#: builder/dbg_code.str:16
 msgid "Run to _cursor"
 msgstr ""
 
-#: glade/dbg_code-2.str:17
+#: builder/dbg_code.str:17
 msgid "_Break"
 msgstr ""
 
-#: glade/dbg_code-2.str:18
+#: builder/dbg_code.str:18
 msgid "_Log"
 msgstr ""
 
-#: glade/dbg_code-2.str:19
+#: builder/dbg_code.str:19
 msgid "_Linkport"
 msgstr ""
 
-#: glade/dbg_code-2.str:20
+#: builder/dbg_code.str:20
 msgid "Windows"
 msgstr ""
 
-#: glade/dbg_code-2.str:21
+#: builder/dbg_code.str:21
 msgid "_Registers"
 msgstr ""
 
-#: glade/dbg_code-2.str:22
+#: builder/dbg_code.str:22
 msgid "_Breakpoints"
 msgstr ""
 
-#: glade/dbg_code-2.str:23
+#: builder/dbg_code.str:23
 msgid "_Memory"
 msgstr ""
 
-#: glade/dbg_code-2.str:24
+#: builder/dbg_code.str:24
 msgid "_PC trace"
 msgstr ""
 
-#: glade/dbg_code-2.str:25
+#: builder/dbg_code.str:25
 msgid "_Stack frame"
 msgstr ""
 
-#: glade/dbg_code-2.str:26
+#: builder/dbg_code.str:26
 msgid "_Heap (handles)"
 msgstr ""
 
-#: glade/dbg_code-2.str:27
+#: builder/dbg_code.str:27
 msgid "_I/O ports"
 msgstr ""
 
-#: glade/dbg_code-2.str:28
+#: builder/dbg_code.str:28
 msgid "Dock Mode"
 msgstr ""
 
-#: glade/dbg_code-2.str:29
+#: builder/dbg_code.str:29
 msgid "_Group windows"
 msgstr ""
 
-#: glade/dbg_code-2.str:30
+#: builder/dbg_code.str:30
 msgid "_Show all"
 msgstr ""
 
-#: glade/dbg_code-2.str:31
+#: builder/dbg_code.str:31
 msgid "_Hide all"
 msgstr ""
 
-#: glade/dbg_code-2.str:32
+#: builder/dbg_code.str:32
 msgid "M_inimize all"
 msgstr ""
 
-#: glade/dbg_code-2.str:33
+#: builder/dbg_code.str:33
 msgid "M_aximize all"
 msgstr ""
 
-#: glade/dbg_code-2.str:34
+#: builder/dbg_code.str:34
 msgid "_Restore all"
 msgstr ""
 
-#: glade/dbg_code-2.str:35
+#: builder/dbg_code.str:35
 msgid "_Quit"
 msgstr ""
 
-#: glade/dbg_code-2.str:36
+#: builder/dbg_code.str:36
 msgid "_Font"
 msgstr ""
 
-#: glade/dbg_code-2.str:37
+#: builder/dbg_code.str:37
 msgid "_State"
 msgstr ""
 
-#: glade/dbg_code-2.str:38
+#: builder/dbg_code.str:38
 msgid "S_ave"
 msgstr ""
 
-#: glade/dbg_code-2.str:39
+#: builder/dbg_code.str:39
 msgid "_Revert"
 msgstr ""
 
-#: glade/dbg_code-2.str:40
+#: builder/dbg_code.str:40
 msgid "Run (F5)"
 msgstr ""
 
-#: glade/dbg_code-2.str:41
+#: builder/dbg_code.str:41
 msgid "Single step / Step into (F7)"
 msgstr ""
 
-#: glade/dbg_code-2.str:42
+#: builder/dbg_code.str:42
 msgid "Step over (F8)"
 msgstr ""
 
-#: glade/dbg_code-2.str:43
+#: builder/dbg_code.str:43
 msgid "Step out (F9)"
 msgstr ""
 
-#: glade/dbg_code-2.str:44
+#: builder/dbg_code.str:44
 msgid "Run to cursor (F4)"
 msgstr ""
 
-#: glade/dbg_code-2.str:45
+#: builder/dbg_code.str:45
 msgid "Break (F11)"
 msgstr ""
 
-#: glade/dbg_code-2.str:46
+#: builder/dbg_code.str:46
 msgid "Toggle breakpoint (F2)"
 msgstr ""
 
-#: glade/dbg_code-2.str:47
+#: builder/dbg_code.str:47
 msgid "Cycle count:"
 msgstr ""
 
-#: glade/dbg_code-2.str:49
+#: builder/dbg_code.str:49
 msgid "00"
 msgstr ""
 
-#: glade/dbg_code-2.str:50
+#: builder/dbg_code.str:50
 msgid "Reset"
 msgstr ""
 
-#: glade/dbg_code-2.str:51
+#: builder/dbg_code.str:51
 msgid "Symbol:"
 msgstr ""
 
-#: glade/dbg_code-2.str:52
+#: builder/dbg_code.str:52
 msgid "by name"
 msgstr ""
 
-#: glade/dbg_code-2.str:53
+#: builder/dbg_code.str:53
 msgid "by addr"
 msgstr ""
 
-#: glade/dbg_code-2.str:54
+#: builder/dbg_code.str:54
 msgid "by id"
 msgstr ""
 
-#: glade/dbg_code-2.str:55 glade/dbg_mem-2.str:19
+#: builder/dbg_code.str:55 builder/dbg_mem.str:19
 msgid "Go to _address"
 msgstr ""
 
-#: glade/dbg_code-2.str:56
+#: builder/dbg_code.str:56
 msgid "Go to _PC"
 msgstr ""
 
-#: glade/dbg_code-2.str:57
+#: builder/dbg_code.str:57
 msgid "Set _breakpoint"
 msgstr ""
 
-#: glade/dbg_code-2.str:58
+#: builder/dbg_code.str:58
 msgid "Set _one shot bkpt"
 msgstr ""
 
-#: glade/dbg_code-2.str:59
+#: builder/dbg_code.str:59
 msgid "Set PC to _selection"
 msgstr ""
 
-#: glade/dbg_code-2.str:60 glade/dbg_heap-2.str:9 glade/dbg_mem-2.str:22
-#: glade/dbg_regs-2.str:10 glade/dbg_stack-2.str:12
+#: builder/dbg_code.str:60 builder/dbg_heap.str:9 builder/dbg_mem.str:22
+#: builder/dbg_regs.str:10 builder/dbg_stack.str:12
 msgid "View _memory"
 msgstr ""
 
-#: glade/dbg_code-2.str:61
+#: builder/dbg_code.str:61
 msgid "Change font"
 msgstr ""
 
-#: glade/dbg_code-2.str:62 glade/device-2.str:18
+#: builder/dbg_code.str:62 builder/device.str:18
 msgid "custom"
 msgstr ""
 
-#: glade/dbg_code-2.str:63
+#: builder/dbg_code.str:63
 msgid "default"
 msgstr ""
 
-#: glade/dbg_code-2.str:64
+#: builder/dbg_code.str:64
 msgid "Font:"
 msgstr ""
 
-#: glade/dbg_data-2.str:7
+#: builder/dbg_data.str:7
 msgid "Add Data Breakpoint"
 msgstr ""
 
-#: glade/dbg_data-2.str:8
+#: builder/dbg_data.str:8
 msgid "_Read"
 msgstr ""
 
-#: glade/dbg_data-2.str:9
+#: builder/dbg_data.str:9
 msgid "_Write"
 msgstr ""
 
-#: glade/dbg_data-2.str:10
+#: builder/dbg_data.str:10
 msgid "_Either"
 msgstr ""
 
-#: glade/dbg_data-2.str:12
+#: builder/dbg_data.str:12
 msgid "_Single"
 msgstr ""
 
-#: glade/dbg_data-2.str:13
+#: builder/dbg_data.str:13
 msgid "_Range"
 msgstr ""
 
-#: glade/dbg_data-2.str:14
+#: builder/dbg_data.str:14
 msgid "to"
 msgstr ""
 
-#: glade/dbg_data-2.str:15
+#: builder/dbg_data.str:15
 msgid "at"
 msgstr ""
 
-#: glade/dbg_data-2.str:19
+#: builder/dbg_data.str:19
 msgid "Byte"
 msgstr ""
 
-#: glade/dbg_data-2.str:20
+#: builder/dbg_data.str:20
 msgid "Word"
 msgstr ""
 
-#: glade/dbg_data-2.str:21
+#: builder/dbg_data.str:21
 msgid "Long"
 msgstr ""
 
-#: glade/dbg_entry-2.str:2
+#: builder/dbg_entry.str:2
 msgid "Set program entry breakpoint"
 msgstr ""
 
-#: glade/dbg_heap-2.str:7
+#: builder/dbg_heap.str:7
 msgid "Heap"
 msgstr ""
 
-#: glade/dbg_heap-2.str:8
+#: builder/dbg_heap.str:8
 msgid ""
 "Double click rowl to open tab in the memory window at the handle address."
 msgstr ""
 
-#: glade/dbg_ioports-2.str:7 glade/dbg_regs-2.str:7 glade/dbg_regs-2.str:28
+#: builder/dbg_ioports.str:7 builder/dbg_regs.str:7 builder/dbg_regs.str:28
 msgid "Show registers"
 msgstr ""
 
-#: glade/dbg_ioports-2.str:8
+#: builder/dbg_ioports.str:8
 msgid "I/O ports"
 msgstr ""
 
-#: glade/dbg_ioports-2.str:9 glade/dbg_regs-2.str:9
+#: builder/dbg_ioports.str:9 builder/dbg_regs.str:9
 msgid "Double-click value or item to edit."
 msgstr ""
 
-#: glade/dbg_ioports-2.str:10
+#: builder/dbg_ioports.str:10
 msgid "_Hex"
 msgstr ""
 
-#: glade/dbg_ioports-2.str:11
+#: builder/dbg_ioports.str:11
 msgid "_Dec"
 msgstr ""
 
-#: glade/dbg_mem-2.str:7
+#: builder/dbg_mem.str:7
 msgid "Memory"
 msgstr ""
 
-#: glade/dbg_mem-2.str:8
+#: builder/dbg_mem.str:8
 msgid "Add tab (F1)"
 msgstr ""
 
-#: glade/dbg_mem-2.str:9
+#: builder/dbg_mem.str:9
 msgid "Remove tab (F2)"
 msgstr ""
 
-#: glade/dbg_mem-2.str:10
+#: builder/dbg_mem.str:10
 msgid "Up (F3)"
 msgstr ""
 
-#: glade/dbg_mem-2.str:11
+#: builder/dbg_mem.str:11
 msgid "Down (F4)"
 msgstr ""
 
-#: glade/dbg_mem-2.str:12
+#: builder/dbg_mem.str:12
 msgid "Refresh tab (F5)"
 msgstr ""
 
-#: glade/dbg_mem-2.str:13
+#: builder/dbg_mem.str:13
 msgid "View memory map (F6)"
 msgstr ""
 
-#: glade/dbg_mem-2.str:14
+#: builder/dbg_mem.str:14
 msgid "Enter Address"
 msgstr ""
 
-#: glade/dbg_mem-2.str:16
+#: builder/dbg_mem.str:16
 msgid "HEX address"
 msgstr ""
 
-#: glade/dbg_mem-2.str:17
+#: builder/dbg_mem.str:17
 msgid "Find"
 msgstr ""
 
-#: glade/dbg_mem-2.str:18
+#: builder/dbg_mem.str:18
 msgid "Find _next"
 msgstr ""
 
-#: glade/dbg_mem-2.str:20
+#: builder/dbg_mem.str:20
 msgid "_Dis-assemble"
 msgstr ""
 
-#: glade/dbg_mem-2.str:21
+#: builder/dbg_mem.str:21
 msgid "Dis-assemble (indirect)"
 msgstr ""
 
-#: glade/dbg_mem-2.str:23
+#: builder/dbg_mem.str:23
 msgid "Search"
 msgstr ""
 
-#: glade/dbg_mem-2.str:24
+#: builder/dbg_mem.str:24
 msgid "Find _Next"
 msgstr ""
 
-#: glade/dbg_mem-2.str:25
+#: builder/dbg_mem.str:25
 msgid "Find:"
 msgstr ""
 
-#: glade/dbg_mem-2.str:26
+#: builder/dbg_mem.str:26
 msgid ""
 "Hexadecimal strings must have 2 chars per byte and can be with or without "
 "space: FE ED or FEED."
 msgstr ""
 
-#: glade/dbg_mem-2.str:27
+#: builder/dbg_mem.str:27
 msgid "_ASCII"
 msgstr ""
 
-#: glade/dbg_mem-2.str:28
+#: builder/dbg_mem.str:28
 msgid "_Case sensitive"
 msgstr ""
 
-#: glade/dbg_pclog-2.str:7
+#: builder/dbg_pclog.str:7
 msgid "PC trace"
 msgstr ""
 
-#: glade/dbg_pclog-2.str:8
+#: builder/dbg_pclog.str:8
 msgid "Double-click the row to disassemble."
 msgstr ""
 
-#: glade/dbg_regs-2.str:8 glade/dbg_regs-2.str:29
+#: builder/dbg_regs.str:8 builder/dbg_regs.str:29
 msgid "Registers"
 msgstr ""
 
-#: glade/dbg_regs-2.str:11
+#: builder/dbg_regs.str:11
 msgid "Status Register"
 msgstr ""
 
-#: glade/dbg_regs-2.str:12 glade/dbg_regs-2.str:72
+#: builder/dbg_regs.str:12 builder/dbg_regs.str:72
 msgid "T"
 msgstr ""
 
-#: glade/dbg_regs-2.str:14 glade/dbg_regs-2.str:73
+#: builder/dbg_regs.str:14 builder/dbg_regs.str:73
 msgid "S"
 msgstr ""
 
-#: glade/dbg_regs-2.str:17
+#: builder/dbg_regs.str:17
 msgid "I2"
 msgstr ""
 
-#: glade/dbg_regs-2.str:18
+#: builder/dbg_regs.str:18
 msgid "I1"
 msgstr ""
 
-#: glade/dbg_regs-2.str:22 glade/dbg_regs-2.str:74
+#: builder/dbg_regs.str:22 builder/dbg_regs.str:74
 msgid "X"
 msgstr ""
 
-#: glade/dbg_regs-2.str:23 glade/dbg_regs-2.str:68
+#: builder/dbg_regs.str:23 builder/dbg_regs.str:68
 msgid "N"
 msgstr ""
 
-#: glade/dbg_regs-2.str:24 glade/dbg_regs-2.str:69
+#: builder/dbg_regs.str:24 builder/dbg_regs.str:69
 msgid "Z"
 msgstr ""
 
-#: glade/dbg_regs-2.str:25 glade/dbg_regs-2.str:70
+#: builder/dbg_regs.str:25 builder/dbg_regs.str:70
 msgid "V"
 msgstr ""
 
-#: glade/dbg_regs-2.str:26 glade/dbg_regs-2.str:71
+#: builder/dbg_regs.str:26 builder/dbg_regs.str:71
 msgid "C"
 msgstr ""
 
-#: glade/dbg_regs-2.str:27
+#: builder/dbg_regs.str:27
 msgid "I0"
 msgstr ""
 
-#: glade/dbg_regs-2.str:30
+#: builder/dbg_regs.str:30
 msgid "D1="
 msgstr ""
 
-#: glade/dbg_regs-2.str:31
+#: builder/dbg_regs.str:31
 msgid "D2="
 msgstr ""
 
-#: glade/dbg_regs-2.str:32
+#: builder/dbg_regs.str:32
 msgid "D3="
 msgstr ""
 
-#: glade/dbg_regs-2.str:33
+#: builder/dbg_regs.str:33
 msgid "D4="
 msgstr ""
 
-#: glade/dbg_regs-2.str:34
+#: builder/dbg_regs.str:34
 msgid "D5="
 msgstr ""
 
-#: glade/dbg_regs-2.str:35
+#: builder/dbg_regs.str:35
 msgid "D6="
 msgstr ""
 
-#: glade/dbg_regs-2.str:36
+#: builder/dbg_regs.str:36
 msgid "D7="
 msgstr ""
 
-#: glade/dbg_regs-2.str:37
+#: builder/dbg_regs.str:37
 msgid "A0="
 msgstr ""
 
-#: glade/dbg_regs-2.str:38
+#: builder/dbg_regs.str:38
 msgid "A1="
 msgstr ""
 
-#: glade/dbg_regs-2.str:39
+#: builder/dbg_regs.str:39
 msgid "A2="
 msgstr ""
 
-#: glade/dbg_regs-2.str:40
+#: builder/dbg_regs.str:40
 msgid "A3="
 msgstr ""
 
-#: glade/dbg_regs-2.str:41
+#: builder/dbg_regs.str:41
 msgid "A4="
 msgstr ""
 
-#: glade/dbg_regs-2.str:42
+#: builder/dbg_regs.str:42
 msgid "A5="
 msgstr ""
 
-#: glade/dbg_regs-2.str:43
+#: builder/dbg_regs.str:43
 msgid "A6="
 msgstr ""
 
-#: glade/dbg_regs-2.str:44
+#: builder/dbg_regs.str:44
 msgid "A7="
 msgstr ""
 
-#: glade/dbg_regs-2.str:45 glade/dbg_regs-2.str:46 glade/dbg_regs-2.str:47
-#: glade/dbg_regs-2.str:48 glade/dbg_regs-2.str:49 glade/dbg_regs-2.str:50
-#: glade/dbg_regs-2.str:51 glade/dbg_regs-2.str:52 glade/dbg_regs-2.str:53
-#: glade/dbg_regs-2.str:54 glade/dbg_regs-2.str:55 glade/dbg_regs-2.str:56
-#: glade/dbg_regs-2.str:57 glade/dbg_regs-2.str:58 glade/dbg_regs-2.str:59
-#: glade/dbg_regs-2.str:76
+#: builder/dbg_regs.str:45 builder/dbg_regs.str:46 builder/dbg_regs.str:47
+#: builder/dbg_regs.str:48 builder/dbg_regs.str:49 builder/dbg_regs.str:50
+#: builder/dbg_regs.str:51 builder/dbg_regs.str:52 builder/dbg_regs.str:53
+#: builder/dbg_regs.str:54 builder/dbg_regs.str:55 builder/dbg_regs.str:56
+#: builder/dbg_regs.str:57 builder/dbg_regs.str:58 builder/dbg_regs.str:59
+#: builder/dbg_regs.str:76
 msgid "12345678"
 msgstr ""
 
-#: glade/dbg_regs-2.str:60
+#: builder/dbg_regs.str:60
 msgid "USP="
 msgstr ""
 
-#: glade/dbg_regs-2.str:61
+#: builder/dbg_regs.str:61
 msgid "SSP="
 msgstr ""
 
-#: glade/dbg_regs-2.str:62
+#: builder/dbg_regs.str:62
 msgid "PC="
 msgstr ""
 
-#: glade/dbg_regs-2.str:63
+#: builder/dbg_regs.str:63
 msgid "SR="
 msgstr ""
 
-#: glade/dbg_regs-2.str:64 glade/dbg_regs-2.str:65 glade/dbg_regs-2.str:66
+#: builder/dbg_regs.str:64 builder/dbg_regs.str:65 builder/dbg_regs.str:66
 msgid "123456"
 msgstr ""
 
-#: glade/dbg_regs-2.str:67
+#: builder/dbg_regs.str:67
 msgid "1234"
 msgstr ""
 
-#: glade/dbg_regs-2.str:75
+#: builder/dbg_regs.str:75
 msgid "I="
 msgstr ""
 
-#: glade/dbg_regs-2.str:77
+#: builder/dbg_regs.str:77
 msgid "D0="
 msgstr ""
 
-#: glade/dbg_stack-2.str:7
+#: builder/dbg_stack.str:7
 msgid "Stack"
 msgstr ""
 
-#: glade/dbg_stack-2.str:8
+#: builder/dbg_stack.str:8
 msgid "A7 (stack) is:"
 msgstr ""
 
-#: glade/dbg_stack-2.str:9
+#: builder/dbg_stack.str:9
 msgid "USP"
 msgstr ""
 
-#: glade/dbg_stack-2.str:10
+#: builder/dbg_stack.str:10
 msgid "A7 (stack)"
 msgstr ""
 
-#: glade/dbg_stack-2.str:11
+#: builder/dbg_stack.str:11
 msgid "A6 (frame)"
 msgstr ""
 
-#: glade/dbg_vectors-2.str:7
+#: builder/dbg_vectors.str:7
 msgid "Add Vector Breakpoint"
 msgstr ""
 
-#: glade/dboxes-2.str:7
+#: builder/dboxes.str:7
 msgid "Title"
 msgstr ""
 
-#: glade/dboxes-2.str:8
+#: builder/dboxes.str:8
 msgid "*"
 msgstr ""
 
-#: glade/dboxes-2.str:9
+#: builder/dboxes.str:9
 msgid "Name:"
 msgstr ""
 
-#: glade/device-2.str:3
+#: builder/device.str:3
 msgid "Communication Settings"
 msgstr ""
 
-#: glade/device-2.str:4
+#: builder/device.str:4
 msgid "_Auto-detect"
 msgstr ""
 
-#: glade/device-2.str:5
+#: builder/device.str:5
 msgid "Cable:"
 msgstr ""
 
-#: glade/device-2.str:6
+#: builder/device.str:6
 msgid "Port:"
 msgstr ""
 
-#: glade/device-2.str:7
+#: builder/device.str:7
 msgid "Calc:"
 msgstr ""
 
-#: glade/device-2.str:8
+#: builder/device.str:8
 msgid "Timeout:"
 msgstr ""
 
-#: glade/device-2.str:9
+#: builder/device.str:9
 msgid "Delay:"
 msgstr ""
 
-#: glade/device-2.str:10
+#: builder/device.str:10
 msgid "GrayLink"
 msgstr ""
 
-#: glade/device-2.str:11
+#: builder/device.str:11
 msgid "BlackLink"
 msgstr ""
 
-#: glade/device-2.str:12
+#: builder/device.str:12
 msgid "SilverLink"
 msgstr ""
 
-#: glade/device-2.str:13
+#: builder/device.str:13
 msgid "ParallelLink"
 msgstr ""
 
-#: glade/device-2.str:14
+#: builder/device.str:14
 msgid "VTi"
 msgstr ""
 
-#: glade/device-2.str:16
+#: builder/device.str:16
 msgid "virtual"
 msgstr ""
 
-#: glade/device-2.str:17 glade/device-2.str:23
+#: builder/device.str:17 builder/device.str:23
 msgid "null"
 msgstr ""
 
-#: glade/device-2.str:19
+#: builder/device.str:19
 msgid "#1"
 msgstr ""
 
-#: glade/device-2.str:20
+#: builder/device.str:20
 msgid "#2"
 msgstr ""
 
-#: glade/device-2.str:21
+#: builder/device.str:21
 msgid "#3"
 msgstr ""
 
-#: glade/device-2.str:22
+#: builder/device.str:22
 msgid "#4"
 msgstr ""
 
-#: glade/device-2.str:24
+#: builder/device.str:24
 msgid "TI73"
 msgstr ""
 
-#: glade/device-2.str:25
+#: builder/device.str:25
 msgid "TI82"
 msgstr ""
 
-#: glade/device-2.str:26
+#: builder/device.str:26
 msgid "TI83"
 msgstr ""
 
-#: glade/device-2.str:27
+#: builder/device.str:27
 msgid "TI83+"
 msgstr ""
 
-#: glade/device-2.str:28
+#: builder/device.str:28
 msgid "TI84+"
 msgstr ""
 
-#: glade/device-2.str:29
+#: builder/device.str:29
 msgid "TI85"
 msgstr ""
 
-#: glade/device-2.str:30
+#: builder/device.str:30
 msgid "TI86"
 msgstr ""
 
-#: glade/device-2.str:31
+#: builder/device.str:31
 msgid "TI89"
 msgstr ""
 
-#: glade/device-2.str:32
+#: builder/device.str:32
 msgid "TI89 Titanium"
 msgstr ""
 
-#: glade/device-2.str:33 glade/infos-2.str:18
+#: builder/device.str:33 builder/infos.str:18
 msgid "TI92"
 msgstr ""
 
-#: glade/device-2.str:34
+#: builder/device.str:34
 msgid "TI92+"
 msgstr ""
 
-#: glade/device-2.str:35
+#: builder/device.str:35
 msgid "V200PLT"
 msgstr ""
 
-#: glade/device-2.str:36
+#: builder/device.str:36
 msgid "Settings"
 msgstr ""
 
-#: glade/device-2.str:37
+#: builder/device.str:37
 msgid "Have a problem ? Check out the log:"
 msgstr ""
 
-#: glade/infos-2.str:7
+#: builder/infos.str:7
 msgid "Infos..."
 msgstr ""
 
-#: glade/infos-2.str:8
+#: builder/infos.str:8
 msgid "Skin version:"
 msgstr ""
 
-#: glade/infos-2.str:9
+#: builder/infos.str:9
 msgid "Skin name:"
 msgstr ""
 
-#: glade/infos-2.str:10
+#: builder/infos.str:10
 msgid "Skin author:"
 msgstr ""
 
-#: glade/infos-2.str:11
+#: builder/infos.str:11
 msgid "Version:"
 msgstr ""
 
-#: glade/infos-2.str:12
+#: builder/infos.str:12
 msgid "RAM size:"
 msgstr ""
 
-#: glade/infos-2.str:13
+#: builder/infos.str:13
 msgid "ROM size:"
 msgstr ""
 
-#: glade/infos-2.str:14
+#: builder/infos.str:14
 msgid "ROM type:"
 msgstr ""
 
-#: glade/infos-2.str:15
+#: builder/infos.str:15
 msgid "VTi/TiEmu"
 msgstr ""
 
-#: glade/infos-2.str:16
+#: builder/infos.str:16
 msgid "Default TI-92"
 msgstr ""
 
-#: glade/infos-2.str:17
+#: builder/infos.str:17
 msgid "Julien Blache"
 msgstr ""
 
-#: glade/infos-2.str:19
+#: builder/infos.str:19
 msgid "1.11"
 msgstr ""
 
-#: glade/infos-2.str:20
+#: builder/infos.str:20
 msgid "128KB"
 msgstr ""
 
-#: glade/infos-2.str:21
+#: builder/infos.str:21
 msgid "2MB"
 msgstr ""
 
-#: glade/infos-2.str:22
+#: builder/infos.str:22
 msgid "external ROM"
 msgstr ""
 
-#: glade/infos-2.str:23
+#: builder/infos.str:23
 msgid "Calc type:"
 msgstr ""
 
-#: glade/infos-2.str:24
+#: builder/infos.str:24
 msgid "Hardware:"
 msgstr ""
 
-#: glade/infos-2.str:25
+#: builder/infos.str:25
 msgid "HW1"
 msgstr ""
 
-#: glade/log_link-2.str:7
+#: builder/log_link.str:7
 msgid "Link Log"
 msgstr ""
 
-#: glade/log_link-2.str:8
+#: builder/log_link.str:8
 msgid "Save"
 msgstr ""
 
-#: glade/log_link-2.str:10
+#: builder/log_link.str:10
 msgid "Clear"
 msgstr ""
 
-#: glade/log_link-2.str:11
+#: builder/log_link.str:11
 msgid "Close"
 msgstr ""
 
-#: glade/log_link-2.str:12
+#: builder/log_link.str:12
 msgid "_Send"
 msgstr ""
 
-#: glade/log_link-2.str:13
+#: builder/log_link.str:13
 msgid "_Receive"
 msgstr ""
 
-#: glade/log_link-2.str:14
+#: builder/log_link.str:14
 msgid "Buffer size: "
 msgstr ""
 
-#: glade/log_link-2.str:15
+#: builder/log_link.str:15
 msgid "KB"
 msgstr ""
 
-#: glade/pbars-2.str:7
+#: builder/pbars.str:7
 msgid "Title 1"
 msgstr ""
 
-#: glade/pbars-2.str:8
+#: builder/pbars.str:8
 msgid "Transfer status:"
 msgstr ""
 
-#: glade/pbars-2.str:9
+#: builder/pbars.str:9
 msgid "Rate: 0.00 Kb/s"
 msgstr ""
 
-#: glade/pbars-2.str:10
+#: builder/pbars.str:10
 msgid "Title 2"
 msgstr ""
 
-#: glade/pbars-2.str:11
+#: builder/pbars.str:11
 msgid "Message."
 msgstr ""
 
-#: glade/pbars-2.str:12
+#: builder/pbars.str:12
 msgid "Title 3"
 msgstr ""
 
-#: glade/pbars-2.str:13 glade/pbars-2.str:22
+#: builder/pbars.str:13 builder/pbars.str:22
 msgid "Total transfer:"
 msgstr ""
 
-#: glade/pbars-2.str:14 glade/pbars-2.str:17 glade/pbars-2.str:23
+#: builder/pbars.str:14 builder/pbars.str:17 builder/pbars.str:23
 msgid "Current transfer:"
 msgstr ""
 
-#: glade/pbars-2.str:15 glade/pbars-2.str:20 glade/pbars-2.str:26
+#: builder/pbars.str:15 builder/pbars.str:20 builder/pbars.str:26
 msgid "Rate: 0.0 Kbytes/s"
 msgstr ""
 
-#: glade/pbars-2.str:16
+#: builder/pbars.str:16
 msgid "Title 4"
 msgstr ""
 
-#: glade/pbars-2.str:18 glade/pbars-2.str:24
+#: builder/pbars.str:18 builder/pbars.str:24
 msgid "1/1: "
 msgstr ""
 
-#: glade/pbars-2.str:19 glade/pbars-2.str:25
+#: builder/pbars.str:19 builder/pbars.str:25
 msgid "Text"
 msgstr ""
 
-#: glade/pbars-2.str:21
+#: builder/pbars.str:21
 msgid "Title 5"
 msgstr ""
 
-#: glade/popup-2.str:7
+#: builder/popup.str:7
 msgid "Welcome to TiEmu 3"
 msgstr ""
 
-#: glade/popup-2.str:8
+#: builder/popup.str:8
 msgid "TiEmu Menu"
 msgstr ""
 
-#: glade/popup-2.str:9
+#: builder/popup.str:9
 msgid ""
 "Send the selected file to the emulator. This file can be of any type "
 "(single, group, backup, FLASH app or FLASH OS)."
 msgstr ""
 
-#: glade/popup-2.str:10
+#: builder/popup.str:10
 msgid "_Send file to TiEmu..."
 msgstr ""
 
-#: glade/popup-2.str:11
+#: builder/popup.str:11
 msgid "_Debug file with TiEmu..."
 msgstr ""
 
-#: glade/popup-2.str:12
+#: builder/popup.str:12
 msgid "_Link"
 msgstr ""
 
-#: glade/popup-2.str:13
+#: builder/popup.str:13
 msgid "Do the link cable setup."
 msgstr ""
 
-#: glade/popup-2.str:14
+#: builder/popup.str:14
 msgid "_Settings..."
 msgstr ""
 
-#: glade/popup-2.str:15
+#: builder/popup.str:15
 msgid "_Quick-send..."
 msgstr ""
 
-#: glade/popup-2.str:16
+#: builder/popup.str:16
 msgid ""
 "Listen for files sent from TiEmu. Uncheck it if you are running program "
 "which use the linkport for sound."
 msgstr ""
 
-#: glade/popup-2.str:17
+#: builder/popup.str:17
 msgid "_Listen for files"
 msgstr ""
 
-#: glade/popup-2.str:18
+#: builder/popup.str:18
 msgid "_Emulate sound"
 msgstr ""
 
-#: glade/popup-2.str:19
+#: builder/popup.str:19
 msgid "Configuration"
 msgstr ""
 
-#: glade/popup-2.str:20
+#: builder/popup.str:20
 msgid "Save the actual configuration into a text file."
 msgstr ""
 
-#: glade/popup-2.str:21
+#: builder/popup.str:21
 msgid "_Save config..."
 msgstr ""
 
-#: glade/popup-2.str:22
+#: builder/popup.str:22
 msgid "Load the configuration previously saved."
 msgstr ""
 
-#: glade/popup-2.str:23
+#: builder/popup.str:23
 msgid "_Load config..."
 msgstr ""
 
-#: glade/popup-2.str:24
+#: builder/popup.str:24
 msgid "Calculator state"
 msgstr ""
 
-#: glade/popup-2.str:25
+#: builder/popup.str:25
 msgid "Reload the previously saved state."
 msgstr ""
 
-#: glade/popup-2.str:26
+#: builder/popup.str:26
 msgid "_Revert to saved state"
 msgstr ""
 
-#: glade/popup-2.str:27
+#: builder/popup.str:27
 msgid "Load the calculator state from file."
 msgstr ""
 
-#: glade/popup-2.str:28
+#: builder/popup.str:28
 msgid "_Load state image..."
 msgstr ""
 
-#: glade/popup-2.str:29
+#: builder/popup.str:29
 msgid "Save the calculator state into a file (called state image)."
 msgstr ""
 
-#: glade/popup-2.str:30
+#: builder/popup.str:30
 msgid "_Save state image..."
 msgstr ""
 
-#: glade/popup-2.str:31
+#: builder/popup.str:31
 msgid "Do a 'save state image' and exits."
 msgstr ""
 
-#: glade/popup-2.str:32
+#: builder/popup.str:32
 msgid "_Exit and save state"
 msgstr ""
 
-#: glade/popup-2.str:33
+#: builder/popup.str:33
 msgid "Go into the debugger."
 msgstr ""
 
-#: glade/popup-2.str:34
+#: builder/popup.str:34
 msgid "_Enter debugger..."
 msgstr ""
 
-#: glade/popup-2.str:35
+#: builder/popup.str:35
 msgid "Reset the calculator."
 msgstr ""
 
-#: glade/popup-2.str:36
+#: builder/popup.str:36
 msgid "_Reset calc"
 msgstr ""
 
-#: glade/popup-2.str:37
+#: builder/popup.str:37
 msgid "Load a FLASH upgrade into the FLASH memory of the calculator."
 msgstr ""
 
-#: glade/popup-2.str:38
+#: builder/popup.str:38
 msgid "_Upgrade calc"
 msgstr ""
 
-#: glade/popup-2.str:39
+#: builder/popup.str:39
 msgid "Import and/or set an image to emulate."
 msgstr ""
 
-#: glade/popup-2.str:40
+#: builder/popup.str:40
 msgid "Set R_OM (image/upgrade)"
 msgstr ""
 
-#: glade/popup-2.str:41
+#: builder/popup.str:41
 msgid "Emulator options"
 msgstr ""
 
-#: glade/popup-2.str:42
+#: builder/popup.str:42
 msgid ""
 "Run the calculator at its default speed (default) or at the maximum the "
 "computer can do."
 msgstr ""
 
-#: glade/popup-2.str:43
+#: builder/popup.str:43
 msgid "_Restrict to actual speed"
 msgstr ""
 
-#: glade/popup-2.str:44
+#: builder/popup.str:44
 msgid ""
 "Enable/disable hardware protection. Please note you will have to restart the "
 "emulator or select an image for changes to take effect."
 msgstr ""
 
-#: glade/popup-2.str:45
+#: builder/popup.str:45
 msgid "H_W protection"
 msgstr ""
 
-#: glade/popup-2.str:46
+#: builder/popup.str:46
 msgid "_High LCD update"
 msgstr ""
 
-#: glade/popup-2.str:47
+#: builder/popup.str:47
 msgid "_Med LCD update"
 msgstr ""
 
-#: glade/popup-2.str:48
+#: builder/popup.str:48
 msgid "L_ow LCD update"
 msgstr ""
 
-#: glade/popup-2.str:49
+#: builder/popup.str:49
 msgid "_Normal view (x1)"
 msgstr ""
 
-#: glade/popup-2.str:50
+#: builder/popup.str:50
 msgid "_Large view (x2)"
 msgstr ""
 
-#: glade/popup-2.str:51
+#: builder/popup.str:51
 msgid "_Full screen"
 msgstr ""
 
-#: glade/popup-2.str:52
+#: builder/popup.str:52
 msgid "_Custom view"
 msgstr ""
 
-#: glade/popup-2.str:53
+#: builder/popup.str:53
 msgid "Skin for current calc"
 msgstr ""
 
-#: glade/popup-2.str:54
+#: builder/popup.str:54
 msgid "No skin (just LCD)."
 msgstr ""
 
-#: glade/popup-2.str:55
+#: builder/popup.str:55
 msgid "_None"
 msgstr ""
 
-#: glade/popup-2.str:56
+#: builder/popup.str:56
 msgid "Returns to default skin."
 msgstr ""
 
-#: glade/popup-2.str:57
+#: builder/popup.str:57
 msgid "_Default"
 msgstr ""
 
-#: glade/popup-2.str:58
+#: builder/popup.str:58
 msgid "Choose a skin to use."
 msgstr ""
 
-#: glade/popup-2.str:59
+#: builder/popup.str:59
 msgid "_Other..."
 msgstr ""
 
-#: glade/popup-2.str:60
+#: builder/popup.str:60
 msgid "Screenshot"
 msgstr ""
 
-#: glade/popup-2.str:61
+#: builder/popup.str:61
 msgid "Do a screenshot now!"
 msgstr ""
 
-#: glade/popup-2.str:62
+#: builder/popup.str:62
 msgid "_Now!"
 msgstr ""
 
-#: glade/popup-2.str:63
+#: builder/popup.str:63
 msgid "Set options for screenshot (image, type)."
 msgstr ""
 
-#: glade/popup-2.str:64
+#: builder/popup.str:64
 msgid "_Options"
 msgstr ""
 
-#: glade/popup-2.str:65
+#: builder/popup.str:65
 msgid "_Copy to clipboard"
 msgstr ""
 
-#: glade/popup-2.str:66
+#: builder/popup.str:66
 msgid "Key Press"
 msgstr ""
 
-#: glade/popup-2.str:67
+#: builder/popup.str:67
 msgid "Setup recording"
 msgstr ""
 
-#: glade/popup-2.str:68
+#: builder/popup.str:68
 msgid "Record"
 msgstr ""
 
-#: glade/popup-2.str:69
+#: builder/popup.str:69
 msgid "Setup playing"
 msgstr ""
 
-#: glade/popup-2.str:70
+#: builder/popup.str:70
 msgid "Play"
 msgstr ""
 
-#: glade/popup-2.str:71
+#: builder/popup.str:71
 msgid "Misc"
 msgstr ""
 
-#: glade/popup-2.str:72
+#: builder/popup.str:72
 msgid "Open the TiEmu user's manual in a browser."
 msgstr ""
 
-#: glade/popup-2.str:73
+#: builder/popup.str:73
 msgid "_User's Manual"
 msgstr ""
 
-#: glade/popup-2.str:74
+#: builder/popup.str:74
 msgid "Open the Linux manpage (applicable to Windows, too)."
 msgstr ""
 
-#: glade/popup-2.str:75
+#: builder/popup.str:75
 msgid "_Manpage"
 msgstr ""
 
-#: glade/popup-2.str:76
+#: builder/popup.str:76
 msgid "_Bookmarks"
 msgstr ""
 
-#: glade/popup-2.str:77
+#: builder/popup.str:77
 msgid "http://lpg.ticalc.org/prj_tiemu"
 msgstr ""
 
-#: glade/popup-2.str:79
+#: builder/popup.str:79
 msgid "http://tigcc.ticalc.org"
 msgstr ""
 
-#: glade/popup-2.str:80
+#: builder/popup.str:80
 msgid "TIGCC"
 msgstr ""
 
-#: glade/popup-2.str:81
+#: builder/popup.str:81
 msgid "http://trac.godzil.net/gcc4ti"
 msgstr ""
 
-#: glade/popup-2.str:82
+#: builder/popup.str:82
 msgid "GCC4TI"
 msgstr ""
 
-#: glade/popup-2.str:83
+#: builder/popup.str:83
 msgid "http://www.tilp.info"
 msgstr ""
 
-#: glade/popup-2.str:84
+#: builder/popup.str:84
 msgid "TiLP"
 msgstr ""
 
-#: glade/popup-2.str:85
+#: builder/popup.str:85
 msgid "http://education.ti.com"
 msgstr ""
 
-#: glade/popup-2.str:86
+#: builder/popup.str:86
 msgid "TI Education"
 msgstr ""
 
-#: glade/popup-2.str:87
+#: builder/popup.str:87
 msgid "http://www.ticalc.org"
 msgstr ""
 
-#: glade/popup-2.str:88
+#: builder/popup.str:88
 msgid "ticalc.org"
 msgstr ""
 
-#: glade/popup-2.str:89
+#: builder/popup.str:89
 msgid "How to report a bug or a problem."
 msgstr ""
 
-#: glade/popup-2.str:90
+#: builder/popup.str:90
 msgid "Bu_g report"
 msgstr ""
 
-#: glade/popup-2.str:91
+#: builder/popup.str:91
 msgid "Display the log of all changes."
 msgstr ""
 
-#: glade/popup-2.str:92
+#: builder/popup.str:92
 msgid "_ChangeLog"
 msgstr ""
 
-#: glade/popup-2.str:93
+#: builder/popup.str:93
 msgid "About TiEmu..."
 msgstr ""
 
-#: glade/popup-2.str:94
+#: builder/popup.str:94
 msgid "_About..."
 msgstr ""
 
-#: glade/popup-2.str:95
+#: builder/popup.str:95
 msgid "_Infos..."
 msgstr ""
 
-#: glade/popup-2.str:96
+#: builder/popup.str:96
 msgid "Just exits."
 msgstr ""
 
-#: glade/popup-2.str:97
+#: builder/popup.str:97
 msgid "E_xit without saving state"
 msgstr ""
 
-#: glade/quicksend-2.str:7
+#: builder/quicksend.str:7
 msgid "Quick send"
 msgstr ""
 
-#: glade/quicksend-2.str:8
+#: builder/quicksend.str:8
 msgid "_enable"
 msgstr ""
 
-#: glade/romversion-2.str:7
+#: builder/romversion.str:7
 msgid "Set ROM version"
 msgstr ""
 
-#: glade/scroptions-2.str:7
+#: builder/scroptions.str:7
 msgid "Screen Options"
 msgstr ""
 
-#: glade/scroptions-2.str:8
+#: builder/scroptions.str:8
 msgid "_JPEG"
 msgstr ""
 
-#: glade/scroptions-2.str:9
+#: builder/scroptions.str:9
 msgid "_PNG"
 msgstr ""
 
-#: glade/scroptions-2.str:10
+#: builder/scroptions.str:10
 msgid "_ICO"
 msgstr ""
 
-#: glade/scroptions-2.str:11
+#: builder/scroptions.str:11
 msgid "_EPS"
 msgstr ""
 
-#: glade/scroptions-2.str:12
+#: builder/scroptions.str:12
 msgid "PD_F"
 msgstr ""
 
-#: glade/scroptions-2.str:13
+#: builder/scroptions.str:13
 msgid "_BMP"
 msgstr ""
 
-#: glade/scroptions-2.str:14
+#: builder/scroptions.str:14
 msgid "Image format:"
 msgstr ""
 
-#: glade/scroptions-2.str:15
+#: builder/scroptions.str:15
 msgid "Skips: "
 msgstr ""
 
-#: glade/scroptions-2.str:16
+#: builder/scroptions.str:16
 msgid "Number of frames to capture"
 msgstr ""
 
-#: glade/scroptions-2.str:17
+#: builder/scroptions.str:17
 msgid ""
 "Number of frames to skip between 2 captures. Beware: if you want to capture "
 "image every 4 frames, you need to set value to 3."
 msgstr ""
 
-#: glade/scroptions-2.str:18
+#: builder/scroptions.str:18
 msgid "Shots: "
 msgstr ""
 
-#: glade/scroptions-2.str:19
+#: builder/scroptions.str:19
 msgid "Burst capture:"
 msgstr ""
 
-#: glade/scroptions-2.str:20
+#: builder/scroptions.str:20
 msgid "Select folder"
 msgstr ""
 
-#: glade/scroptions-2.str:21
+#: builder/scroptions.str:21
 msgid "screenshot"
 msgstr ""
 
-#: glade/scroptions-2.str:22
+#: builder/scroptions.str:22
 msgid "-000.jpg"
 msgstr ""
 
-#: glade/scroptions-2.str:23
+#: builder/scroptions.str:23
 msgid "Folder & Filename:"
 msgstr ""
 
-#: glade/scroptions-2.str:24
+#: builder/scroptions.str:24
 msgid "Black&_White"
 msgstr ""
 
-#: glade/scroptions-2.str:25
+#: builder/scroptions.str:25
 msgid "Colo_r"
 msgstr ""
 
-#: glade/scroptions-2.str:26
+#: builder/scroptions.str:26
 msgid "_LCD only"
 msgstr ""
 
-#: glade/scroptions-2.str:27
+#: builder/scroptions.str:27
 msgid "_Calculator"
 msgstr ""
 
-#: glade/scroptions-2.str:28
+#: builder/scroptions.str:28
 msgid "Image type:"
 msgstr ""
 
-#: glade/wizard-2.str:7 glade/wizard-2.str:17 glade/wizard-2.str:25
-#: glade/wizard-2.str:27
+#: builder/wizard.str:7 builder/wizard.str:17 builder/wizard.str:25
+#: builder/wizard.str:27
 msgid "TiEmu wizard"
 msgstr ""
 
-#: glade/wizard-2.str:8
+#: builder/wizard.str:8
 msgid "Welcome to TiEmu 3, the Linux/Win32 TI emulator."
 msgstr ""
 
-#: glade/wizard-2.str:9
+#: builder/wizard.str:9
 msgid ""
 "I want to use PedRom (GPL'ed replacement OS) \n"
 "shipped with TiEmu."
 msgstr ""
 
-#: glade/wizard-2.str:11
+#: builder/wizard.str:11
 msgid ""
 "You have downloaded a FLASH upgrade on the TI\n"
 "website."
 msgstr ""
 
-#: glade/wizard-2.str:13
+#: builder/wizard.str:13
 msgid "You already have a ROM dump."
 msgstr ""
 
-#: glade/wizard-2.str:14
+#: builder/wizard.str:14
 msgid ""
 "You want to use TiLP or another dumping program \n"
 "to get a ROM dump of your calculator ROM."
 msgstr ""
 
-#: glade/wizard-2.str:16
+#: builder/wizard.str:16
 msgid ""
 "Remind you that you can not distribute your ROM dump(s). They are "
 "copyrighted by Texas Instruments."
 msgstr ""
 
-#: glade/wizard-2.str:18
+#: builder/wizard.str:18
 msgid ""
 "TiEmu is now set  up and ready for use. Some tips on how to use the emulator:"
 msgstr ""
 
-#: glade/wizard-2.str:19
+#: builder/wizard.str:19
 msgid ""
 "* You have access to a popup menu by right-clicking in the emulator's window."
 msgstr ""
 
-#: glade/wizard-2.str:20
+#: builder/wizard.str:20
 msgid "* To use keys, use mouse or keyboard"
 msgstr ""
 
-#: glade/wizard-2.str:21
+#: builder/wizard.str:21
 msgid ""
 "* To change to a different calculator or ROM version, use an item of the ROM "
 "menu."
 msgstr ""
 
-#: glade/wizard-2.str:22
+#: builder/wizard.str:22
 msgid "* You can save the emulator state and config."
 msgstr ""
 
-#: glade/wizard-2.str:23
+#: builder/wizard.str:23
 msgid ""
 "* If your calculator screen is blank, use 'Ctrl' with '+/-' for adjusting "
 "contrast."
 msgstr ""
 
-#: glade/wizard-2.str:24
+#: builder/wizard.str:24
 msgid "Click the 'Finish' button to start TiEmu."
 msgstr ""
 
-#: glade/wizard-2.str:26
+#: builder/wizard.str:26
 msgid ""
 "If you want to get a ROM dump with TiLP, you will have to download it from: "
 "<http://tilp.info>Be sure to read the user's manual!"
 msgstr ""
 
-#: glade/wizard-2.str:28
+#: builder/wizard.str:28
 msgid ""
 "The FLASH upgrade you have selected is being to be converted into a TiEmu "
 "image. Please wait..."
 msgstr ""
 
-#: glade/wizard-2.str:29
+#: builder/wizard.str:29
 msgid "Note also that the converted image will not have a boot block."
 msgstr ""

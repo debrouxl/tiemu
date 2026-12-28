@@ -190,7 +190,7 @@ GtkWidget* dbgregs_create_window(void)
 	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
 	
-	builder = ui_builder_new("dbg_regs-2.glade", "dbgregs2_window", "adjustment1", NULL);
+	builder = ui_builder_new("dbg_regs.ui", "dbgregs2_window", "adjustment1", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -525,7 +525,7 @@ static GtkWidget* display_dbgregs_popup_menu(void)
 	GtkBuilder *builder;
 	GtkWidget *menu;
 
-	builder = ui_builder_new("dbg_regs-2.glade", "dbgregs_popup", NULL);
+	builder = ui_builder_new("dbg_regs.ui", "dbgregs_popup", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

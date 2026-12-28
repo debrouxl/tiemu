@@ -200,7 +200,7 @@ gint dbgentry_display_dbox(void)
 	GtkWidget *data;
 	gint result;
 	
-	builder = ui_builder_new("dbg_entry-2.glade", "dbgentry_dbox", NULL);
+	builder = ui_builder_new("dbg_entry.ui", "dbgentry_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

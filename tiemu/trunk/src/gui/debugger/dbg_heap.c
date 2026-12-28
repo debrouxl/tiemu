@@ -139,7 +139,7 @@ GtkWidget* dbgheap_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	builder = ui_builder_new("dbg_heap-2.glade", "dbgheap_window", NULL);
+	builder = ui_builder_new("dbg_heap.ui", "dbgheap_window", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -255,7 +255,7 @@ static GtkWidget* display_dbgheap_popup_menu(void)
 	GtkBuilder *builder;
 	GtkWidget *menu;
 
-	builder = ui_builder_new("dbg_heap-2.glade", "dbgheap_popup", NULL);
+	builder = ui_builder_new("dbg_heap.ui", "dbgheap_popup", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

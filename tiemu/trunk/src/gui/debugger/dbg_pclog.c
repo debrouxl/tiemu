@@ -131,7 +131,7 @@ GtkWidget* dbgpclog_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	builder = ui_builder_new("dbg_pclog-2.glade", "dbgpclog_window", NULL);
+	builder = ui_builder_new("dbg_pclog.ui", "dbgpclog_window", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

@@ -49,7 +49,7 @@ gint dbgdata_display_dbox(gint *mode, gint *type, uint32_t *start, uint32_t *sto
 	G_CONST_RETURN gchar *sc_start, *sc_stop;
 	gchar *s_start, *s_stop;
 	
-	builder = ui_builder_new("dbg_data-2.glade", "dbgdata_dbox", NULL);
+	builder = ui_builder_new("dbg_data.ui", "dbgdata_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

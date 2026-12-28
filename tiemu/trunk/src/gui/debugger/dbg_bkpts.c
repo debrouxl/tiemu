@@ -356,7 +356,7 @@ GtkWidget* dbgbkpts_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	builder = ui_builder_new("dbg_bkpts-2.glade", "dbgbkpts_window", NULL);
+	builder = ui_builder_new("dbg_bkpts.ui", "dbgbkpts_window", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -417,9 +417,9 @@ static GtkWidget* display_dbgbkpts_popup_menu(void)
 	GtkBuilder *builder2;
 	GtkWidget *data;
   
-	builder2 = ui_builder_new("dbg_bkpts-2.glade", "dbgbkpts_popup", NULL);
+	builder2 = ui_builder_new("dbg_bkpts.ui", "dbgbkpts_popup", NULL);
 	if (!builder2)
-		g_error(_("dbg_bkpts-2.glade: GUI loading failed !\n"));
+		g_error(_("dbg_bkpts.ui: GUI loading failed !\n"));
 	gtk_builder_connect_signals(builder2, NULL);
 
 	data = ui_builder_get_widget(builder2, "dbgbkpts_popup");

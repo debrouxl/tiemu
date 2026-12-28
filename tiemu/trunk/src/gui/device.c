@@ -53,7 +53,7 @@ gint display_device_dbox()
 	gint result;
 	int err;
 
-	builder = ui_builder_new("device-2.glade", "device_dbox", "adjustment1", "adjustment2", NULL);
+	builder = ui_builder_new("device.ui", "device_dbox", "adjustment1", "adjustment2", NULL);
 	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
 	gtk_builder_connect_signals(builder, NULL);

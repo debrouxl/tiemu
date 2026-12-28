@@ -53,7 +53,7 @@ gint dbgcause1_display_dbox()
         return 0;
 	
     // load GUI
-	builder = ui_builder_new("dbg_cause-2.glade", "dbgcause1_dbox", NULL);
+	builder = ui_builder_new("dbg_cause.ui", "dbgcause1_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -136,7 +136,7 @@ gint dbgcause2_display_dbox()
         return 0;
 	
     // load GUI
-	builder = ui_builder_new("dbg_cause-2.glade", "dbgcause2_dbox", NULL);
+	builder = ui_builder_new("dbg_cause.ui", "dbgcause2_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

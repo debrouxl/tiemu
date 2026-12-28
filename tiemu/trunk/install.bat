@@ -1,6 +1,6 @@
 mkdir c:\lpg\msvc
 
-cd glade
+cd builder
 call copy.bat
 cd ..
 

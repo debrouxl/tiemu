@@ -43,7 +43,7 @@ gint dbgbits_display_dbox(uint32_t *address, uint8_t *checks, uint8_t *states)
 	gchar *str;
 	gint i;
 	
-	builder = ui_builder_new("dbg_bits-2.glade", "dbgbits_dbox", NULL);
+	builder = ui_builder_new("dbg_bits.ui", "dbgbits_dbox", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

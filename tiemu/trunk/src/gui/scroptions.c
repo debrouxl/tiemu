@@ -53,7 +53,7 @@ gint display_scroptions_dbox()
 	GtkWidget *data;
 	gint result;
 	
-	builder = ui_builder_new("scroptions-2.glade", "scroptions_dbox", "adjustment1", "adjustment2", NULL);
+	builder = ui_builder_new("scroptions.ui", "scroptions_dbox", "adjustment1", "adjustment2", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);

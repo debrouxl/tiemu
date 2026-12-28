@@ -79,8 +79,8 @@ Name: "dha_drv"; Description: "Install BlackLink/Parallel cable for NT/2k/XP"; G
 Name: "{app}\screenshots"
 
 [Files]
-; Glade files
-Source: "C:\lpg\tiemu3\glade\*.glade"; DestDir: "{app}\glade"; Flags: ignoreversion;
+; GtkBuilder files
+Source: "C:\lpg\tiemu3\builder\*.ui"; DestDir: "{app}\builder"; Flags: ignoreversion;
 
 ; Help files
 Source: "C:\lpg\tiemu3\help\*.jpg"; DestDir: "{app}\help"; Flags: ignoreversion;

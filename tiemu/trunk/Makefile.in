@@ -96,7 +96,7 @@ AM_RECURSIVE_TARGETS = $(RECURSIVE_TARGETS:-recursive=) \
 	distdir dist dist-all distcheck
 ETAGS = etags
 CTAGS = ctags
-DIST_SUBDIRS = build glade help misc pedrom pixmaps po skins src man
+DIST_SUBDIRS = build builder help misc pedrom pixmaps po skins src man
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 distdir = $(PACKAGE)-$(VERSION)
 top_distdir = $(distdir)
@@ -372,7 +372,7 @@ x_libraries = @x_libraries@
 ACLOCAL_AMFLAGS = -I m4
 
 # subdirectories to scan
-SUBDIRS = build glade help misc pedrom pixmaps po skins src \
+SUBDIRS = build builder help misc pedrom pixmaps po skins src \
 	$(am__append_1)
 dist_pkgdata_DATA = COPYING RELEASE AUTHORS LICENSES
 EXTRA_DIST = BUGS README.* TODO docs desktop sdk po/copy.bat po/TRANSLATORS install.bat
@@ -915,14 +915,14 @@ uninstall-local:
 # custom targets
 install-without-tcl-tk:
 @NO_GDB_TRUE@	$(MAKE) install DESTDIR="$(DESTDIR)"
-@NO_GDB_FALSE@@USE_GROFF_TRUE@	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
-@NO_GDB_FALSE@@USE_GROFF_FALSE@	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
+@NO_GDB_FALSE@@USE_GROFF_TRUE@	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
+@NO_GDB_FALSE@@USE_GROFF_FALSE@	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
 @NO_GDB_FALSE@	cd src && $(MAKE) install-without-tcl-tk DESTDIR="$(DESTDIR)"
 
 install-without-tcl-tk-itcl:
 @NO_GDB_TRUE@	$(MAKE) install DESTDIR="$(DESTDIR)"
-@NO_GDB_FALSE@@USE_GROFF_TRUE@	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
-@NO_GDB_FALSE@@USE_GROFF_FALSE@	$(MAKE) install SUBDIRS="build glade help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
+@NO_GDB_FALSE@@USE_GROFF_TRUE@	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins man" DESTDIR="$(DESTDIR)"
+@NO_GDB_FALSE@@USE_GROFF_FALSE@	$(MAKE) install SUBDIRS="build builder help misc pedrom pixmaps skins" DESTDIR="$(DESTDIR)"
 @NO_GDB_FALSE@	cd src && $(MAKE) install-without-tcl-tk-itcl DESTDIR="$(DESTDIR)"
 
 regsvr:

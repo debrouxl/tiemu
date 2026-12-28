@@ -51,7 +51,7 @@ GtkBuilder *ui_builder_new(const char *filename, const char *root, ...)
 	builder = gtk_builder_new();
 	gtk_builder_set_translation_domain(builder, PACKAGE);
 
-	if(!gtk_builder_add_objects_from_file(builder, tilp_paths_build_glade(filename),
+	if(!gtk_builder_add_objects_from_file(builder, tilp_paths_build_builder(filename),
 	                                      (gchar **)ids->pdata, &error))
 	{
 		g_warning("%s: %s", filename, error->message);

@@ -392,7 +392,7 @@ GtkWidget* dbgmem_create_window(void)
 	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
 	
-	builder = ui_builder_new("dbg_mem-2.glade", "dbgmem_window", NULL);
+	builder = ui_builder_new("dbg_mem.ui", "dbgmem_window", NULL);
 	if (!builder)
 		g_error("GUI loading failed !\n");
 	gtk_builder_connect_signals(builder, NULL);
@@ -689,7 +689,7 @@ static GtkWidget* display_dbgmem_popup_menu(void)
 	GtkBuilder *builder2;
 	GtkWidget *menu;
 
-	builder2 = ui_builder_new("dbg_mem-2.glade", "dbgmem_popup", NULL);
+	builder2 = ui_builder_new("dbg_mem.ui", "dbgmem_popup", NULL);
 	if (!builder2)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder2, NULL);
@@ -1060,7 +1060,7 @@ gint display_dbgmem_address(uint32_t *addr)
 	gchar *str;
 	gint ret = -1;
 	
-	builder = ui_builder_new("dbg_mem-2.glade", "dbgmem_address", NULL);
+	builder = ui_builder_new("dbg_mem.ui", "dbgmem_address", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
@@ -1278,7 +1278,7 @@ gint display_dbgmem_search(uint32_t addr)
 	gchar *str;
 	gint ret = -1;
 	
-	builder = ui_builder_new("dbg_mem-2.glade", "dbgmem_search", NULL);
+	builder = ui_builder_new("dbg_mem.ui", "dbgmem_search", NULL);
 	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
 	gtk_builder_connect_signals(builder, NULL);
