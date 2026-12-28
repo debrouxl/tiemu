@@ -606,7 +606,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label33">
+	    <widget class="GtkLabel" id="label45">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">An exception has been encountered...</property>
 	      <property name="use_underline">False</property>

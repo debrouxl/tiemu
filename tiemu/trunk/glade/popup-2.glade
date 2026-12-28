@@ -251,7 +251,7 @@
   </child>
 
   <child>
-    <widget class="GtkSeparatorMenuItem" id="separator12">
+    <widget class="GtkSeparatorMenuItem" id="separator16">
       <property name="visible">True</property>
     </widget>
   </child>

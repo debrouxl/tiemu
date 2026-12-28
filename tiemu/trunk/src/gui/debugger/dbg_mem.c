@@ -1325,7 +1325,7 @@ gint display_dbgmem_search(uint32_t addr)
     if(old_str == NULL)
          old_str = g_strdup("");
 
-	entry = glade_xml_get_widget(xml, "entry1");
+	entry = glade_xml_get_widget(xml, "entry2");
 	gtk_entry_set_text(GTK_ENTRY(entry), old_str);
 
     check1 = glade_xml_get_widget(xml, "checkbutton1");    

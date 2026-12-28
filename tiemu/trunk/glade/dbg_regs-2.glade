@@ -358,7 +358,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label10">
+	    <widget class="GtkLabel" id="label50">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -386,7 +386,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label11">
+	    <widget class="GtkLabel" id="label51">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -414,7 +414,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label12">
+	    <widget class="GtkLabel" id="label52">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">X</property>
 	      <property name="use_underline">False</property>
@@ -443,7 +443,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label13">
+	    <widget class="GtkLabel" id="label53">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">N</property>
 	      <property name="use_underline">False</property>
@@ -472,7 +472,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label14">
+	    <widget class="GtkLabel" id="label54">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Z</property>
 	      <property name="use_underline">False</property>
@@ -501,7 +501,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label15">
+	    <widget class="GtkLabel" id="label55">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">V</property>
 	      <property name="use_underline">False</property>
@@ -530,7 +530,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label16">
+	    <widget class="GtkLabel" id="label56">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">C</property>
 	      <property name="use_underline">False</property>
