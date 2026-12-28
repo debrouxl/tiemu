@@ -38,12 +38,11 @@
   <accelerator key="Escape" modifiers="0" signal="cancel"/>
 
   <child>
-    <object class="GtkCheckMenuItem" id="popup_menu_header">
+    <object class="GtkMenuItem" id="popup_menu_header">
       <property name="visible">True</property>
       <property name="tooltip_text" translatable="yes">Welcome to TiEmu 3</property>
       <property name="label" translatable="yes">TiEmu Menu</property>
       <property name="use_underline">True</property>
-      <property name="active">False</property>
       <signal name="activate" handler="on_popup_menu_header"/>
     </object>
   </child>
