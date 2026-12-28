@@ -67,7 +67,6 @@ int main (int argc, char *argv[])
 {
   int cnt;
   const char *p;
-  char arg[128];
   
 #ifdef __WIN32__
   HMODULE hModule;
@@ -137,18 +136,16 @@ int main (int argc, char *argv[])
       if (*p == '-') {
 	// argument
 	p++;
+
+	if (strexact(p, "-help") || strexact(p, "h"))
+	  help();
+	if (strexact(p, "-version") || strexact(p, "v"))
+	  exit(0);
       } else {
 	// filename
 	if(load_skin(p) == 0)
 	  skin_infos.changed = 1;
       }
-      
-      strcpy(arg, p);
-      
-      if (strexact(arg, "-help") || strexact(arg, "h"))
-	help();
-      if (strexact(arg, "-version") || strexact(arg, "v"))
-	exit(0);
     }
     
     gtk_main ();
