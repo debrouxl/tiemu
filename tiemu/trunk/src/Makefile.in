@@ -218,6 +218,7 @@ gui_OBJ = \
 	gui/splash.o							\
 	gui/support.o 							\
 	gui/tsource.o 							\
+	gui/ui_builder.o						\
 	gui/wizard.o
 
 core_gdb_DEP = \
