@@ -904,28 +904,28 @@ on_dbgmem_key_press_event              (GtkWidget       *widget,
 
     switch(event->keyval) 
 	{
-	case GDK_F1:
+	case GDK_KEY_F1:
 		dbgmem_button1_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F2:
+	case GDK_KEY_F2:
 		dbgmem_button2_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F3:
+	case GDK_KEY_F3:
 		dbgmem_button3_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F4:
+	case GDK_KEY_F4:
 		dbgmem_button4_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F5:
+	case GDK_KEY_F5:
 		dbgmem_button5_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F6:
+	case GDK_KEY_F6:
 		dbgmem_button6_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F7:
+	case GDK_KEY_F7:
 		gtk_notebook_next_page(nb);
 		return TRUE;
-	case GDK_F8:
+	case GDK_KEY_F8:
 		gtk_notebook_prev_page(nb);
 		return TRUE;
 	default:
@@ -981,7 +981,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
     switch(event->keyval) 
 	{
-    case GDK_Up:
+    case GDK_KEY_Up:
         if(row_max == -1)
             break;
 
@@ -992,7 +992,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
         return FALSE;
 
-    case GDK_Down:
+    case GDK_KEY_Down:
         if(row_max == -1)
             break;
 
@@ -1008,7 +1008,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
         
         return FALSE;
 
-    case GDK_Page_Up:
+    case GDK_KEY_Page_Up:
         if(row_max == -1)
             break;
 
@@ -1022,7 +1022,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
         return FALSE;
 
-    case GDK_Page_Down:
+    case GDK_KEY_Page_Down:
         if(row_max == -1)
             break;
 
@@ -1038,31 +1038,31 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
         return FALSE;
 
-    case GDK_n:
+    case GDK_KEY_n:
 		search_next();
 		return TRUE;
 
-    case GDK_a:
-    case GDK_A:
+    case GDK_KEY_a:
+    case GDK_KEY_A:
         if(event->state & GDK_CONTROL_MASK)
         {
             on_go_to_address2_activate((GtkMenuItem *)widget, user_data);
             return TRUE;
         }
 
-    case GDK_f:
-    case GDK_F:
+    case GDK_KEY_f:
+    case GDK_KEY_F:
         if(event->state & GDK_CONTROL_MASK)
         {
             on_find1_activate((GtkMenuItem *)widget, user_data);
             return TRUE;
         }
 
-	case GDK_plus:
+	case GDK_KEY_plus:
 		dbgmem_button1_clicked(NULL, NULL);
 		return FALSE;
 
-	case GDK_minus:
+	case GDK_KEY_minus:
 		dbgmem_button2_clicked(NULL, NULL);
 		return FALSE;
 

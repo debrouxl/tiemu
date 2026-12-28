@@ -841,7 +841,7 @@ on_treeview1_key_press_event           (GtkWidget       *widget,
     // bind our key
 	switch(event->keyval) 
 	{
-	case GDK_F1:
+	case GDK_KEY_F1:
 		str = g_strdup_printf("%i", row_idx+1);
         path = gtk_tree_path_new_from_string(str);	// restore selection
 		g_free(str);
@@ -849,48 +849,48 @@ on_treeview1_key_press_event           (GtkWidget       *widget,
 		on_set_pc_to_selection1_activate(NULL, user_data);
 		return FALSE;
 
-	case GDK_F2:
+	case GDK_KEY_F2:
 		on_set_breakpoint1_activate(NULL, NULL);
 		return FALSE;
 
-	case GDK_F3:
+	case GDK_KEY_F3:
 		on_set_tmp_bkpt1_activate(NULL, NULL);
 		return FALSE;
 	
-	case GDK_F4:
+	case GDK_KEY_F4:
 		on_run_to_cursor1_activate(NULL, NULL);
 		return FALSE;
 
-	case GDK_F5:
+	case GDK_KEY_F5:
 		on_run1_activate(NULL, NULL);
 		return FALSE;
 
-	case GDK_F6:
+	case GDK_KEY_F6:
 		on_set_pc_to_selection1_activate(NULL, user_data);
 		return FALSE;
 
-	case GDK_F7:
+	case GDK_KEY_F7:
 		on_step1_activate(NULL, NULL);
 		return FALSE;
 
-	case GDK_F8:
+	case GDK_KEY_F8:
 		on_step_over1_activate(NULL, NULL);
 		return FALSE;
 
-	case GDK_F9:
+	case GDK_KEY_F9:
 		on_step_out1_activate(NULL, NULL);
 		return FALSE;
 
-	case GDK_d:
+	case GDK_KEY_d:
 		export_disasm_to_file(widget);
 		return FALSE;
 
-	case GDK_G:
-	case GDK_g:
+	case GDK_KEY_G:
+	case GDK_KEY_g:
 		on_go_to_address1_activate(NULL, user_data);
 		return TRUE;
 
-    case GDK_Up:
+    case GDK_KEY_Up:
         if(row_max == -1)
             break;
 
@@ -901,7 +901,7 @@ on_treeview1_key_press_event           (GtkWidget       *widget,
         clist_populate(store2, addr - 2);
         return FALSE;
 
-    case GDK_Down:
+    case GDK_KEY_Down:
         if(row_max == -1)
             break;
 
@@ -921,7 +921,7 @@ on_treeview1_key_press_event           (GtkWidget       *widget,
 
         return TRUE;
 
-    case GDK_Page_Up:
+    case GDK_KEY_Page_Up:
         if(row_max == -1)
             break;
 
@@ -936,7 +936,7 @@ on_treeview1_key_press_event           (GtkWidget       *widget,
 
         return TRUE;
 
-    case GDK_Page_Down:
+    case GDK_KEY_Page_Down:
         if(row_max == -1)
             break;
 

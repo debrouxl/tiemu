@@ -260,7 +260,7 @@ on_dbgstack_key_press_event           (GtkWidget       *widget,
     // bind our key
 	switch(event->keyval) 
 	{
-    case GDK_Up:
+    case GDK_KEY_Up:
         if(row_max == -1)
             break;
         if(row_idx > 0)
@@ -274,7 +274,7 @@ on_dbgstack_key_press_event           (GtkWidget       *widget,
 
         return TRUE;
 
-    case GDK_Down:
+    case GDK_KEY_Down:
         if(row_max == -1)
             break;
         if(row_idx < row_max)
@@ -290,7 +290,7 @@ on_dbgstack_key_press_event           (GtkWidget       *widget,
 
         return TRUE;
 
-    case GDK_Page_Up:
+    case GDK_KEY_Page_Up:
         if(row_max == -1)
             break;
 
@@ -305,7 +305,7 @@ on_dbgstack_key_press_event           (GtkWidget       *widget,
 
         return TRUE;
 
-    case GDK_Page_Down:
+    case GDK_KEY_Page_Down:
         if(row_max == -1)
             break;
 

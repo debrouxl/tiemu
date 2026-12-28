@@ -329,7 +329,7 @@ on_dbgregs_key_press_event             (GtkWidget       *widget,
 	uint32_t value;
 	int n = label[1] - '0';
 
-	if(event->keyval != GDK_Return && event->keyval != GDK_KP_Enter)
+	if(event->keyval != GDK_KEY_Return && event->keyval != GDK_KEY_KP_Enter)
 		return FALSE;
 
 	if(label[0] == 'A')
