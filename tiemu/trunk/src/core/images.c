@@ -474,6 +474,25 @@ int ti68k_get_tib_infos(const char *filename, IMG_INFO *tib, int preload)
 }
 
 /*
+	Check the header of an image. The previous versions could write a bad one,
+	from a damaged ROM dump.
+*/
+static int is_img_header_valid(IMG_INFO *ri)
+{
+	switch(ri->calc_type)
+	{
+	case TI92: case TI89: case TI92p: case V200: case TI89t:
+		break;
+	default:
+		return 0;
+	}
+
+	return !strncmp(ri->signature, IMG_SIGN, sizeof(ri->signature)) &&
+		ri->size > 0 && ri->size <= 4*MB && ri->header_size > 0 &&
+		ri->hw_type >= 0 && ri->hw_type <= HW4 && ri->rom_base != 0;
+}
+
+/*
 	Try to get some information on the ROM dump:
 	- size
 	- ROM base address
@@ -517,8 +536,7 @@ int ti68k_get_img_infos(const char *filename, IMG_INFO *ri)
     *ri = ri32;
 
 	// below is patch from Lionel
-    if(strcmp(ri->signature, IMG_SIGN) || ri->size > 4*MB || ri->calc_type > CALC_MAX
-       || ri->header_size == 0 || ri->hw_type > 4 || ri->rom_base == 0)
+    if(!is_img_header_valid(ri))
     {
       // In addition to plain invalid files, this may happen if the image was
       // created on a 64-bit platform with TIEmu <= 3.03.
@@ -544,11 +562,11 @@ int ti68k_get_img_infos(const char *filename, IMG_INFO *ri)
         ri->hw_type = ri64.hw_type;
         ri->rom_base = ri64.rom_base;
           
-        if(strcmp(ri->signature, IMG_SIGN) || ri->size > 4*MB || ri->calc_type > CALC_MAX
-           || ri->header_size == 0 || ri->hw_type > 4 || ri->rom_base == 0)
+        if(!is_img_header_valid(ri))
         {
           // Nope, it still doesn't seem to be a TIEmu image.
           tiemu_warning("Bad image: <%s>\n", filename);
+          fclose(f);
           return ERR_INVALID_UPGRADE;
         }
         else {
@@ -1087,6 +1105,8 @@ int ti68k_unload_image_or_upgrade(void)
 /*
     Search for ROM dumps or FLASH upgrades in a given directory 
 	and converts them into images (note: original file is deleted !).
+	The files which can't be converted are kept and skipped: the error of the
+	first one is returned.
 */
 int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
 {
@@ -1094,7 +1114,7 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
 	GError *error = NULL;
 	G_CONST_RETURN gchar *dirent;
     gchar *path;
-    int ret;
+    int ret, err = 0;
     gchar *dstname;
 
     // Search for  files and convert them
@@ -1116,13 +1136,8 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
         {
             ret = ti68k_convert_rom_to_image(path, dst_dir, &dstname);
 			if(ret)
-				{
-					g_free(dstname);
-					g_free(path);
-					return ret;
-						}
-
-            if(erase)
+				err = err ? err : ret;
+            else if(erase)
                 unlink(path);
 
             g_free(dstname);
@@ -1132,13 +1147,8 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
         {
             ret = ti68k_convert_tib_to_image(path, dst_dir, &dstname, -1);
 			if(ret)
-				{
-					g_free(dstname);
-					g_free(path);
-				return ret;
-					}
-
-            if(erase)
+				err = err ? err : ret;
+            else if(erase)
                 unlink(path);
 
             g_free(dstname);
@@ -1149,7 +1159,7 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
 
     g_dir_close(dir);
 
-    return 0;
+    return err;
 }
 
 /*
@@ -1207,11 +1217,15 @@ int ti68k_scan_images(const char *dirname, const char *filename)
 				if(ret)
 				{
 					tiemu_warning(_("Can not get ROM/update info: <%s>"), path);
-					break;
+					g_free(path);
+					continue;
 				}
 			}
             else
+			{
+				g_free(path);
 				continue;
+			}
 
 			str = g_strdup_printf("%iKB", (int)(img.size >> 10));
 
@@ -1302,7 +1316,7 @@ static int get_rom_version(char *ptr, int size, char *version)
 }
 
 /*
-    Returns the first found image
+    Returns the first found image which can be loaded
 */
 int ti68k_find_image(const char *dirname, char **dst_name)
 {
@@ -1311,6 +1325,7 @@ int ti68k_find_image(const char *dirname, char **dst_name)
 	G_CONST_RETURN gchar *dirent;
     int ret = 0;
     char *filename;
+	IMG_INFO img;
     
     if(dst_name != NULL)
 	    *dst_name = NULL;
@@ -1334,6 +1349,13 @@ int ti68k_find_image(const char *dirname, char **dst_name)
             continue;
 
         filename = g_strconcat(dirname, dirent, NULL);
+		if(ti68k_get_img_infos(filename, &img))
+		{
+			g_free(filename);
+			filename = NULL;
+			continue;
+		}
+
         ret = !0;
         break;
     }
