@@ -1267,6 +1267,22 @@ int ti68k_scan_images(const char *dirname, const char *filename)
   	- size: the size of the buffer
   	- version: the returned string version
 */
+/* Is this the start of a date like "October 20, 1995"? */
+static int is_month(const char *ptr)
+{
+	static const char *const months[] = {
+		"January ", "February ", "March ", "April ", "May ", "June ", "July ",
+		"August ", "September ", "October ", "November ", "December "
+	};
+	size_t i;
+
+	for(i = 0; i < sizeof(months) / sizeof(months[0]); i++)
+		if(!strncmp(ptr, months[i], strlen(months[i])))
+			return 1;
+
+	return 0;
+}
+
 static int get_rom_version(char *ptr, int size, char *version)
 {
   	int i;
@@ -1298,6 +1314,11 @@ static int get_rom_version(char *ptr, int size, char *version)
 	  is_alnum(ptr[i+3]) && (ptr[i+4]==0) && is_alnum(ptr[i+5]) && 
 	  is_alnum(ptr[i+6]) && is_alnum(ptr[i+7]) && is_alnum(ptr[i+8]) && 
 	  is_alnum(ptr[i+9]) && is_alnum(ptr[i+10]) && is_alnum(ptr[i+11]))
+	  	break;
+
+      // the shorter months are followed by a space within these 8 characters
+      if (is_num(ptr[i]) && (ptr[i+1]=='.') && is_num(ptr[i+2]) && 
+	  (ptr[i+3]==0) && is_month(ptr+i+4))
 	  	break;
     }
   
