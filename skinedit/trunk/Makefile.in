@@ -250,7 +250,7 @@ ACLOCAL_AMFLAGS = -I m4
 # subdirectories to scan
 SUBDIRS = build man pixmaps po src $(am__append_1)
 EXTRA_DIST = \
-	glade/*.str	\
+	builder/*.str	\
 	desktop		\
 	docs
 

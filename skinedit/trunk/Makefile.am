@@ -10,7 +10,7 @@ SUBDIRS += man
 endif
 
 EXTRA_DIST = \
-	glade/*.str	\
+	builder/*.str	\
 	desktop		\
 	docs
 

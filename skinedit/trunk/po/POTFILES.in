@@ -13,6 +13,6 @@ src/rubberbox.c
 src/support.c
 src/vti_export.c
 
-glade/boxes.str
-glade/main.str
-glade/prop.str
+builder/boxes.str
+builder/main.str
+builder/prop.str
