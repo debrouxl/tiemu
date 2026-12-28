@@ -43,15 +43,15 @@ create_lcd_color_select (gpointer action)
 
   lcd_color_ok = GTK_COLOR_SELECTION_DIALOG (lcd_color_select)->ok_button;
   gtk_widget_show (lcd_color_ok);
-  GTK_WIDGET_SET_FLAGS (lcd_color_ok, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (lcd_color_ok, TRUE);
 
   lcd_color_unused = GTK_COLOR_SELECTION_DIALOG (lcd_color_select)->cancel_button;
   gtk_widget_show (lcd_color_unused);
-  GTK_WIDGET_SET_FLAGS (lcd_color_unused, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (lcd_color_unused, TRUE);
 
   lcd_color_cancel = GTK_COLOR_SELECTION_DIALOG (lcd_color_select)->cancel_button;
   gtk_widget_show (lcd_color_cancel);
-  GTK_WIDGET_SET_FLAGS (lcd_color_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (lcd_color_cancel, TRUE);
 
   colorselection1 = GTK_COLOR_SELECTION_DIALOG (lcd_color_select)->colorsel;
   gtk_widget_show (colorselection1);
@@ -136,7 +136,7 @@ create_prop_dialog (void)
   gtk_window_set_default_size (GTK_WINDOW (prop_dialog), 473, 266);
   gtk_window_set_type_hint (GTK_WINDOW (prop_dialog), GDK_WINDOW_TYPE_HINT_DIALOG);
 
-  dialog_vbox2 = GTK_DIALOG (prop_dialog)->vbox;
+  dialog_vbox2 = gtk_dialog_get_content_area (GTK_DIALOG (prop_dialog));
   gtk_widget_show (dialog_vbox2);
 
   vbox2 = gtk_vbox_new (FALSE, 0);
@@ -381,19 +381,19 @@ create_prop_dialog (void)
   gtk_frame_set_label_widget (GTK_FRAME (frame2), label6);
   gtk_label_set_justify (GTK_LABEL (label6), GTK_JUSTIFY_LEFT);
 
-  dialog_action_area2 = GTK_DIALOG (prop_dialog)->action_area;
+  dialog_action_area2 = gtk_dialog_get_action_area (GTK_DIALOG (prop_dialog));
   gtk_widget_show (dialog_action_area2);
   gtk_button_box_set_layout (GTK_BUTTON_BOX (dialog_action_area2), GTK_BUTTONBOX_END);
 
   prop_dlg_cancel = gtk_button_new_from_stock ("gtk-cancel");
   gtk_widget_show (prop_dlg_cancel);
   gtk_dialog_add_action_widget (GTK_DIALOG (prop_dialog), prop_dlg_cancel, GTK_RESPONSE_CANCEL);
-  GTK_WIDGET_SET_FLAGS (prop_dlg_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (prop_dlg_cancel, TRUE);
 
   prop_dlg_ok = gtk_button_new_from_stock ("gtk-ok");
   gtk_widget_show (prop_dlg_ok);
   gtk_dialog_add_action_widget (GTK_DIALOG (prop_dialog), prop_dlg_ok, GTK_RESPONSE_OK);
-  GTK_WIDGET_SET_FLAGS (prop_dlg_ok, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (prop_dlg_ok, TRUE);
 
   g_signal_connect ((gpointer) prop_dialog, "delete_event",
                     G_CALLBACK (on_prop_dialog_delete_destroy_event),

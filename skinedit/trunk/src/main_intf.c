@@ -218,7 +218,7 @@ create_main_window (void)
   scrolledwindow1 = gtk_scrolled_window_new (NULL, NULL);
   gtk_widget_show (scrolledwindow1);
   gtk_box_pack_start (GTK_BOX (hbox1), scrolledwindow1, TRUE, TRUE, 0);
-  GTK_WIDGET_UNSET_FLAGS (scrolledwindow1, GTK_CAN_FOCUS);
+  gtk_widget_set_can_focus (scrolledwindow1, FALSE);
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolledwindow1), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 
   viewport1 = gtk_viewport_new (NULL, NULL);
@@ -344,11 +344,11 @@ create_filesel (void)
 
   filesel_ok = GTK_FILE_SELECTION (filesel)->ok_button;
   gtk_widget_show (filesel_ok);
-  GTK_WIDGET_SET_FLAGS (filesel_ok, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (filesel_ok, TRUE);
 
   filesel_cancel = GTK_FILE_SELECTION (filesel)->cancel_button;
   gtk_widget_show (filesel_cancel);
-  GTK_WIDGET_SET_FLAGS (filesel_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (filesel_cancel, TRUE);
 
   g_signal_connect ((gpointer) filesel, "delete_event",
                     G_CALLBACK (on_filesel_delete_destroy_event),

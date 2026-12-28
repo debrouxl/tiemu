@@ -107,11 +107,9 @@ on_list_keys_dialog_delete_destroy_event       (GtkWidget       *widget,
                                         GdkEvent        *event,
                                         gpointer         user_data)
 {
-  gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			keys_mouse_motion);
+  g_signal_handler_disconnect(drawingarea1, keys_mouse_motion);
 
-  gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			keys_button_press);
+  g_signal_handler_disconnect(drawingarea1, keys_button_press);
 
   keys_mouse_motion = 0;
   keys_button_press = 0;

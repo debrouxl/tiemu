@@ -45,21 +45,12 @@ extern unsigned int lcd_button_press; /* main_cb.c */
 gboolean
 mouse_motion(GtkWidget *drawingarea, GdkEventMotion *event, gpointer action)
 {
-  int x, y; /* pointer coords */
-  GdkModifierType state; 
+  int x = (int)event->x; /* pointer coords */
+  int y = (int)event->y;
 
-  if (event->is_hint) 
-    {
-      gdk_window_get_pointer(event->window, &x, &y, &state); 
-    }
-  else 
-    { 
-      x = (int)event->x; 
-      y = (int)event->y; 
-      state = event->state; 
-    } 
+  gdk_event_request_motions(event); /* ask for the next motion hint */
 
-  if ((state & GDK_BUTTON1_MASK) == 0) /* button 1 is not pressed */
+  if ((event->state & GDK_BUTTON1_MASK) == 0) /* button 1 is not pressed */
     return FALSE;
 
   /* be careful with GDK ... */
@@ -142,11 +133,9 @@ button_press(GtkWidget *drawing_area, GdkEventButton *event, gpointer action)
 	  skin_infos.lcd_pos.bottom = tmp_rect.y + tmp_rect.h;
 	  skin_infos.lcd_pos.right = tmp_rect.x + tmp_rect.w;
 
-	  gtk_signal_disconnect(GTK_OBJECT(drawing_area),
-				lcd_mouse_motion);
+	  g_signal_handler_disconnect(drawing_area, lcd_mouse_motion);
 
-	  gtk_signal_disconnect(GTK_OBJECT(drawing_area),
-				lcd_button_press);
+	  g_signal_handler_disconnect(drawing_area, lcd_button_press);
 
 	  lcd_mouse_motion = 0;
 	  lcd_button_press = 0;
@@ -200,7 +189,7 @@ draw_rubberbox(GtkWidget *drawing_area, GdkRect rect)
   draw_vline(c.x + c.w, c.y, c.h);
   
   /*
-   * 2 calls to SDL_UpdateRect :
+   * 2 calls to gtk_widget_queue_draw_area :
    * + erase the old rect
    * + draw the new one
    *
@@ -214,14 +203,16 @@ draw_rubberbox(GtkWidget *drawing_area, GdkRect rect)
   update_rect.w = ((oc.w + oc.x + 1) <= (gint)skin_infos.width) ? (oc.w + 1) : oc.w;  /* add 2 to really erase the lines (right, bottom) ... */
   update_rect.h = ((oc.h + oc.y + 1) <= (gint)skin_infos.height) ? (oc.h + 1) : oc.h; /* ... but be careful */
   
-  gtk_widget_draw (drawing_area, (GdkRectangle *)(&update_rect));
+  gtk_widget_queue_draw_area (drawing_area, update_rect.x, update_rect.y,
+			      update_rect.w, update_rect.h);
   
   update_rect.x = c.x;
   update_rect.y = c.y;
   update_rect.w = ((c.w + c.x + 1) <= (gint)skin_infos.width) ? (c.w + 1) : c.w;  /* add 2 to really erase the lines (right, bottom) ... */
   update_rect.h = ((c.h + c.y + 1) <= (gint)skin_infos.height) ? (c.h + 1) : c.h; /* ... but be careful */
   
-  gtk_widget_draw (drawing_area, (GdkRectangle *)&update_rect);
+  gtk_widget_queue_draw_area (drawing_area, update_rect.x, update_rect.y,
+			      update_rect.w, update_rect.h);
 
   tmp_rect = rect; /* when called from callbacks.c (for LCD or keys) */
   old_rect = rect; /* save coords */

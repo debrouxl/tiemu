@@ -104,7 +104,6 @@ int main (int argc, char *argv[])
 #endif
 #endif
 
-  gtk_set_locale ();
   gtk_init (&argc, &argv);
 
 #ifndef __WIN32__

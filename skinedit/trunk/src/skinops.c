@@ -447,7 +447,7 @@ load_image(FILE *fp)
   skin_infos.width = gdk_pixbuf_get_width(skin_infos.img_orig);
   skin_infos.height = gdk_pixbuf_get_height(skin_infos.img_orig);
 
-  gtk_drawing_area_size(GTK_DRAWING_AREA(drawingarea1), skin_infos.width, skin_infos.height);
+  gtk_widget_set_size_request(drawingarea1, skin_infos.width, skin_infos.height);
 /*
   geometry.min_width = -1;
   geometry.min_height = -1;

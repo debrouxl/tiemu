@@ -41,7 +41,7 @@ create_list_keys_dialog (void)
   scrolledwindow2 = gtk_scrolled_window_new (NULL, NULL);
   gtk_widget_show (scrolledwindow2);
   gtk_container_add (GTK_CONTAINER (list_keys_dialog), scrolledwindow2);
-  GTK_WIDGET_UNSET_FLAGS (scrolledwindow2, GTK_CAN_FOCUS);
+  gtk_widget_set_can_focus (scrolledwindow2, FALSE);
   gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolledwindow2), GTK_SHADOW_IN);
 
   list_keys = gtk_tree_view_new ();
@@ -92,14 +92,14 @@ create_skin_changed (gpointer action)
   gtk_window_set_title (GTK_WINDOW (skin_changed), _("Save changes ?"));
   gtk_window_set_modal (GTK_WINDOW (skin_changed), TRUE);
 
-  vbox5 = GTK_DIALOG (skin_changed)->vbox;
+  vbox5 = gtk_dialog_get_content_area (GTK_DIALOG (skin_changed));
   gtk_widget_show (vbox5);
 
   label8 = gtk_label_new (_("The current skin has changed.\nDo you want to save your modifications ?"));
   gtk_widget_show (label8);
   gtk_box_pack_start (GTK_BOX (vbox5), label8, TRUE, FALSE, 10);
 
-  hbox5 = GTK_DIALOG (skin_changed)->action_area;
+  hbox5 = gtk_dialog_get_action_area (GTK_DIALOG (skin_changed));
   gtk_widget_show (hbox5);
   gtk_button_box_set_layout (GTK_BUTTON_BOX (hbox5), GTK_BUTTONBOX_END);
 
@@ -111,7 +111,7 @@ create_skin_changed (gpointer action)
   skin_changed_save = gtk_button_new ();
   gtk_widget_show (skin_changed_save);
   gtk_container_add (GTK_CONTAINER (hbuttonbox3), skin_changed_save);
-  GTK_WIDGET_SET_FLAGS (skin_changed_save, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (skin_changed_save, TRUE);
 
   alignment5 = gtk_alignment_new (0.5, 0.5, 0, 0);
   gtk_widget_show (alignment5);
@@ -133,7 +133,7 @@ create_skin_changed (gpointer action)
   skin_changed_ignore = gtk_button_new ();
   gtk_widget_show (skin_changed_ignore);
   gtk_container_add (GTK_CONTAINER (hbuttonbox3), skin_changed_ignore);
-  GTK_WIDGET_SET_FLAGS (skin_changed_ignore, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (skin_changed_ignore, TRUE);
 
   alignment3 = gtk_alignment_new (0.5, 0.5, 0, 0);
   gtk_widget_show (alignment3);
@@ -155,7 +155,7 @@ create_skin_changed (gpointer action)
   skin_changed_cancel = gtk_button_new ();
   gtk_widget_show (skin_changed_cancel);
   gtk_container_add (GTK_CONTAINER (hbuttonbox3), skin_changed_cancel);
-  GTK_WIDGET_SET_FLAGS (skin_changed_cancel, GTK_CAN_DEFAULT);
+  gtk_widget_set_can_default (skin_changed_cancel, TRUE);
 
   alignment6 = gtk_alignment_new (0.5, 0.5, 0, 0);
   gtk_widget_show (alignment6);
@@ -233,7 +233,7 @@ create_about_box (void)
   about_box = gtk_dialog_new ();
   gtk_window_set_title (GTK_WINDOW (about_box), _("About... Skinedit"));
 
-  dialog_vbox3 = GTK_DIALOG (about_box)->vbox;
+  dialog_vbox3 = gtk_dialog_get_content_area (GTK_DIALOG (about_box));
   gtk_widget_show (dialog_vbox3);
 
   frame3 = gtk_frame_new (NULL);
@@ -251,7 +251,7 @@ create_about_box (void)
   gtk_frame_set_label_widget (GTK_FRAME (frame3), label10);
   gtk_label_set_justify (GTK_LABEL (label10), GTK_JUSTIFY_LEFT);
 
-  dialog_action_area3 = GTK_DIALOG (about_box)->action_area;
+  dialog_action_area3 = gtk_dialog_get_action_area (GTK_DIALOG (about_box));
   gtk_widget_show (dialog_action_area3);
   gtk_button_box_set_layout (GTK_BUTTON_BOX (dialog_action_area3), GTK_BUTTONBOX_END);
 

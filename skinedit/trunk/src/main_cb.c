@@ -100,20 +100,16 @@ on_new_activate                        (GtkMenuItem     *menuitem,
     }
 
   if (lcd_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, lcd_mouse_motion);
 
   if (lcd_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_button_press);
+    g_signal_handler_disconnect(drawingarea1, lcd_button_press);
 
   if (keys_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, keys_mouse_motion);
 
   if (keys_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_button_press);
+    g_signal_handler_disconnect(drawingarea1, keys_button_press);
 
   lcd_mouse_motion = 0;
   lcd_button_press = 0;
@@ -184,20 +180,16 @@ on_open_activate                       (GtkMenuItem     *menuitem,
     }
 
   if (lcd_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, lcd_mouse_motion);
 
   if (lcd_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_button_press);
+    g_signal_handler_disconnect(drawingarea1, lcd_button_press);
 
   if (keys_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, keys_mouse_motion);
 
   if (keys_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_button_press);
+    g_signal_handler_disconnect(drawingarea1, keys_button_press);
 
   lcd_mouse_motion = 0;
   lcd_button_press = 0;
@@ -461,20 +453,16 @@ on_lcd_position_activate               (GtkMenuItem     *menuitem,
 
 
   if (lcd_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, lcd_mouse_motion);
 
   if (lcd_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_button_press);
+    g_signal_handler_disconnect(drawingarea1, lcd_button_press);
 
   if (keys_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, keys_mouse_motion);
 
   if (keys_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_button_press);
+    g_signal_handler_disconnect(drawingarea1, keys_button_press);
 
   lcd_mouse_motion = 0;
   lcd_button_press = 0;
@@ -504,16 +492,14 @@ on_lcd_position_activate               (GtkMenuItem     *menuitem,
 
 
   if (lcd_mouse_motion == 0)
-    lcd_mouse_motion = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					  "motion_notify_event",
-					  (GtkSignalFunc)mouse_motion,
-					  GUINT_TO_POINTER(ACTION_LCD_COORDS));
+    lcd_mouse_motion = g_signal_connect(drawingarea1, "motion_notify_event",
+					 G_CALLBACK(mouse_motion),
+					 GUINT_TO_POINTER(ACTION_LCD_COORDS));
   
   if (lcd_button_press == 0)
-    lcd_button_press = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					  "button_press_event",
-					  (GtkSignalFunc)button_press,
-					  GUINT_TO_POINTER(ACTION_LCD_COORDS));
+    lcd_button_press = g_signal_connect(drawingarea1, "button_press_event",
+					 G_CALLBACK(button_press),
+					 GUINT_TO_POINTER(ACTION_LCD_COORDS));
 }
 
 
@@ -571,16 +557,14 @@ on_key_positions_activate              (GtkMenuItem     *menuitem,
 		   G_CALLBACK(on_list_keys_selection_changed), NULL);
 
   if (keys_mouse_motion == 0)
-    keys_mouse_motion = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					   "motion_notify_event",
-					   (GtkSignalFunc)mouse_motion,
-					   NULL);
+    keys_mouse_motion = g_signal_connect(drawingarea1, "motion_notify_event",
+					 G_CALLBACK(mouse_motion),
+					 NULL);
   
   if (keys_button_press == 0)
-    keys_button_press = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					   "button_press_event",
-					   (GtkSignalFunc)button_press,
-					   NULL);
+    keys_button_press = g_signal_connect(drawingarea1, "button_press_event",
+					 G_CALLBACK(button_press),
+					 NULL);
 }
 
 
