@@ -1,10 +1,17 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
+<object class="GtkAdjustment" id="adjustment1">
+  <property name="lower">0</property>
+  <property name="upper">7</property>
+  <property name="value">1</property>
+  <property name="step_increment">1</property>
+  <property name="page_increment">0</property>
+</object>
 
-<widget class="GtkWindow" id="dbgregs_window">
-  <property name="tooltip" translatable="yes">Show registers</property>
+<object class="GtkWindow" id="dbgregs_window">
+  <property name="tooltip_text" translatable="yes">Show registers</property>
   <property name="can_focus">True</property>
   <property name="title" translatable="yes">Registers</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -18,11 +25,11 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <signal name="delete_event" handler="on_dbgregs_window_delete_event" last_modification_time="Mon, 07 Jun 2004 08:11:10 GMT"/>
-  <signal name="window_state_event" handler="on_dbgregs_window_state_event" last_modification_time="Sun, 27 Feb 2005 08:21:51 GMT"/>
+  <signal name="delete_event" handler="on_dbgregs_window_delete_event"/>
+  <signal name="window_state_event" handler="on_dbgregs_window_state_event"/>
 
   <child>
-    <widget class="GtkScrolledWindow" id="scrolledwindow1">
+    <object class="GtkScrolledWindow" id="scrolledwindow1">
       <property name="visible">True</property>
       <property name="can_focus">True</property>
       <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
@@ -31,9 +38,9 @@
       <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
 
       <child>
-	<widget class="GtkTreeView" id="treeview1">
+	<object class="GtkTreeView" id="treeview1">
 	  <property name="visible">True</property>
-	  <property name="tooltip" translatable="yes">Double-click value or item to edit.</property>
+	  <property name="tooltip_text" translatable="yes">Double-click value or item to edit.</property>
 	  <property name="can_focus">True</property>
 	  <property name="headers_visible">True</property>
 	  <property name="rules_hint">False</property>
@@ -42,27 +49,27 @@
 	  <property name="fixed_height_mode">False</property>
 	  <property name="hover_selection">False</property>
 	  <property name="hover_expand">False</property>
-	  <signal name="button_press_event" handler="on_treeview3_button_press_event" last_modification_time="Mon, 02 Aug 2004 17:19:02 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_treeview3_button_press_event"/>
+	</object>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-<widget class="GtkMenu" id="dbgregs_popup">
+<object class="GtkMenu" id="dbgregs_popup">
 
   <child>
-    <widget class="GtkMenuItem" id="go_to_address1">
+    <object class="GtkMenuItem" id="go_to_address1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">View _memory</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_go_to_address4_activate" last_modification_time="Mon, 02 Aug 2004 17:39:14 GMT"/>
+      <signal name="activate" handler="on_go_to_address4_activate"/>
       <accelerator key="M" modifiers="GDK_CONTROL_MASK" signal="activate"/>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-<widget class="GtkDialog" id="dbgsr_window">
+<object class="GtkDialog" id="dbgsr_window">
   <property name="visible">True</property>
   <property name="title" translatable="yes">Status Register</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -79,18 +86,18 @@
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox1">
+    <object class="GtkVBox" id="dialog-vbox1">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area1">
+	<object class="GtkHButtonBox" id="dialog-action_area1">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="cancelbutton1">
+	    <object class="GtkButton" id="cancelbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -98,12 +105,11 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-6</property>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton1">
+	    <object class="GtkButton" id="okbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -111,10 +117,9 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -124,7 +129,7 @@
       </child>
 
       <child>
-	<widget class="GtkTable" id="table1">
+	<object class="GtkTable" id="table1">
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="n_rows">2</property>
@@ -134,7 +139,7 @@
 	  <property name="column_spacing">0</property>
 
 	  <child>
-	    <widget class="GtkLabel" id="label1">
+	    <object class="GtkLabel" id="label1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">T</property>
 	      <property name="use_underline">False</property>
@@ -150,7 +155,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">0</property>
 	      <property name="right_attach">1</property>
@@ -162,7 +167,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label2">
+	    <object class="GtkLabel" id="label2">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -178,7 +183,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">1</property>
 	      <property name="right_attach">2</property>
@@ -190,7 +195,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label3">
+	    <object class="GtkLabel" id="label3">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">S</property>
 	      <property name="use_underline">False</property>
@@ -206,7 +211,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">2</property>
 	      <property name="right_attach">3</property>
@@ -218,7 +223,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label4">
+	    <object class="GtkLabel" id="label4">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -234,7 +239,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">3</property>
 	      <property name="right_attach">4</property>
@@ -246,7 +251,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label5">
+	    <object class="GtkLabel" id="label5">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -262,7 +267,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">4</property>
 	      <property name="right_attach">5</property>
@@ -274,7 +279,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label6">
+	    <object class="GtkLabel" id="label6">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">I2</property>
 	      <property name="use_underline">False</property>
@@ -290,7 +295,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">5</property>
 	      <property name="right_attach">6</property>
@@ -302,7 +307,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label7">
+	    <object class="GtkLabel" id="label7">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">I1</property>
 	      <property name="use_underline">False</property>
@@ -318,7 +323,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">6</property>
 	      <property name="right_attach">7</property>
@@ -330,7 +335,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label9">
+	    <object class="GtkLabel" id="label9">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -346,7 +351,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">9</property>
 	      <property name="right_attach">10</property>
@@ -358,7 +363,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label50">
+	    <object class="GtkLabel" id="label50">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -374,7 +379,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">10</property>
 	      <property name="right_attach">11</property>
@@ -386,7 +391,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label51">
+	    <object class="GtkLabel" id="label51">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -402,7 +407,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">11</property>
 	      <property name="right_attach">12</property>
@@ -414,7 +419,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label52">
+	    <object class="GtkLabel" id="label52">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">X</property>
 	      <property name="use_underline">False</property>
@@ -430,8 +435,8 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">12</property>
 	      <property name="right_attach">13</property>
@@ -443,7 +448,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label53">
+	    <object class="GtkLabel" id="label53">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">N</property>
 	      <property name="use_underline">False</property>
@@ -459,8 +464,8 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">13</property>
 	      <property name="right_attach">14</property>
@@ -472,7 +477,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label54">
+	    <object class="GtkLabel" id="label54">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Z</property>
 	      <property name="use_underline">False</property>
@@ -488,8 +493,8 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">14</property>
 	      <property name="right_attach">15</property>
@@ -501,7 +506,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label55">
+	    <object class="GtkLabel" id="label55">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">V</property>
 	      <property name="use_underline">False</property>
@@ -517,8 +522,8 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">15</property>
 	      <property name="right_attach">16</property>
@@ -530,7 +535,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label56">
+	    <object class="GtkLabel" id="label56">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">C</property>
 	      <property name="use_underline">False</property>
@@ -546,8 +551,8 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">16</property>
 	      <property name="right_attach">17</property>
@@ -559,7 +564,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label8">
+	    <object class="GtkLabel" id="label8">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">I0</property>
 	      <property name="use_underline">False</property>
@@ -575,7 +580,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">7</property>
 	      <property name="right_attach">8</property>
@@ -587,9 +592,9 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkVSeparator" id="vseparator2">
+	    <object class="GtkVSeparator" id="vseparator2">
 	      <property name="visible">True</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">8</property>
 	      <property name="right_attach">9</property>
@@ -600,9 +605,9 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkVSeparator" id="vseparator3">
+	    <object class="GtkVSeparator" id="vseparator3">
 	      <property name="visible">True</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">8</property>
 	      <property name="right_attach">9</property>
@@ -613,7 +618,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton16">
+	    <object class="GtkCheckButton" id="checkbutton16">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -623,8 +628,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">0</property>
 	      <property name="right_attach">1</property>
@@ -636,7 +641,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton15">
+	    <object class="GtkCheckButton" id="checkbutton15">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -646,8 +651,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">1</property>
 	      <property name="right_attach">2</property>
@@ -659,7 +664,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton14">
+	    <object class="GtkCheckButton" id="checkbutton14">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -669,8 +674,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">2</property>
 	      <property name="right_attach">3</property>
@@ -682,7 +687,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton13">
+	    <object class="GtkCheckButton" id="checkbutton13">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -692,8 +697,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">3</property>
 	      <property name="right_attach">4</property>
@@ -705,7 +710,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton12">
+	    <object class="GtkCheckButton" id="checkbutton12">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -715,8 +720,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">4</property>
 	      <property name="right_attach">5</property>
@@ -728,7 +733,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton11">
+	    <object class="GtkCheckButton" id="checkbutton11">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -738,8 +743,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">5</property>
 	      <property name="right_attach">6</property>
@@ -751,7 +756,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton10">
+	    <object class="GtkCheckButton" id="checkbutton10">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -761,8 +766,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">6</property>
 	      <property name="right_attach">7</property>
@@ -774,7 +779,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton9">
+	    <object class="GtkCheckButton" id="checkbutton9">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -784,8 +789,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">7</property>
 	      <property name="right_attach">8</property>
@@ -797,7 +802,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton8">
+	    <object class="GtkCheckButton" id="checkbutton8">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -807,8 +812,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">9</property>
 	      <property name="right_attach">10</property>
@@ -820,7 +825,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton7">
+	    <object class="GtkCheckButton" id="checkbutton7">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -830,8 +835,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">10</property>
 	      <property name="right_attach">11</property>
@@ -843,7 +848,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton6">
+	    <object class="GtkCheckButton" id="checkbutton6">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -853,8 +858,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">11</property>
 	      <property name="right_attach">12</property>
@@ -866,7 +871,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton5">
+	    <object class="GtkCheckButton" id="checkbutton5">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -876,8 +881,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">12</property>
 	      <property name="right_attach">13</property>
@@ -889,7 +894,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton4">
+	    <object class="GtkCheckButton" id="checkbutton4">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -899,8 +904,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">13</property>
 	      <property name="right_attach">14</property>
@@ -912,7 +917,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton3">
+	    <object class="GtkCheckButton" id="checkbutton3">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -922,8 +927,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">14</property>
 	      <property name="right_attach">15</property>
@@ -935,7 +940,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton2">
+	    <object class="GtkCheckButton" id="checkbutton2">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -945,8 +950,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">15</property>
 	      <property name="right_attach">16</property>
@@ -958,7 +963,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton1">
+	    <object class="GtkCheckButton" id="checkbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes"></property>
@@ -968,8 +973,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_checkbutton1_toggled" last_modification_time="Tue, 03 Aug 2004 20:24:09 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">16</property>
 	      <property name="right_attach">17</property>
@@ -979,19 +984,24 @@
 	      <property name="y_options"></property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-<widget class="GtkWindow" id="dbgregs2_window">
-  <property name="tooltip" translatable="yes">Show registers</property>
+  <action-widgets>
+    <action-widget response="-6">cancelbutton1</action-widget>
+    <action-widget response="-5">okbutton1</action-widget>
+  </action-widgets>
+</object>
+
+<object class="GtkWindow" id="dbgregs2_window">
+  <property name="tooltip_text" translatable="yes">Show registers</property>
   <property name="can_focus">True</property>
   <property name="title" translatable="yes">Registers</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -1005,11 +1015,11 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <signal name="delete_event" handler="on_dbgregs_window_delete_event" last_modification_time="Mon, 07 Jun 2004 08:11:10 GMT"/>
-  <signal name="window_state_event" handler="on_dbgregs_window_state_event" last_modification_time="Sun, 27 Feb 2005 08:21:51 GMT"/>
+  <signal name="delete_event" handler="on_dbgregs_window_delete_event"/>
+  <signal name="window_state_event" handler="on_dbgregs_window_state_event"/>
 
   <child>
-    <widget class="GtkTable" id="table2">
+    <object class="GtkTable" id="table2">
       <property name="visible">True</property>
       <property name="n_rows">13</property>
       <property name="n_columns">5</property>
@@ -1018,9 +1028,9 @@
       <property name="column_spacing">0</property>
 
       <child>
-	<widget class="GtkHSeparator" id="hseparator1">
+	<object class="GtkHSeparator" id="hseparator1">
 	  <property name="visible">True</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">5</property>
@@ -1031,7 +1041,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label11">
+	<object class="GtkLabel" id="label11">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D1=</property>
@@ -1048,8 +1058,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1061,7 +1071,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label12">
+	<object class="GtkLabel" id="label12">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D2=</property>
@@ -1078,8 +1088,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1091,7 +1101,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label13">
+	<object class="GtkLabel" id="label13">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D3=</property>
@@ -1108,8 +1118,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1121,7 +1131,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label14">
+	<object class="GtkLabel" id="label14">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D4=</property>
@@ -1138,8 +1148,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1151,7 +1161,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label15">
+	<object class="GtkLabel" id="label15">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D5=</property>
@@ -1168,8 +1178,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1181,7 +1191,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label16">
+	<object class="GtkLabel" id="label16">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D6=</property>
@@ -1198,8 +1208,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1211,7 +1221,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label17">
+	<object class="GtkLabel" id="label17">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D7=</property>
@@ -1228,8 +1238,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1241,7 +1251,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label20">
+	<object class="GtkLabel" id="label20">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A0=</property>
@@ -1258,8 +1268,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1271,7 +1281,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label21">
+	<object class="GtkLabel" id="label21">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A1=</property>
@@ -1288,8 +1298,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1301,7 +1311,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label22">
+	<object class="GtkLabel" id="label22">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A2=</property>
@@ -1318,8 +1328,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1331,7 +1341,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label23">
+	<object class="GtkLabel" id="label23">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A3=</property>
@@ -1348,8 +1358,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1361,7 +1371,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label24">
+	<object class="GtkLabel" id="label24">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A4=</property>
@@ -1378,8 +1388,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1391,7 +1401,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label25">
+	<object class="GtkLabel" id="label25">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A5=</property>
@@ -1408,8 +1418,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1421,7 +1431,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label26">
+	<object class="GtkLabel" id="label26">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A6=</property>
@@ -1438,8 +1448,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1451,7 +1461,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label27">
+	<object class="GtkLabel" id="label27">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">A7=</property>
@@ -1468,8 +1478,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1481,7 +1491,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry10">
+	<object class="GtkEntry" id="entry10">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1492,9 +1502,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label10" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label10" last_modification_time="Wed, 14 Nov 2007 16:38:36 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label10" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label10" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -1506,7 +1516,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry11">
+	<object class="GtkEntry" id="entry11">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1517,9 +1527,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label10" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label11" last_modification_time="Wed, 14 Nov 2007 16:38:36 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label10" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label11" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -1531,7 +1541,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry12">
+	<object class="GtkEntry" id="entry12">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1542,9 +1552,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label12" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label12" last_modification_time="Wed, 14 Nov 2007 16:40:15 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label12" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label12" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -1556,7 +1566,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry13">
+	<object class="GtkEntry" id="entry13">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1567,9 +1577,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label13" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label13" last_modification_time="Wed, 14 Nov 2007 16:40:27 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label13" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label13" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -1581,7 +1591,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry15">
+	<object class="GtkEntry" id="entry15">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1592,9 +1602,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label15" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label15" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label15" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label15" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -1606,7 +1616,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry16">
+	<object class="GtkEntry" id="entry16">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1617,9 +1627,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label16" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label16" last_modification_time="Wed, 14 Nov 2007 16:41:05 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label16" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label16" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -1631,7 +1641,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry17">
+	<object class="GtkEntry" id="entry17">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1642,9 +1652,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label17" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label17" last_modification_time="Wed, 14 Nov 2007 16:41:14 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label17" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label17" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -1656,7 +1666,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry20">
+	<object class="GtkEntry" id="entry20">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1667,9 +1677,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label20" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label20" last_modification_time="Wed, 14 Nov 2007 16:41:49 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label20" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label20" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1681,7 +1691,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry21">
+	<object class="GtkEntry" id="entry21">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1692,9 +1702,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label21" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label21" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label21" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label21" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1706,7 +1716,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry22">
+	<object class="GtkEntry" id="entry22">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1717,9 +1727,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label22" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label22" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label22" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label22" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1731,7 +1741,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry23">
+	<object class="GtkEntry" id="entry23">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1742,9 +1752,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label23" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label23" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label23" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label23" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1756,7 +1766,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry24">
+	<object class="GtkEntry" id="entry24">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1767,9 +1777,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label24" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label24" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label24" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label24" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1781,7 +1791,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry25">
+	<object class="GtkEntry" id="entry25">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1792,9 +1802,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label25" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label25" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label25" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label25" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1806,7 +1816,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry26">
+	<object class="GtkEntry" id="entry26">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1817,9 +1827,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label26" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label26" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label26" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label26" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1831,7 +1841,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry27">
+	<object class="GtkEntry" id="entry27">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -1842,9 +1852,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label27" last_modification_time="Thu, 05 Jul 2007 08:10:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label27" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label27" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label27" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -1856,7 +1866,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label31">
+	<object class="GtkLabel" id="label31">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">USP=</property>
@@ -1873,9 +1883,9 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 09:10:43 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1887,7 +1897,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label32">
+	<object class="GtkLabel" id="label32">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">SSP=</property>
@@ -1904,9 +1914,9 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 09:10:59 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Wed, 14 Nov 2007 16:40:55 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -1918,9 +1928,9 @@
       </child>
 
       <child>
-	<widget class="GtkVSeparator" id="vseparator4">
+	<object class="GtkVSeparator" id="vseparator4">
 	  <property name="visible">True</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">2</property>
 	  <property name="right_attach">3</property>
@@ -1932,7 +1942,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label33">
+	<object class="GtkLabel" id="label33">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">PC=</property>
@@ -1949,8 +1959,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 09:11:15 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -1962,9 +1972,9 @@
       </child>
 
       <child>
-	<widget class="GtkVSeparator" id="vseparator5">
+	<object class="GtkVSeparator" id="vseparator5">
 	  <property name="visible">True</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">2</property>
 	  <property name="right_attach">3</property>
@@ -1976,7 +1986,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label34">
+	<object class="GtkLabel" id="label34">
 	  <property name="visible">True</property>
 	  <property name="label" translatable="yes">SR=</property>
 	  <property name="use_underline">False</property>
@@ -1992,7 +2002,7 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -2004,7 +2014,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry32">
+	<object class="GtkEntry" id="entry32">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -2015,9 +2025,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">6</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label32" last_modification_time="Thu, 05 Jul 2007 08:38:50 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label32" last_modification_time="Wed, 14 Nov 2007 16:43:27 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label32" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label32" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -2028,7 +2038,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry31">
+	<object class="GtkEntry" id="entry31">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -2039,9 +2049,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">6</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label31" last_modification_time="Thu, 05 Jul 2007 08:38:28 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label31" last_modification_time="Wed, 14 Nov 2007 16:41:28 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label31" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label31" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -2053,7 +2063,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry33">
+	<object class="GtkEntry" id="entry33">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -2064,9 +2074,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">6</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label33" last_modification_time="Thu, 05 Jul 2007 08:39:03 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label33" last_modification_time="Wed, 14 Nov 2007 16:41:38 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label33" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label33" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -2077,7 +2087,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry34">
+	<object class="GtkEntry" id="entry34">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -2088,9 +2098,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">4</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label34" last_modification_time="Thu, 05 Jul 2007 08:39:18 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label34" last_modification_time="Wed, 14 Nov 2007 16:43:38 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label34" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label34" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">4</property>
 	  <property name="right_attach">5</property>
@@ -2101,9 +2111,9 @@
       </child>
 
       <child>
-	<widget class="GtkHSeparator" id="hseparator2">
+	<object class="GtkHSeparator" id="hseparator2">
 	  <property name="visible">True</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">5</property>
@@ -2114,7 +2124,7 @@
       </child>
 
       <child>
-	<widget class="GtkTable" id="table3">
+	<object class="GtkTable" id="table3">
 	  <property name="visible">True</property>
 	  <property name="n_rows">2</property>
 	  <property name="n_columns">5</property>
@@ -2123,7 +2133,7 @@
 	  <property name="column_spacing">0</property>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton52">
+	    <object class="GtkCheckButton" id="checkbutton52">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">N</property>
@@ -2133,9 +2143,9 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Thu, 05 Jul 2007 07:55:04 GMT"/>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	      <accelerator key="N" modifiers="GDK_MOD1_MASK" signal="clicked"/>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">1</property>
 	      <property name="right_attach">2</property>
@@ -2147,7 +2157,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton53">
+	    <object class="GtkCheckButton" id="checkbutton53">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">Z</property>
@@ -2157,9 +2167,9 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Thu, 05 Jul 2007 07:55:16 GMT"/>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	      <accelerator key="Z" modifiers="GDK_MOD1_MASK" signal="clicked"/>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">2</property>
 	      <property name="right_attach">3</property>
@@ -2171,7 +2181,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton54">
+	    <object class="GtkCheckButton" id="checkbutton54">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">V</property>
@@ -2181,9 +2191,9 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Thu, 05 Jul 2007 07:55:27 GMT"/>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	      <accelerator key="V" modifiers="GDK_MOD1_MASK" signal="clicked"/>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">3</property>
 	      <property name="right_attach">4</property>
@@ -2195,7 +2205,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton55">
+	    <object class="GtkCheckButton" id="checkbutton55">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">C</property>
@@ -2205,9 +2215,9 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Thu, 05 Jul 2007 07:55:39 GMT"/>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	      <accelerator key="C" modifiers="GDK_MOD1_MASK" signal="clicked"/>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">4</property>
 	      <property name="right_attach">5</property>
@@ -2219,7 +2229,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton41">
+	    <object class="GtkCheckButton" id="checkbutton41">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">T</property>
@@ -2229,9 +2239,9 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	      <accelerator key="T" modifiers="GDK_MOD1_MASK" signal="clicked"/>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">0</property>
 	      <property name="right_attach">1</property>
@@ -2243,7 +2253,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton42">
+	    <object class="GtkCheckButton" id="checkbutton42">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">S</property>
@@ -2253,9 +2263,9 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	      <accelerator key="S" modifiers="GDK_MOD1_MASK" signal="clicked"/>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">1</property>
 	      <property name="right_attach">2</property>
@@ -2267,7 +2277,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton51">
+	    <object class="GtkCheckButton" id="checkbutton51">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">X</property>
@@ -2277,9 +2287,9 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled" last_modification_time="Wed, 04 Jul 2007 21:14:37 GMT"/>
+	      <signal name="toggled" handler="on_dbgregs_checkbutton_toggled"/>
 	      <accelerator key="X" modifiers="GDK_MOD1_MASK" signal="clicked"/>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">0</property>
 	      <property name="right_attach">1</property>
@@ -2291,7 +2301,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label44">
+	    <object class="GtkLabel" id="label44">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">I=</property>
 	      <property name="use_underline">False</property>
@@ -2307,7 +2317,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">3</property>
 	      <property name="right_attach">4</property>
@@ -2319,7 +2329,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkSpinButton" id="spinbutton44">
+	    <object class="GtkSpinButton" id="spinbutton44">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="climb_rate">1</property>
@@ -2328,9 +2338,9 @@
 	      <property name="update_policy">GTK_UPDATE_ALWAYS</property>
 	      <property name="snap_to_ticks">False</property>
 	      <property name="wrap">False</property>
-	      <property name="adjustment">1 0 7 1 0 0</property>
-	      <signal name="changed" handler="on_dbgregs_spinbutton_changed" last_modification_time="Wed, 04 Jul 2007 21:14:53 GMT"/>
-	    </widget>
+	      <property name="adjustment">adjustment1</property>
+	      <signal name="changed" handler="on_dbgregs_spinbutton_changed"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">4</property>
 	      <property name="right_attach">5</property>
@@ -2339,7 +2349,7 @@
 	      <property name="y_options"></property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">5</property>
@@ -2351,7 +2361,7 @@
       </child>
 
       <child>
-	<widget class="GtkEntry" id="entry14">
+	<object class="GtkEntry" id="entry14">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="editable">True</property>
@@ -2362,9 +2372,9 @@
 	  <property name="invisible_char">*</property>
 	  <property name="activates_default">False</property>
 	  <property name="width_chars">8</property>
-	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label14" last_modification_time="Thu, 05 Jul 2007 08:35:54 GMT"/>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label14" last_modification_time="Wed, 14 Nov 2007 16:40:42 GMT"/>
-	</widget>
+	  <signal name="key_press_event" handler="on_dbgregs_key_press_event" object="label14" swapped="yes"/>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" object="label14" swapped="yes"/>
+	</object>
 	<packing>
 	  <property name="left_attach">1</property>
 	  <property name="right_attach">2</property>
@@ -2376,7 +2386,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label10">
+	<object class="GtkLabel" id="label10">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="label" translatable="yes">D0=</property>
@@ -2393,8 +2403,8 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	  <signal name="button_press_event" handler="on_dbgregs_button_press_event" last_modification_time="Thu, 05 Jul 2007 08:45:38 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_dbgregs_button_press_event"/>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">1</property>
@@ -2404,8 +2414,8 @@
 	  <property name="y_options"></property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-</glade-interface>
+</interface>

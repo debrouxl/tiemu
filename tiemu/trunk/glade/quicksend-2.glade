@@ -1,9 +1,8 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
-
-<widget class="GtkDialog" id="quicksend_dbox">
+<object class="GtkDialog" id="quicksend_dbox">
   <property name="visible">True</property>
   <property name="title" translatable="yes">Quick send</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -20,18 +19,18 @@
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox2">
+    <object class="GtkVBox" id="dialog-vbox2">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area2">
+	<object class="GtkHButtonBox" id="dialog-action_area2">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="cancelbutton1">
+	    <object class="GtkButton" id="cancelbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -39,12 +38,11 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-6</property>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton1">
+	    <object class="GtkButton" id="okbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -52,10 +50,9 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -65,14 +62,14 @@
       </child>
 
       <child>
-	<widget class="GtkVBox" id="vbox3">
+	<object class="GtkVBox" id="vbox3">
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">5</property>
 
 	  <child>
-	    <widget class="GtkCheckButton" id="checkbutton1">
+	    <object class="GtkCheckButton" id="checkbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">_enable</property>
@@ -82,8 +79,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="qs_checkbutton1_toggled" last_modification_time="Mon, 04 Dec 2006 10:09:20 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="qs_checkbutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -92,30 +89,35 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkFileChooserButton" id="filechooserbutton1">
+	    <object class="GtkFileChooserButton" id="filechooserbutton1">
 	      <property name="visible">True</property>
 	      <property name="title" translatable="yes">Open file</property>
 	      <property name="action">GTK_FILE_CHOOSER_ACTION_OPEN</property>
 	      <property name="local_only">False</property>
 	      <property name="show_hidden">False</property>
 	      <property name="width_chars">-1</property>
-	      <signal name="selection_changed" handler="qs_filechooserbutton1_current_folder_changed" last_modification_time="Mon, 04 Dec 2006 10:09:27 GMT"/>
-	    </widget>
+	      <signal name="selection_changed" handler="qs_filechooserbutton1_current_folder_changed"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
 	      <property name="fill">False</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-</glade-interface>
+  <action-widgets>
+    <action-widget response="-6">cancelbutton1</action-widget>
+    <action-widget response="-5">okbutton1</action-widget>
+  </action-widgets>
+</object>
+
+</interface>

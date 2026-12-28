@@ -1,9 +1,8 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
-
-<widget class="GtkWindow" id="dbgbkpts_window">
+<object class="GtkWindow" id="dbgbkpts_window">
   <property name="can_focus">True</property>
   <property name="title" translatable="yes">Breakpoints</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -17,33 +16,32 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <signal name="delete_event" handler="on_dbgbkpts_window_delete_event" last_modification_time="Mon, 07 Jun 2004 08:06:10 GMT"/>
-  <signal name="window_state_event" handler="on_dbgbkpts_window_state_event" last_modification_time="Sun, 27 Feb 2005 08:33:43 GMT"/>
+  <signal name="delete_event" handler="on_dbgbkpts_window_delete_event"/>
+  <signal name="window_state_event" handler="on_dbgbkpts_window_state_event"/>
 
   <child>
-    <widget class="GtkVBox" id="vbox1">
+    <object class="GtkVBox" id="vbox1">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child>
-	<widget class="GtkToolbar" id="toolbar1">
+	<object class="GtkToolbar" id="toolbar1">
 	  <property name="visible">True</property>
 	  <property name="orientation">GTK_ORIENTATION_HORIZONTAL</property>
 	  <property name="toolbar_style">GTK_TOOLBAR_ICONS</property>
-	  <property name="tooltips">True</property>
 	  <property name="show_arrow">True</property>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button1">
+	    <object class="GtkToolButton" id="button1">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Add breakpoint</property>
+	      <property name="tooltip_text" translatable="yes">Add breakpoint</property>
 	      <property name="stock_id">gtk-add</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="dbgbkpts_button1_clicked" object="treeview1" last_modification_time="Fri, 04 Jun 2004 05:57:39 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="dbgbkpts_button1_clicked" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -51,15 +49,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button2">
+	    <object class="GtkToolButton" id="button2">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Remove breakpoint(s)</property>
+	      <property name="tooltip_text" translatable="yes">Remove breakpoint(s)</property>
 	      <property name="stock_id">gtk-remove</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="dbgbkpts_button2_clicked" object="treeview1" last_modification_time="Fri, 04 Jun 2004 05:57:28 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="dbgbkpts_button2_clicked" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -67,15 +65,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button3">
+	    <object class="GtkToolButton" id="button3">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Disable breakpoint</property>
+	      <property name="tooltip_text" translatable="yes">Disable breakpoint</property>
 	      <property name="stock_id">gtk-dialog-error</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="dbgbkpts_button3_clicked" object="treeview1" last_modification_time="Fri, 04 Jun 2004 05:57:46 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="dbgbkpts_button3_clicked" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -83,15 +81,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button4">
+	    <object class="GtkToolButton" id="button4">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Enable breakpoint</property>
+	      <property name="tooltip_text" translatable="yes">Enable breakpoint</property>
 	      <property name="stock_id">gtk-apply</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="dbgbkpts_button4_clicked" object="treeview1" last_modification_time="Fri, 04 Jun 2004 05:57:56 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="dbgbkpts_button4_clicked" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -99,21 +97,21 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="toolbutton1">
+	    <object class="GtkToolButton" id="toolbutton1">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Go to breakpoint location</property>
+	      <property name="tooltip_text" translatable="yes">Go to breakpoint location</property>
 	      <property name="stock_id">gtk-jump-to</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="dbgbkpts_button5_clicked" object="treeview1" last_modification_time="Sat, 28 Aug 2004 16:03:00 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="dbgbkpts_button5_clicked" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -122,7 +120,7 @@
       </child>
 
       <child>
-	<widget class="GtkScrolledWindow" id="scrolledwindow1">
+	<object class="GtkScrolledWindow" id="scrolledwindow1">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
@@ -131,9 +129,9 @@
 	  <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
 
 	  <child>
-	    <widget class="GtkTreeView" id="treeview1">
+	    <object class="GtkTreeView" id="treeview1">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Double-click a row to edit breakpoint values.</property>
+	      <property name="tooltip_text" translatable="yes">Double-click a row to edit breakpoint values.</property>
 	      <property name="can_focus">True</property>
 	      <property name="headers_visible">True</property>
 	      <property name="rules_hint">False</property>
@@ -142,10 +140,10 @@
 	      <property name="fixed_height_mode">False</property>
 	      <property name="hover_selection">False</property>
 	      <property name="hover_expand">False</property>
-	      <signal name="button_press_event" handler="on_treeview2_button_press_event" object="treeview1" last_modification_time="Mon, 15 Nov 2004 17:58:39 GMT"/>
-	    </widget>
+	      <signal name="button_press_event" handler="on_treeview2_button_press_event" object="treeview1" swapped="yes"/>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
@@ -154,7 +152,7 @@
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label1">
+	<object class="GtkLabel" id="label1">
 	  <property name="visible">True</property>
 	  <property name="label" translatable="yes">Breakpoint context:</property>
 	  <property name="use_underline">False</property>
@@ -170,7 +168,7 @@
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">5</property>
 	  <property name="expand">False</property>
@@ -179,57 +177,57 @@
       </child>
 
       <child>
-	<widget class="GtkStatusbar" id="statusbar1">
+	<object class="GtkStatusbar" id="statusbar1">
 	  <property name="visible">True</property>
 	  <property name="has_resize_grip">False</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-<widget class="GtkMenu" id="dbgbkpts_popup">
+<object class="GtkMenu" id="dbgbkpts_popup">
 
   <child>
-    <widget class="GtkMenuItem" id="bits1">
+    <object class="GtkMenuItem" id="bits1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Bits</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="dbgbkpts_bit_activate" last_modification_time="Thu, 12 Jul 2007 20:46:20 GMT"/>
-    </widget>
+      <signal name="activate" handler="dbgbkpts_bit_activate"/>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="data1">
+    <object class="GtkMenuItem" id="data1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Data</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="dbgbkpts_data_activate" last_modification_time="Fri, 04 Jun 2004 12:55:32 GMT"/>
-    </widget>
+      <signal name="activate" handler="dbgbkpts_data_activate"/>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="vector1">
+    <object class="GtkMenuItem" id="vector1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Vectors</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="dbgbkpts_vector_activate" last_modification_time="Fri, 04 Jun 2004 12:54:23 GMT"/>
-    </widget>
+      <signal name="activate" handler="dbgbkpts_vector_activate"/>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="prgmentry1">
+    <object class="GtkMenuItem" id="prgmentry1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Prgm entry</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="dbgbkpts_prgmentry1_activate" last_modification_time="Wed, 23 Feb 2005 09:34:13 GMT"/>
-    </widget>
+      <signal name="activate" handler="dbgbkpts_prgmentry1_activate"/>
+    </object>
   </child>
-</widget>
+</object>
 
-</glade-interface>
+</interface>

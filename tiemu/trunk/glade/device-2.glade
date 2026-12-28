@@ -1,9 +1,24 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
+<object class="GtkAdjustment" id="adjustment1">
+  <property name="lower">1</property>
+  <property name="upper">600</property>
+  <property name="value">10</property>
+  <property name="step_increment">1</property>
+  <property name="page_increment">10</property>
+</object>
 
-<widget class="GtkDialog" id="device_dbox">
+<object class="GtkAdjustment" id="adjustment2">
+  <property name="lower">1</property>
+  <property name="upper">50</property>
+  <property name="value">10</property>
+  <property name="step_increment">1</property>
+  <property name="page_increment">10</property>
+</object>
+
+<object class="GtkDialog" id="device_dbox">
   <property name="visible">True</property>
   <property name="title" translatable="yes">Communication Settings</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -20,18 +35,18 @@
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox2">
+    <object class="GtkVBox" id="dialog-vbox2">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area2">
+	<object class="GtkHButtonBox" id="dialog-action_area2">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="cancelbutton1">
+	    <object class="GtkButton" id="cancelbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -40,13 +55,12 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-6</property>
 	      <accelerator key="Escape" modifiers="0" signal="clicked"/>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton1">
+	    <object class="GtkButton" id="okbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -54,11 +68,10 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
 	      <accelerator key="Return" modifiers="0" signal="clicked"/>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -68,7 +81,7 @@
       </child>
 
       <child>
-	<widget class="GtkFrame" id="frame14">
+	<object class="GtkFrame" id="frame14">
 	  <property name="border_width">4</property>
 	  <property name="visible">True</property>
 	  <property name="label_xalign">0</property>
@@ -76,7 +89,7 @@
 	  <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 	  <child>
-	    <widget class="GtkTable" id="table5">
+	    <object class="GtkTable" id="table5">
 	      <property name="border_width">5</property>
 	      <property name="visible">True</property>
 	      <property name="n_rows">2</property>
@@ -86,7 +99,7 @@
 	      <property name="column_spacing">10</property>
 
 	      <child>
-		<widget class="GtkLabel" id="label9">
+		<object class="GtkLabel" id="label9">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Cable:</property>
 		  <property name="use_underline">False</property>
@@ -102,7 +115,7 @@
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="left_attach">0</property>
 		  <property name="right_attach">1</property>
@@ -114,7 +127,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label10">
+		<object class="GtkLabel" id="label10">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Port:</property>
 		  <property name="use_underline">False</property>
@@ -130,7 +143,7 @@
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="left_attach">0</property>
 		  <property name="right_attach">1</property>
@@ -142,7 +155,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label12">
+		<object class="GtkLabel" id="label12">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Timeout:</property>
 		  <property name="use_underline">False</property>
@@ -158,7 +171,7 @@
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="left_attach">2</property>
 		  <property name="right_attach">3</property>
@@ -170,7 +183,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label13">
+		<object class="GtkLabel" id="label13">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">Delay:</property>
 		  <property name="use_underline">False</property>
@@ -186,7 +199,7 @@
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="left_attach">2</property>
 		  <property name="right_attach">3</property>
@@ -198,7 +211,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkSpinButton" id="spinbutton_comm_timeout">
+		<object class="GtkSpinButton" id="spinbutton_comm_timeout">
 		  <property name="visible">True</property>
 		  <property name="can_focus">True</property>
 		  <property name="climb_rate">1</property>
@@ -207,9 +220,9 @@
 		  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
 		  <property name="snap_to_ticks">False</property>
 		  <property name="wrap">False</property>
-		  <property name="adjustment">10 1 600 1 10 10</property>
-		  <signal name="changed" handler="comm_spinbutton_timeout_changed" object="spinbutton_comm_timeout" last_modification_time="Mon, 05 Apr 2004 19:01:19 GMT"/>
-		</widget>
+		  <property name="adjustment">adjustment1</property>
+		  <signal name="changed" handler="comm_spinbutton_timeout_changed" object="spinbutton_comm_timeout" swapped="yes"/>
+		</object>
 		<packing>
 		  <property name="left_attach">3</property>
 		  <property name="right_attach">4</property>
@@ -220,7 +233,7 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkSpinButton" id="spinbutton_comm_delay">
+		<object class="GtkSpinButton" id="spinbutton_comm_delay">
 		  <property name="visible">True</property>
 		  <property name="can_focus">True</property>
 		  <property name="climb_rate">1</property>
@@ -229,9 +242,9 @@
 		  <property name="update_policy">GTK_UPDATE_ALWAYS</property>
 		  <property name="snap_to_ticks">False</property>
 		  <property name="wrap">False</property>
-		  <property name="adjustment">10 1 50 1 10 10</property>
-		  <signal name="changed" handler="comm_spinbutton_delay_changed" object="spinbutton_comm_delay" last_modification_time="Mon, 05 Apr 2004 19:01:42 GMT"/>
-		</widget>
+		  <property name="adjustment">adjustment2</property>
+		  <signal name="changed" handler="comm_spinbutton_delay_changed" object="spinbutton_comm_delay" swapped="yes"/>
+		</object>
 		<packing>
 		  <property name="left_attach">3</property>
 		  <property name="right_attach">4</property>
@@ -242,17 +255,19 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkComboBox" id="combobox2">
+		<object class="GtkComboBoxText" id="combobox2">
 		  <property name="visible">True</property>
-		  <property name="items" translatable="yes">None
-#1
-#2
-#3
-#4</property>
 		  <property name="add_tearoffs">True</property>
 		  <property name="focus_on_click">True</property>
-		  <signal name="changed" handler="on_device_combobox2_changed" last_modification_time="Fri, 08 May 2009 17:08:34 GMT"/>
-		</widget>
+		  <items>
+		    <item translatable="yes">None</item>
+		    <item translatable="yes">#1</item>
+		    <item translatable="yes">#2</item>
+		    <item translatable="yes">#3</item>
+		    <item translatable="yes">#4</item>
+		  </items>
+		  <signal name="changed" handler="on_device_combobox2_changed"/>
+		</object>
 		<packing>
 		  <property name="left_attach">1</property>
 		  <property name="right_attach">2</property>
@@ -263,21 +278,23 @@
 	      </child>
 
 	      <child>
-		<widget class="GtkComboBox" id="combobox1">
+		<object class="GtkComboBoxText" id="combobox1">
 		  <property name="visible">True</property>
-		  <property name="items" translatable="yes">None
-GrayLink
-BlackLink
-Parallel
-SilverLink
-DirectLink
-VTi
-TiEmu
-internal</property>
 		  <property name="add_tearoffs">False</property>
 		  <property name="focus_on_click">True</property>
-		  <signal name="changed" handler="on_device_combobox1_changed" last_modification_time="Fri, 08 May 2009 17:08:43 GMT"/>
-		</widget>
+		  <items>
+		    <item translatable="yes">None</item>
+		    <item translatable="yes">GrayLink</item>
+		    <item translatable="yes">BlackLink</item>
+		    <item translatable="yes">Parallel</item>
+		    <item translatable="yes">SilverLink</item>
+		    <item translatable="yes">DirectLink</item>
+		    <item translatable="yes">VTi</item>
+		    <item translatable="yes">TiEmu</item>
+		    <item translatable="yes">internal</item>
+		  </items>
+		  <signal name="changed" handler="on_device_combobox1_changed"/>
+		</object>
 		<packing>
 		  <property name="left_attach">1</property>
 		  <property name="right_attach">2</property>
@@ -286,11 +303,11 @@ internal</property>
 		  <property name="y_options">fill</property>
 		</packing>
 	      </child>
-	    </widget>
+	    </object>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label8">
+	  <child type="label">
+	    <object class="GtkLabel" id="label8">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Settings</property>
 	      <property name="use_underline">False</property>
@@ -306,20 +323,22 @@ internal</property>
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">label_item</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">False</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-</glade-interface>
+  <action-widgets>
+    <action-widget response="-6">cancelbutton1</action-widget>
+    <action-widget response="-5">okbutton1</action-widget>
+  </action-widgets>
+</object>
+
+</interface>

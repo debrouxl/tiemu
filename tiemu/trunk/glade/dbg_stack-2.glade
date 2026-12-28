@@ -1,9 +1,8 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
-
-<widget class="GtkWindow" id="dbgstack_window">
+<object class="GtkWindow" id="dbgstack_window">
   <property name="can_focus">True</property>
   <property name="title" translatable="yes">Stack</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -17,23 +16,23 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <signal name="delete_event" handler="on_dbgstack_window_delete_event" last_modification_time="Tue, 03 Aug 2004 17:32:53 GMT"/>
-  <signal name="window_state_event" handler="on_dbgstack_window_state_event" last_modification_time="Sun, 27 Feb 2005 08:34:26 GMT"/>
+  <signal name="delete_event" handler="on_dbgstack_window_delete_event"/>
+  <signal name="window_state_event" handler="on_dbgstack_window_state_event"/>
 
   <child>
-    <widget class="GtkVBox" id="vbox1">
+    <object class="GtkVBox" id="vbox1">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child>
-	<widget class="GtkHBox" id="hbox1">
+	<object class="GtkHBox" id="hbox1">
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">0</property>
 
 	  <child>
-	    <widget class="GtkLabel" id="label1">
+	    <object class="GtkLabel" id="label1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">A7 (stack) is:</property>
 	      <property name="use_underline">False</property>
@@ -49,7 +48,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -58,7 +57,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label2">
+	    <object class="GtkLabel" id="label2">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">USP</property>
 	      <property name="use_underline">False</property>
@@ -74,14 +73,14 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
 	      <property name="fill">True</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -90,7 +89,7 @@
       </child>
 
       <child>
-	<widget class="GtkNotebook" id="notebook1">
+	<object class="GtkNotebook" id="notebook1">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="show_tabs">True</property>
@@ -100,7 +99,7 @@
 	  <property name="enable_popup">False</property>
 
 	  <child>
-	    <widget class="GtkTreeView" id="treeview1">
+	    <object class="GtkTreeView" id="treeview1">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="headers_visible">True</property>
@@ -110,17 +109,17 @@
 	      <property name="fixed_height_mode">False</property>
 	      <property name="hover_selection">False</property>
 	      <property name="hover_expand">False</property>
-	      <signal name="key_press_event" handler="on_dbgstack_key_press_event" last_modification_time="Thu, 18 Nov 2004 21:52:46 GMT"/>
-	      <signal name="button_press_event" handler="on_dbgstack_button_press_event" last_modification_time="Wed, 14 Nov 2007 20:56:53 GMT"/>
-	    </widget>
+	      <signal name="key_press_event" handler="on_dbgstack_key_press_event"/>
+	      <signal name="button_press_event" handler="on_dbgstack_button_press_event"/>
+	    </object>
 	    <packing>
 	      <property name="tab_expand">False</property>
 	      <property name="tab_fill">True</property>
 	    </packing>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label3">
+	  <child type="tab">
+	    <object class="GtkLabel" id="label3">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">A7 (stack)</property>
 	      <property name="use_underline">False</property>
@@ -136,14 +135,11 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">tab</property>
-	    </packing>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkScrolledWindow" id="scrolledwindow2">
+	    <object class="GtkScrolledWindow" id="scrolledwindow2">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
@@ -152,7 +148,7 @@
 	      <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
 
 	      <child>
-		<widget class="GtkTreeView" id="treeview2">
+		<object class="GtkTreeView" id="treeview2">
 		  <property name="visible">True</property>
 		  <property name="can_focus">True</property>
 		  <property name="headers_visible">True</property>
@@ -162,18 +158,18 @@
 		  <property name="fixed_height_mode">False</property>
 		  <property name="hover_selection">False</property>
 		  <property name="hover_expand">False</property>
-		  <signal name="key_press_event" handler="on_dbgstack_key_press_event" last_modification_time="Thu, 18 Nov 2004 21:52:55 GMT"/>
-		</widget>
+		  <signal name="key_press_event" handler="on_dbgstack_key_press_event"/>
+		</object>
 	      </child>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="tab_expand">False</property>
 	      <property name="tab_fill">True</property>
 	    </packing>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label4">
+	  <child type="tab">
+	    <object class="GtkLabel" id="label4">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">A6 (frame)</property>
 	      <property name="use_underline">False</property>
@@ -189,33 +185,30 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">tab</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-<widget class="GtkMenu" id="dbgstack_popup">
+<object class="GtkMenu" id="dbgstack_popup">
 
   <child>
-    <widget class="GtkMenuItem" id="view_memory1">
+    <object class="GtkMenuItem" id="view_memory1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">View _memory</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_dbgstack_view_memory1_activate" last_modification_time="Wed, 14 Nov 2007 20:56:10 GMT"/>
+      <signal name="activate" handler="on_dbgstack_view_memory1_activate"/>
       <accelerator key="M" modifiers="GDK_CONTROL_MASK" signal="activate"/>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-</glade-interface>
+</interface>

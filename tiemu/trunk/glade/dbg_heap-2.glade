@@ -1,9 +1,8 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
-
-<widget class="GtkWindow" id="dbgheap_window">
+<object class="GtkWindow" id="dbgheap_window">
   <property name="can_focus">True</property>
   <property name="title" translatable="yes">Heap</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -17,11 +16,11 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <signal name="delete_event" handler="on_dbgheap_window_delete_event" last_modification_time="Wed, 30 Jun 2004 12:57:10 GMT"/>
-  <signal name="window_state_event" handler="on_dbgheap_window_state_event" last_modification_time="Sun, 27 Feb 2005 08:35:05 GMT"/>
+  <signal name="delete_event" handler="on_dbgheap_window_delete_event"/>
+  <signal name="window_state_event" handler="on_dbgheap_window_state_event"/>
 
   <child>
-    <widget class="GtkScrolledWindow" id="scrolledwindow1">
+    <object class="GtkScrolledWindow" id="scrolledwindow1">
       <property name="visible">True</property>
       <property name="can_focus">True</property>
       <property name="hscrollbar_policy">GTK_POLICY_NEVER</property>
@@ -30,9 +29,9 @@
       <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
 
       <child>
-	<widget class="GtkTreeView" id="treeview1">
+	<object class="GtkTreeView" id="treeview1">
 	  <property name="visible">True</property>
-	  <property name="tooltip" translatable="yes">Double click rowl to open tab in the memory window at the handle address.</property>
+	  <property name="tooltip_text" translatable="yes">Double click rowl to open tab in the memory window at the handle address.</property>
 	  <property name="can_focus">True</property>
 	  <property name="headers_visible">True</property>
 	  <property name="rules_hint">False</property>
@@ -41,24 +40,24 @@
 	  <property name="fixed_height_mode">False</property>
 	  <property name="hover_selection">False</property>
 	  <property name="hover_expand">False</property>
-	  <signal name="button_press_event" handler="on_heap_button_press_event" last_modification_time="Mon, 20 Sep 2004 17:41:32 GMT"/>
-	</widget>
+	  <signal name="button_press_event" handler="on_heap_button_press_event"/>
+	</object>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-<widget class="GtkMenu" id="dbgheap_popup">
+<object class="GtkMenu" id="dbgheap_popup">
 
   <child>
-    <widget class="GtkMenuItem" id="view_memory1">
+    <object class="GtkMenuItem" id="view_memory1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">View _memory</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_dbgheap_view_memory1_activate" last_modification_time="Wed, 14 Nov 2007 20:33:18 GMT"/>
+      <signal name="activate" handler="on_dbgheap_view_memory1_activate"/>
       <accelerator key="G" modifiers="GDK_CONTROL_MASK" signal="activate"/>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-</glade-interface>
+</interface>

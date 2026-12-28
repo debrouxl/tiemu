@@ -1,9 +1,8 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
-
-<widget class="GtkDialog" id="step1_dbox">
+<object class="GtkDialog" id="step1_dbox">
   <property name="visible">True</property>
   <property name="title" translatable="yes">TiEmu wizard</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -20,18 +19,18 @@
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox4">
+    <object class="GtkVBox" id="dialog-vbox4">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area4">
+	<object class="GtkHButtonBox" id="dialog-action_area4">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="cancelbutton1">
+	    <object class="GtkButton" id="cancelbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -39,12 +38,11 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-6</property>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="applybutton1">
+	    <object class="GtkButton" id="applybutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -52,12 +50,11 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-10</property>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton1">
+	    <object class="GtkButton" id="okbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -65,10 +62,9 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -78,14 +74,14 @@
       </child>
 
       <child>
-	<widget class="GtkVBox" id="vbox4">
+	<object class="GtkVBox" id="vbox4">
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">5</property>
 
 	  <child>
-	    <widget class="GtkLabel" id="label19">
+	    <object class="GtkLabel" id="label19">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Welcome to TiEmu 3, the Linux/Win32 TI emulator.</property>
 	      <property name="use_underline">False</property>
@@ -101,7 +97,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -110,9 +106,9 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkHSeparator" id="hseparator4">
+	    <object class="GtkHSeparator" id="hseparator4">
 	      <property name="visible">True</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -121,7 +117,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton1">
+	    <object class="GtkRadioButton" id="radiobutton1">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">I want to use PedRom (GPL'ed replacement OS) 
@@ -132,8 +128,8 @@ shipped with TiEmu.</property>
 	      <property name="active">True</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="step1_on_radiobutton1_toggled" last_modification_time="Tue, 08 Jul 2003 12:26:04 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="step1_on_radiobutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -142,7 +138,7 @@ shipped with TiEmu.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton2">
+	    <object class="GtkRadioButton" id="radiobutton2">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">You have downloaded a FLASH upgrade on the TI
@@ -154,8 +150,8 @@ website.</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
 	      <property name="group">radiobutton1</property>
-	      <signal name="toggled" handler="step1_on_radiobutton2_toggled" last_modification_time="Tue, 08 Jul 2003 12:26:14 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="step1_on_radiobutton2_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -164,7 +160,7 @@ website.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton3">
+	    <object class="GtkRadioButton" id="radiobutton3">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">You already have a ROM dump.</property>
@@ -175,8 +171,8 @@ website.</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
 	      <property name="group">radiobutton1</property>
-	      <signal name="toggled" handler="step1_on_radiobutton3_toggled" last_modification_time="Tue, 08 Jul 2003 12:26:22 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="step1_on_radiobutton3_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -185,7 +181,7 @@ website.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton4">
+	    <object class="GtkRadioButton" id="radiobutton4">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">You want to use TiLP or another dumping program 
@@ -197,8 +193,8 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
 	      <property name="group">radiobutton1</property>
-	      <signal name="toggled" handler="step1_on_radiobutton4_toggled" last_modification_time="Thu, 24 Feb 2005 16:15:33 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="step1_on_radiobutton4_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -207,9 +203,9 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkHSeparator" id="hseparator5">
+	    <object class="GtkHSeparator" id="hseparator5">
 	      <property name="visible">True</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -218,7 +214,7 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label20">
+	    <object class="GtkLabel" id="label20">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Remind you that you can not distribute your ROM dump(s). They are copyrighted by Texas Instruments.</property>
 	      <property name="use_underline">False</property>
@@ -234,25 +230,31 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
 	      <property name="fill">False</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-<widget class="GtkDialog" id="step3_dbox">
+  <action-widgets>
+    <action-widget response="-6">cancelbutton1</action-widget>
+    <action-widget response="-10">applybutton1</action-widget>
+    <action-widget response="-5">okbutton1</action-widget>
+  </action-widgets>
+</object>
+
+<object class="GtkDialog" id="step3_dbox">
   <property name="visible">True</property>
   <property name="title" translatable="yes">TiEmu wizard</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -269,18 +271,18 @@ to get a ROM dump of your calculator ROM.</property>
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox5">
+    <object class="GtkVBox" id="dialog-vbox5">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area5">
+	<object class="GtkHButtonBox" id="dialog-action_area5">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="cancelbutton2">
+	    <object class="GtkButton" id="cancelbutton2">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -288,12 +290,11 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-6</property>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="applybutton2">
+	    <object class="GtkButton" id="applybutton2">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -301,12 +302,11 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-10</property>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton2">
+	    <object class="GtkButton" id="okbutton2">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -314,10 +314,9 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -327,14 +326,14 @@ to get a ROM dump of your calculator ROM.</property>
       </child>
 
       <child>
-	<widget class="GtkVBox" id="vbox5">
+	<object class="GtkVBox" id="vbox5">
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">0</property>
 
 	  <child>
-	    <widget class="GtkLabel" id="label21">
+	    <object class="GtkLabel" id="label21">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">TiEmu is now set  up and ready for use. Some tips on how to use the emulator:</property>
 	      <property name="use_underline">False</property>
@@ -350,7 +349,7 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -359,9 +358,9 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkHSeparator" id="hseparator6">
+	    <object class="GtkHSeparator" id="hseparator6">
 	      <property name="visible">True</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -370,14 +369,14 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkVBox" id="vbox6">
+	    <object class="GtkVBox" id="vbox6">
 	      <property name="border_width">5</property>
 	      <property name="visible">True</property>
 	      <property name="homogeneous">False</property>
 	      <property name="spacing">0</property>
 
 	      <child>
-		<widget class="GtkLabel" id="label22">
+		<object class="GtkLabel" id="label22">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">* You have access to a popup menu by right-clicking in the emulator's window.</property>
 		  <property name="use_underline">False</property>
@@ -393,7 +392,7 @@ to get a ROM dump of your calculator ROM.</property>
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="padding">0</property>
 		  <property name="expand">False</property>
@@ -402,7 +401,7 @@ to get a ROM dump of your calculator ROM.</property>
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label23">
+		<object class="GtkLabel" id="label23">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">* To use keys, use mouse or keyboard</property>
 		  <property name="use_underline">False</property>
@@ -418,7 +417,7 @@ to get a ROM dump of your calculator ROM.</property>
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="padding">0</property>
 		  <property name="expand">False</property>
@@ -427,7 +426,7 @@ to get a ROM dump of your calculator ROM.</property>
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label24">
+		<object class="GtkLabel" id="label24">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">* To change to a different calculator or ROM version, use an item of the ROM menu.</property>
 		  <property name="use_underline">False</property>
@@ -443,7 +442,7 @@ to get a ROM dump of your calculator ROM.</property>
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="padding">0</property>
 		  <property name="expand">False</property>
@@ -452,7 +451,7 @@ to get a ROM dump of your calculator ROM.</property>
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label25">
+		<object class="GtkLabel" id="label25">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">* You can save the emulator state and config.</property>
 		  <property name="use_underline">False</property>
@@ -468,7 +467,7 @@ to get a ROM dump of your calculator ROM.</property>
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="padding">0</property>
 		  <property name="expand">False</property>
@@ -477,7 +476,7 @@ to get a ROM dump of your calculator ROM.</property>
 	      </child>
 
 	      <child>
-		<widget class="GtkLabel" id="label26">
+		<object class="GtkLabel" id="label26">
 		  <property name="visible">True</property>
 		  <property name="label" translatable="yes">* If your calculator screen is blank, use 'Ctrl' with '+/-' for adjusting contrast.</property>
 		  <property name="use_underline">False</property>
@@ -493,14 +492,14 @@ to get a ROM dump of your calculator ROM.</property>
 		  <property name="width_chars">-1</property>
 		  <property name="single_line_mode">False</property>
 		  <property name="angle">0</property>
-		</widget>
+		</object>
 		<packing>
 		  <property name="padding">0</property>
 		  <property name="expand">False</property>
 		  <property name="fill">False</property>
 		</packing>
 	      </child>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -509,9 +508,9 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkHSeparator" id="hseparator7">
+	    <object class="GtkHSeparator" id="hseparator7">
 	      <property name="visible">True</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -520,7 +519,7 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label27">
+	    <object class="GtkLabel" id="label27">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Click the 'Finish' button to start TiEmu.</property>
 	      <property name="use_underline">False</property>
@@ -536,25 +535,31 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
 	      <property name="fill">False</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-<widget class="GtkDialog" id="msg_dbox">
+  <action-widgets>
+    <action-widget response="-6">cancelbutton2</action-widget>
+    <action-widget response="-10">applybutton2</action-widget>
+    <action-widget response="-5">okbutton2</action-widget>
+  </action-widgets>
+</object>
+
+<object class="GtkDialog" id="msg_dbox">
   <property name="visible">True</property>
   <property name="title" translatable="yes">TiEmu wizard</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -571,18 +576,18 @@ to get a ROM dump of your calculator ROM.</property>
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox6">
+    <object class="GtkVBox" id="dialog-vbox6">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area6">
+	<object class="GtkHButtonBox" id="dialog-action_area6">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton3">
+	    <object class="GtkButton" id="okbutton3">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -590,10 +595,9 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -603,7 +607,7 @@ to get a ROM dump of your calculator ROM.</property>
       </child>
 
       <child>
-	<widget class="GtkLabel" id="label28">
+	<object class="GtkLabel" id="label28">
 	  <property name="visible">True</property>
 	  <property name="label" translatable="yes">If you want to get a ROM dump with TiLP, you will have to download it from: &lt;http://tilp.info&gt;Be sure to read the user's manual!</property>
 	  <property name="use_underline">False</property>
@@ -619,18 +623,22 @@ to get a ROM dump of your calculator ROM.</property>
 	  <property name="width_chars">-1</property>
 	  <property name="single_line_mode">False</property>
 	  <property name="angle">0</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
 	  <property name="fill">False</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-<widget class="GtkDialog" id="wait_dbox">
+  <action-widgets>
+    <action-widget response="-5">okbutton3</action-widget>
+  </action-widgets>
+</object>
+
+<object class="GtkDialog" id="wait_dbox">
   <property name="visible">True</property>
   <property name="title" translatable="yes">TiEmu wizard</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -647,18 +655,18 @@ to get a ROM dump of your calculator ROM.</property>
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox7">
+    <object class="GtkVBox" id="dialog-vbox7">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area7">
+	<object class="GtkHButtonBox" id="dialog-action_area7">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton4">
+	    <object class="GtkButton" id="okbutton4">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -666,10 +674,9 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -679,14 +686,14 @@ to get a ROM dump of your calculator ROM.</property>
       </child>
 
       <child>
-	<widget class="GtkVBox" id="vbox7">
+	<object class="GtkVBox" id="vbox7">
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">5</property>
 
 	  <child>
-	    <widget class="GtkLabel" id="label29">
+	    <object class="GtkLabel" id="label29">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">The FLASH upgrade you have selected is being to be converted into a TiEmu image. Please wait...</property>
 	      <property name="use_underline">False</property>
@@ -702,7 +709,7 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -711,9 +718,9 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkHSeparator" id="hseparator8">
+	    <object class="GtkHSeparator" id="hseparator8">
 	      <property name="visible">True</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -722,7 +729,7 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label30">
+	    <object class="GtkLabel" id="label30">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Note also that the converted image will not have a boot block.</property>
 	      <property name="use_underline">False</property>
@@ -738,22 +745,26 @@ to get a ROM dump of your calculator ROM.</property>
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
 	      <property name="fill">False</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-</glade-interface>
+  <action-widgets>
+    <action-widget response="-5">okbutton4</action-widget>
+  </action-widgets>
+</object>
+
+</interface>

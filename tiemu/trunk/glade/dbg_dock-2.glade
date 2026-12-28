@@ -1,9 +1,8 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
-
-<widget class="GtkWindow" id="dbgdock_window">
+<object class="GtkWindow" id="dbgdock_window">
   <property name="can_focus">True</property>
   <property name="title" translatable="yes">TiEmu Dock</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -17,11 +16,11 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <signal name="delete_event" handler="on_dbgcode_window_delete_event" last_modification_time="Thu, 13 Dec 2007 16:47:04 GMT"/>
-  <signal name="window_state_event" handler="on_dbgcode_window_state_event" last_modification_time="Thu, 13 Dec 2007 16:47:53 GMT"/>
+  <signal name="delete_event" handler="on_dbgcode_window_delete_event"/>
+  <signal name="window_state_event" handler="on_dbgcode_window_state_event"/>
 
   <child>
-    <widget class="GtkTable" id="table1">
+    <object class="GtkTable" id="table1">
       <property name="visible">True</property>
       <property name="n_rows">3</property>
       <property name="n_columns">4</property>
@@ -30,7 +29,7 @@
       <property name="column_spacing">0</property>
 
       <child>
-	<widget class="GtkFrame" id="frame5">
+	<object class="GtkFrame" id="frame5">
 	  <property name="visible">True</property>
 	  <property name="label_xalign">0</property>
 	  <property name="label_yalign">0.5</property>
@@ -40,8 +39,8 @@
 	    <placeholder/>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label5">
+	  <child type="label">
+	    <object class="GtkLabel" id="label5">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Memory</property>
 	      <property name="use_underline">False</property>
@@ -57,12 +56,9 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">label_item</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">3</property>
@@ -73,7 +69,7 @@
       </child>
 
       <child>
-	<widget class="GtkFrame" id="frame6">
+	<object class="GtkFrame" id="frame6">
 	  <property name="visible">True</property>
 	  <property name="label_xalign">0</property>
 	  <property name="label_yalign">0.5</property>
@@ -83,8 +79,8 @@
 	    <placeholder/>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label6">
+	  <child type="label">
+	    <object class="GtkLabel" id="label6">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Heap</property>
 	      <property name="use_underline">False</property>
@@ -100,12 +96,9 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">label_item</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -117,7 +110,7 @@
       </child>
 
       <child>
-	<widget class="GtkFrame" id="frame3">
+	<object class="GtkFrame" id="frame3">
 	  <property name="visible">True</property>
 	  <property name="label_xalign">0</property>
 	  <property name="label_yalign">0.5</property>
@@ -127,8 +120,8 @@
 	    <placeholder/>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label3">
+	  <child type="label">
+	    <object class="GtkLabel" id="label3">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Breakpoints</property>
 	      <property name="use_underline">False</property>
@@ -144,12 +137,9 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">label_item</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">2</property>
 	  <property name="right_attach">4</property>
@@ -161,7 +151,7 @@
       </child>
 
       <child>
-	<widget class="GtkFrame" id="frame1">
+	<object class="GtkFrame" id="frame1">
 	  <property name="visible">True</property>
 	  <property name="label_xalign">0</property>
 	  <property name="label_yalign">0.5</property>
@@ -171,8 +161,8 @@
 	    <placeholder/>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label1">
+	  <child type="label">
+	    <object class="GtkLabel" id="label1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Stack</property>
 	      <property name="use_underline">False</property>
@@ -188,12 +178,9 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">label_item</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">3</property>
 	  <property name="right_attach">4</property>
@@ -205,7 +192,7 @@
       </child>
 
       <child>
-	<widget class="GtkFrame" id="frame2">
+	<object class="GtkFrame" id="frame2">
 	  <property name="visible">True</property>
 	  <property name="label_xalign">0</property>
 	  <property name="label_yalign">0.5</property>
@@ -215,8 +202,8 @@
 	    <placeholder/>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label2">
+	  <child type="label">
+	    <object class="GtkLabel" id="label2">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Registers</property>
 	      <property name="use_underline">False</property>
@@ -232,12 +219,9 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">label_item</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">2</property>
 	  <property name="right_attach">3</property>
@@ -249,7 +233,7 @@
       </child>
 
       <child>
-	<widget class="GtkFrame" id="frame4">
+	<object class="GtkFrame" id="frame4">
 	  <property name="visible">True</property>
 	  <property name="label_xalign">0</property>
 	  <property name="label_yalign">0.5</property>
@@ -259,8 +243,8 @@
 	    <placeholder/>
 	  </child>
 
-	  <child>
-	    <widget class="GtkLabel" id="label4">
+	  <child type="label">
+	    <object class="GtkLabel" id="label4">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Disassembly</property>
 	      <property name="use_underline">False</property>
@@ -276,12 +260,9 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
-	    <packing>
-	      <property name="type">label_item</property>
-	    </packing>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="left_attach">0</property>
 	  <property name="right_attach">2</property>
@@ -289,8 +270,8 @@
 	  <property name="bottom_attach">2</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-</glade-interface>
+</interface>

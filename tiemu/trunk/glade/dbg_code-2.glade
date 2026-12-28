@@ -1,11 +1,79 @@
-<?xml version="1.0" standalone="no"?> <!--*- mode: xml -*-->
-<!DOCTYPE glade-interface SYSTEM "http://glade.gnome.org/glade-2.0.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+<requires lib="gtk+" version="2.24"/>
 
-<glade-interface>
+<object class="GtkImage" id="image312">
+  <property name="visible">True</property>
+  <property name="stock">gtk-yes</property>
+  <property name="icon_size">1</property>
+  <property name="xalign">0.5</property>
+  <property name="yalign">0.5</property>
+  <property name="xpad">0</property>
+  <property name="ypad">0</property>
+</object>
 
-<widget class="GtkWindow" id="dbgcode_window">
+<object class="GtkImage" id="image313">
+  <property name="visible">True</property>
+  <property name="stock">gtk-jump-to</property>
+  <property name="icon_size">1</property>
+  <property name="xalign">0.5</property>
+  <property name="yalign">0.5</property>
+  <property name="xpad">0</property>
+  <property name="ypad">0</property>
+</object>
+
+<object class="GtkImage" id="image314">
+  <property name="visible">True</property>
+  <property name="stock">gtk-redo</property>
+  <property name="icon_size">1</property>
+  <property name="xalign">0.5</property>
+  <property name="yalign">0.5</property>
+  <property name="xpad">0</property>
+  <property name="ypad">0</property>
+</object>
+
+<object class="GtkImage" id="image315">
+  <property name="visible">True</property>
+  <property name="stock">gtk-undo</property>
+  <property name="icon_size">1</property>
+  <property name="xalign">0.5</property>
+  <property name="yalign">0.5</property>
+  <property name="xpad">0</property>
+  <property name="ypad">0</property>
+</object>
+
+<object class="GtkImage" id="image316">
+  <property name="visible">True</property>
+  <property name="stock">gtk-goto-last</property>
+  <property name="icon_size">1</property>
+  <property name="xalign">0.5</property>
+  <property name="yalign">0.5</property>
+  <property name="xpad">0</property>
+  <property name="ypad">0</property>
+</object>
+
+<object class="GtkImage" id="image317">
+  <property name="visible">True</property>
+  <property name="stock">gtk-no</property>
+  <property name="icon_size">1</property>
+  <property name="xalign">0.5</property>
+  <property name="yalign">0.5</property>
+  <property name="xpad">0</property>
+  <property name="ypad">0</property>
+</object>
+
+<object class="GtkImage" id="image318">
+  <property name="visible">True</property>
+  <property name="stock">gtk-quit</property>
+  <property name="icon_size">1</property>
+  <property name="xalign">0.5</property>
+  <property name="yalign">0.5</property>
+  <property name="xpad">0</property>
+  <property name="ypad">0</property>
+</object>
+
+<object class="GtkWindow" id="dbgcode_window">
   <property name="can_focus">True</property>
-  <property name="has_focus">True</property>
   <property name="title" translatable="yes">Disassembly</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
   <property name="window_position">GTK_WIN_POS_NONE</property>
@@ -18,417 +86,340 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_NORMAL</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <signal name="delete_event" handler="on_dbgcode_window_delete_event" last_modification_time="Mon, 07 Jun 2004 08:07:55 GMT"/>
-  <signal name="window_state_event" handler="on_dbgcode_window_state_event" last_modification_time="Sun, 27 Feb 2005 08:32:40 GMT"/>
+  <signal name="delete_event" handler="on_dbgcode_window_delete_event"/>
+  <signal name="window_state_event" handler="on_dbgcode_window_state_event"/>
 
   <child>
-    <widget class="GtkVBox" id="vbox1">
+    <object class="GtkVBox" id="vbox1">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child>
-	<widget class="GtkMenuBar" id="menubar1">
+	<object class="GtkMenuBar" id="menubar1">
 	  <property name="visible">True</property>
 
 	  <child>
-	    <widget class="GtkMenuItem" id="debug1">
+	    <object class="GtkMenuItem" id="debug1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">_Debug</property>
 	      <property name="use_underline">True</property>
 
-	      <child>
-		<widget class="GtkMenu" id="debug1_menu">
+	      <child type="submenu">
+		<object class="GtkMenu" id="debug1_menu">
 
 		  <child>
-		    <widget class="GtkImageMenuItem" id="run1">
+		    <object class="GtkImageMenuItem" id="run1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Run</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_run1_activate" last_modification_time="Sat, 12 Jun 2004 20:20:19 GMT"/>
+		      <property name="image">image312</property>
+		      <signal name="activate" handler="on_run1_activate"/>
 		      <accelerator key="F5" modifiers="0" signal="activate"/>
-
-		      <child internal-child="image">
-			<widget class="GtkImage" id="image312">
-			  <property name="visible">True</property>
-			  <property name="stock">gtk-yes</property>
-			  <property name="icon_size">1</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			</widget>
-		      </child>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkImageMenuItem" id="step1">
+		    <object class="GtkImageMenuItem" id="step1">
 		      <property name="visible">True</property>
-		      <property name="tooltip" translatable="yes">Step into (single step)</property>
+		      <property name="tooltip_text" translatable="yes">Step into (single step)</property>
 		      <property name="label" translatable="yes">Step _in</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_step1_activate" last_modification_time="Sat, 12 Jun 2004 20:22:41 GMT"/>
+		      <property name="image">image313</property>
+		      <signal name="activate" handler="on_step1_activate"/>
 		      <accelerator key="F7" modifiers="0" signal="activate"/>
-
-		      <child internal-child="image">
-			<widget class="GtkImage" id="image313">
-			  <property name="visible">True</property>
-			  <property name="stock">gtk-jump-to</property>
-			  <property name="icon_size">1</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			</widget>
-		      </child>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkImageMenuItem" id="step_over1">
+		    <object class="GtkImageMenuItem" id="step_over1">
 		      <property name="visible">True</property>
-		      <property name="tooltip" translatable="yes">Step over (skip subroutine)</property>
+		      <property name="tooltip_text" translatable="yes">Step over (skip subroutine)</property>
 		      <property name="label" translatable="yes">Step _over</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_step_over1_activate" last_modification_time="Sat, 12 Jun 2004 20:22:41 GMT"/>
+		      <property name="image">image314</property>
+		      <signal name="activate" handler="on_step_over1_activate"/>
 		      <accelerator key="F8" modifiers="0" signal="activate"/>
-
-		      <child internal-child="image">
-			<widget class="GtkImage" id="image314">
-			  <property name="visible">True</property>
-			  <property name="stock">gtk-redo</property>
-			  <property name="icon_size">1</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			</widget>
-		      </child>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkImageMenuItem" id="step_out1">
+		    <object class="GtkImageMenuItem" id="step_out1">
 		      <property name="visible">True</property>
-		      <property name="tooltip" translatable="yes">Step out (return to caller)</property>
+		      <property name="tooltip_text" translatable="yes">Step out (return to caller)</property>
 		      <property name="label" translatable="yes">Step ou_t</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_step_out1_activate" last_modification_time="Tue, 20 Jul 2004 13:13:51 GMT"/>
+		      <property name="image">image315</property>
+		      <signal name="activate" handler="on_step_out1_activate"/>
 		      <accelerator key="F9" modifiers="0" signal="activate"/>
-
-		      <child internal-child="image">
-			<widget class="GtkImage" id="image315">
-			  <property name="visible">True</property>
-			  <property name="stock">gtk-undo</property>
-			  <property name="icon_size">1</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			</widget>
-		      </child>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkImageMenuItem" id="run_to_cursor1">
+		    <object class="GtkImageMenuItem" id="run_to_cursor1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">Run to _cursor</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_run_to_cursor1_activate" last_modification_time="Sat, 12 Jun 2004 20:22:41 GMT"/>
+		      <property name="image">image316</property>
+		      <signal name="activate" handler="on_run_to_cursor1_activate"/>
 		      <accelerator key="F4" modifiers="0" signal="activate"/>
-
-		      <child internal-child="image">
-			<widget class="GtkImage" id="image316">
-			  <property name="visible">True</property>
-			  <property name="stock">gtk-goto-last</property>
-			  <property name="icon_size">1</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			</widget>
-		      </child>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkImageMenuItem" id="break1">
+		    <object class="GtkImageMenuItem" id="break1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Break</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_break1_activate" last_modification_time="Sat, 12 Jun 2004 20:22:41 GMT"/>
+		      <property name="image">image317</property>
+		      <signal name="activate" handler="on_break1_activate"/>
 		      <accelerator key="F11" modifiers="0" signal="activate"/>
-
-		      <child internal-child="image">
-			<widget class="GtkImage" id="image317">
-			  <property name="visible">True</property>
-			  <property name="stock">gtk-no</property>
-			  <property name="icon_size">1</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			</widget>
-		      </child>
-		    </widget>
+		    </object>
 		  </child>
-		</widget>
+		</object>
 	      </child>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkMenuItem" id="log1">
+	    <object class="GtkMenuItem" id="log1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">_Log</property>
 	      <property name="use_underline">True</property>
 
-	      <child>
-		<widget class="GtkMenu" id="log1_menu">
+	      <child type="submenu">
+		<object class="GtkMenu" id="log1_menu">
 
 		  <child>
-		    <widget class="GtkMenuItem" id="linkport1">
+		    <object class="GtkMenuItem" id="linkport1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Linkport</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_linkport1_activate" last_modification_time="Tue, 26 Sep 2006 06:19:32 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_linkport1_activate"/>
+		    </object>
 		  </child>
-		</widget>
+		</object>
 	      </child>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkMenuItem" id="windows1">
+	    <object class="GtkMenuItem" id="windows1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Windows</property>
 	      <property name="use_underline">True</property>
 
-	      <child>
-		<widget class="GtkMenu" id="windows1_menu">
+	      <child type="submenu">
+		<object class="GtkMenu" id="windows1_menu">
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="registers1">
+		    <object class="GtkCheckMenuItem" id="registers1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Registers</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_registers1_activate" last_modification_time="Sat, 12 Jun 2004 20:22:41 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_registers1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="breakpoints1">
+		    <object class="GtkCheckMenuItem" id="breakpoints1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Breakpoints</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_breakpoints1_activate" last_modification_time="Sat, 12 Jun 2004 20:22:41 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_breakpoints1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="memory1">
+		    <object class="GtkCheckMenuItem" id="memory1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Memory</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_memory1_activate" last_modification_time="Sat, 12 Jun 2004 20:22:41 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_memory1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="pc_log1">
+		    <object class="GtkCheckMenuItem" id="pc_log1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_PC trace</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_pc_log1_activate" last_modification_time="Sun, 13 Jun 2004 16:29:36 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_pc_log1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="stack_frame1">
+		    <object class="GtkCheckMenuItem" id="stack_frame1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Stack frame</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_stack_frame1_activate" last_modification_time="Tue, 03 Aug 2004 17:42:41 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_stack_frame1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="heap_frame1">
+		    <object class="GtkCheckMenuItem" id="heap_frame1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Heap (handles)</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_heap_frame1_activate" last_modification_time="Tue, 03 Aug 2004 17:42:41 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_heap_frame1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="ioports1">
+		    <object class="GtkCheckMenuItem" id="ioports1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_I/O ports</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_ioports_frame1_activate" last_modification_time="Thu, 04 Aug 2005 13:37:42 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_ioports_frame1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkSeparatorMenuItem" id="separator2">
+		    <object class="GtkSeparatorMenuItem" id="separator2">
 		      <property name="visible">True</property>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="dock_mode1">
+		    <object class="GtkCheckMenuItem" id="dock_mode1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">Dock Mode</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">True</property>
-		      <signal name="activate" handler="on_dockmode1_activate" last_modification_time="Thu, 13 Dec 2007 20:42:19 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_dockmode1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkCheckMenuItem" id="transient1">
+		    <object class="GtkCheckMenuItem" id="transient1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Group windows</property>
 		      <property name="use_underline">True</property>
 		      <property name="active">False</property>
-		      <signal name="activate" handler="on_transient1_activate" last_modification_time="Fri, 26 Aug 2005 14:36:19 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_transient1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkSeparatorMenuItem" id="separator4">
+		    <object class="GtkSeparatorMenuItem" id="separator4">
 		      <property name="visible">True</property>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkMenuItem" id="show_all1">
+		    <object class="GtkMenuItem" id="show_all1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Show all</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_show_all1_activate" last_modification_time="Sun, 27 Feb 2005 07:58:36 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_show_all1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkMenuItem" id="hide_all1">
+		    <object class="GtkMenuItem" id="hide_all1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Hide all</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_hide_all1_activate" last_modification_time="Sun, 27 Feb 2005 07:58:36 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_hide_all1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkMenuItem" id="minimize_all1">
+		    <object class="GtkMenuItem" id="minimize_all1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">M_inimize all</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_minimize_all1_activate" last_modification_time="Sat, 03 Jul 2004 20:34:56 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_minimize_all1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkMenuItem" id="maximize_all1">
+		    <object class="GtkMenuItem" id="maximize_all1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">M_aximize all</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_maximize_all1_activate" last_modification_time="Sat, 03 Jul 2004 20:34:56 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_maximize_all1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkMenuItem" id="restore_all1">
+		    <object class="GtkMenuItem" id="restore_all1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Restore all</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_restore_all1_activate" last_modification_time="Sun, 27 Feb 2005 07:58:36 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_restore_all1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkSeparatorMenuItem" id="separator3">
+		    <object class="GtkSeparatorMenuItem" id="separator3">
 		      <property name="visible">True</property>
-		    </widget>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkImageMenuItem" id="quit1">
+		    <object class="GtkImageMenuItem" id="quit1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Quit</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_quit1_activate" last_modification_time="Sat, 12 Jun 2004 20:24:01 GMT"/>
+		      <property name="image">image318</property>
+		      <signal name="activate" handler="on_quit1_activate"/>
 		      <accelerator key="Q" modifiers="GDK_CONTROL_MASK" signal="activate"/>
-
-		      <child internal-child="image">
-			<widget class="GtkImage" id="image318">
-			  <property name="visible">True</property>
-			  <property name="stock">gtk-quit</property>
-			  <property name="icon_size">1</property>
-			  <property name="xalign">0.5</property>
-			  <property name="yalign">0.5</property>
-			  <property name="xpad">0</property>
-			  <property name="ypad">0</property>
-			</widget>
-		      </child>
-		    </widget>
+		    </object>
 		  </child>
-		</widget>
+		</object>
 	      </child>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkMenuItem" id="item1">
+	    <object class="GtkMenuItem" id="item1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">_Font</property>
 	      <property name="use_underline">True</property>
-	      <signal name="activate" handler="on_font_activate" last_modification_time="Sun, 18 Nov 2007 11:09:42 GMT"/>
-	    </widget>
+	      <signal name="activate" handler="on_font_activate"/>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkMenuItem" id="state1">
+	    <object class="GtkMenuItem" id="state1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">_State</property>
 	      <property name="use_underline">True</property>
 
-	      <child>
-		<widget class="GtkMenu" id="state1_menu">
+	      <child type="submenu">
+		<object class="GtkMenu" id="state1_menu">
 
 		  <child>
-		    <widget class="GtkMenuItem" id="save1">
+		    <object class="GtkMenuItem" id="save1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">S_ave</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_save1_activate" last_modification_time="Mon, 04 May 2009 20:36:01 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_save1_activate"/>
+		    </object>
 		  </child>
 
 		  <child>
-		    <widget class="GtkMenuItem" id="revert1">
+		    <object class="GtkMenuItem" id="revert1">
 		      <property name="visible">True</property>
 		      <property name="label" translatable="yes">_Revert</property>
 		      <property name="use_underline">True</property>
-		      <signal name="activate" handler="on_revert1_activate" last_modification_time="Mon, 04 May 2009 20:36:01 GMT"/>
-		    </widget>
+		      <signal name="activate" handler="on_revert1_activate"/>
+		    </object>
 		  </child>
-		</widget>
+		</object>
 	      </child>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -437,23 +428,22 @@
       </child>
 
       <child>
-	<widget class="GtkToolbar" id="toolbar1">
+	<object class="GtkToolbar" id="toolbar1">
 	  <property name="visible">True</property>
 	  <property name="orientation">GTK_ORIENTATION_HORIZONTAL</property>
 	  <property name="toolbar_style">GTK_TOOLBAR_ICONS</property>
-	  <property name="tooltips">True</property>
 	  <property name="show_arrow">True</property>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button1">
+	    <object class="GtkToolButton" id="button1">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Run (F5)</property>
+	      <property name="tooltip_text" translatable="yes">Run (F5)</property>
 	      <property name="stock_id">gtk-yes</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="on_run1_activate" object="treeview1" last_modification_time="Sun, 13 Jun 2004 08:47:18 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_run1_activate" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -461,15 +451,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button2">
+	    <object class="GtkToolButton" id="button2">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Single step / Step into (F7)</property>
+	      <property name="tooltip_text" translatable="yes">Single step / Step into (F7)</property>
 	      <property name="stock_id">gtk-jump-to</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="on_step1_activate" object="treeview1" last_modification_time="Sun, 13 Jun 2004 08:53:08 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_step1_activate" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -477,15 +467,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button3">
+	    <object class="GtkToolButton" id="button3">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Step over (F8)</property>
+	      <property name="tooltip_text" translatable="yes">Step over (F8)</property>
 	      <property name="stock_id">gtk-redo</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="on_step_over1_activate" object="treeview1" last_modification_time="Sun, 13 Jun 2004 08:47:52 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_step_over1_activate" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -493,15 +483,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button4">
+	    <object class="GtkToolButton" id="button4">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Step out (F9)</property>
+	      <property name="tooltip_text" translatable="yes">Step out (F9)</property>
 	      <property name="stock_id">gtk-undo</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="on_step_out1_activate" object="treeview1" last_modification_time="Tue, 20 Jul 2004 12:43:02 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_step_out1_activate" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -509,15 +499,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button5">
+	    <object class="GtkToolButton" id="button5">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Run to cursor (F4)</property>
+	      <property name="tooltip_text" translatable="yes">Run to cursor (F4)</property>
 	      <property name="stock_id">gtk-goto-last</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="on_run_to_cursor1_activate" object="treeview1" last_modification_time="Sun, 13 Jun 2004 08:48:09 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_run_to_cursor1_activate" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -525,15 +515,15 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button6">
+	    <object class="GtkToolButton" id="button6">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Break (F11)</property>
+	      <property name="tooltip_text" translatable="yes">Break (F11)</property>
 	      <property name="stock_id">gtk-no</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="on_break1_activate" object="treeview1" last_modification_time="Sun, 13 Jun 2004 08:48:22 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_break1_activate" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
@@ -541,21 +531,21 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkToolButton" id="button7">
+	    <object class="GtkToolButton" id="button7">
 	      <property name="visible">True</property>
-	      <property name="tooltip" translatable="yes">Toggle breakpoint (F2)</property>
+	      <property name="tooltip_text" translatable="yes">Toggle breakpoint (F2)</property>
 	      <property name="stock_id">gtk-stop</property>
 	      <property name="visible_horizontal">True</property>
 	      <property name="visible_vertical">True</property>
 	      <property name="is_important">False</property>
-	      <signal name="clicked" handler="dbgcode_button6_clicked" object="treeview1" last_modification_time="Fri, 04 Jun 2004 06:00:10 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="dbgcode_button6_clicked" object="treeview1" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="expand">False</property>
 	      <property name="homogeneous">True</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -564,13 +554,13 @@
       </child>
 
       <child>
-	<widget class="GtkHBox" id="hbox2">
+	<object class="GtkHBox" id="hbox2">
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">5</property>
 
 	  <child>
-	    <widget class="GtkLabel" id="label2">
+	    <object class="GtkLabel" id="label2">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Cycle count:</property>
 	      <property name="use_underline">False</property>
@@ -586,7 +576,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -595,7 +585,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label3">
+	    <object class="GtkLabel" id="label3">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">0</property>
 	      <property name="use_underline">False</property>
@@ -611,7 +601,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -620,7 +610,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label4">
+	    <object class="GtkLabel" id="label4">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">00</property>
 	      <property name="use_underline">False</property>
@@ -636,7 +626,7 @@
 	      <property name="width_chars">3</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
@@ -645,22 +635,22 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="button8">
+	    <object class="GtkButton" id="button8">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">Reset</property>
 	      <property name="use_underline">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <signal name="clicked" handler="dbgcode_button8_clicked" last_modification_time="Mon, 28 Mar 2005 10:13:06 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="dbgcode_button8_clicked"/>
+	    </object>
 	    <packing>
 	      <property name="padding">5</property>
 	      <property name="expand">True</property>
 	      <property name="fill">False</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -669,7 +659,7 @@
       </child>
 
       <child>
-	<widget class="GtkScrolledWindow" id="scrolledwindow1">
+	<object class="GtkScrolledWindow" id="scrolledwindow1">
 	  <property name="visible">True</property>
 	  <property name="can_focus">True</property>
 	  <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
@@ -678,7 +668,7 @@
 	  <property name="window_placement">GTK_CORNER_TOP_LEFT</property>
 
 	  <child>
-	    <widget class="GtkTreeView" id="treeview1">
+	    <object class="GtkTreeView" id="treeview1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="has_default">True</property>
@@ -691,12 +681,12 @@
 	      <property name="fixed_height_mode">False</property>
 	      <property name="hover_selection">False</property>
 	      <property name="hover_expand">False</property>
-	      <signal name="button_press_event" handler="on_treeview1_button_press_event" last_modification_time="Sun, 13 Jun 2004 09:58:28 GMT"/>
-	      <signal name="key_press_event" handler="on_treeview1_key_press_event" last_modification_time="Fri, 02 Jul 2004 14:35:43 GMT"/>
-	      <signal name="size_allocate" handler="on_treeview1_size_allocate" last_modification_time="Wed, 23 Mar 2005 11:55:31 GMT"/>
-	    </widget>
+	      <signal name="button_press_event" handler="on_treeview1_button_press_event"/>
+	      <signal name="key_press_event" handler="on_treeview1_key_press_event"/>
+	      <signal name="size_allocate" handler="on_treeview1_size_allocate"/>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
@@ -705,13 +695,13 @@
       </child>
 
       <child>
-	<widget class="GtkHBox" id="hbox1">
+	<object class="GtkHBox" id="hbox1">
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">0</property>
 
 	  <child>
-	    <widget class="GtkLabel" id="label1">
+	    <object class="GtkLabel" id="label1">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Symbol:</property>
 	      <property name="use_underline">False</property>
@@ -727,7 +717,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -736,20 +726,21 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkComboBoxEntry" id="comboboxentry1">
+	    <object class="GtkComboBox" id="comboboxentry1">
+	      <property name="has_entry">True</property>
 	      <property name="visible">True</property>
 	      <property name="add_tearoffs">False</property>
 	      <property name="has_frame">True</property>
 	      <property name="focus_on_click">True</property>
-	      <signal name="changed" handler="on_combo_entry1_changed" last_modification_time="Fri, 02 Jul 2004 14:35:43 GMT"/>
-	    </widget>
+	      <signal name="changed" handler="on_combo_entry1_changed"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">True</property>
 	      <property name="fill">True</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -758,13 +749,13 @@
       </child>
 
       <child>
-	<widget class="GtkHBox" id="hbox3">
+	<object class="GtkHBox" id="hbox3">
 	  <property name="visible">True</property>
 	  <property name="homogeneous">True</property>
 	  <property name="spacing">0</property>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton1">
+	    <object class="GtkRadioButton" id="radiobutton1">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">by name</property>
@@ -774,8 +765,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="toggled" handler="on_dbgcode_radiobutton1_toggled" last_modification_time="Tue, 19 Apr 2005 12:24:33 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgcode_radiobutton1_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -784,7 +775,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton2">
+	    <object class="GtkRadioButton" id="radiobutton2">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">by addr</property>
@@ -795,8 +786,8 @@
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
 	      <property name="group">radiobutton1</property>
-	      <signal name="toggled" handler="on_dbgcode_radiobutton2_toggled" last_modification_time="Tue, 19 Apr 2005 12:24:42 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgcode_radiobutton2_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
@@ -805,7 +796,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton3">
+	    <object class="GtkRadioButton" id="radiobutton3">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">by id</property>
@@ -816,15 +807,15 @@
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
 	      <property name="group">radiobutton1</property>
-	      <signal name="toggled" handler="on_dbgcode_radiobutton3_toggled" last_modification_time="Tue, 19 Apr 2005 12:24:51 GMT"/>
-	    </widget>
+	      <signal name="toggled" handler="on_dbgcode_radiobutton3_toggled"/>
+	    </object>
 	    <packing>
 	      <property name="padding">0</property>
 	      <property name="expand">False</property>
 	      <property name="fill">False</property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -833,98 +824,98 @@
       </child>
 
       <child>
-	<widget class="GtkProgressBar" id="progressbar1">
+	<object class="GtkProgressBar" id="progressbar1">
 	  <property name="visible">True</property>
 	  <property name="orientation">GTK_PROGRESS_LEFT_TO_RIGHT</property>
 	  <property name="fraction">0</property>
 	  <property name="pulse_step">0.10000000149</property>
 	  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
 	  <property name="fill">False</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-<widget class="GtkMenu" id="dbgcode_popup">
+<object class="GtkMenu" id="dbgcode_popup">
 
   <child>
-    <widget class="GtkMenuItem" id="go_to_address1">
+    <object class="GtkMenuItem" id="go_to_address1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Go to _address</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_go_to_address1_activate" last_modification_time="Sun, 13 Jun 2004 09:36:25 GMT"/>
+      <signal name="activate" handler="on_go_to_address1_activate"/>
       <accelerator key="G" modifiers="0" signal="activate"/>
-    </widget>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="go_to_pc1">
+    <object class="GtkMenuItem" id="go_to_pc1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Go to _PC</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_go_to_pc1_activate" last_modification_time="Sun, 13 Jun 2004 09:36:25 GMT"/>
-    </widget>
+      <signal name="activate" handler="on_go_to_pc1_activate"/>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkSeparatorMenuItem" id="separator5">
+    <object class="GtkSeparatorMenuItem" id="separator5">
       <property name="visible">True</property>
-    </widget>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="set_breakpoint1">
+    <object class="GtkMenuItem" id="set_breakpoint1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Set _breakpoint</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_set_breakpoint1_activate" last_modification_time="Sun, 13 Jun 2004 09:36:25 GMT"/>
+      <signal name="activate" handler="on_set_breakpoint1_activate"/>
       <accelerator key="F2" modifiers="0" signal="activate"/>
-    </widget>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="set_tmp_bkpt1">
+    <object class="GtkMenuItem" id="set_tmp_bkpt1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Set _one shot bkpt</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_set_tmp_bkpt1_activate" last_modification_time="Sun, 13 Jun 2004 09:36:25 GMT"/>
+      <signal name="activate" handler="on_set_tmp_bkpt1_activate"/>
       <accelerator key="F3" modifiers="0" signal="activate"/>
-    </widget>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="set_pc_to_selection1">
+    <object class="GtkMenuItem" id="set_pc_to_selection1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">Set PC to _selection</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_set_pc_to_selection1_activate" last_modification_time="Sun, 13 Jun 2004 09:36:25 GMT"/>
+      <signal name="activate" handler="on_set_pc_to_selection1_activate"/>
       <accelerator key="F6" modifiers="0" signal="activate"/>
-    </widget>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkSeparatorMenuItem" id="separator6">
+    <object class="GtkSeparatorMenuItem" id="separator6">
       <property name="visible">True</property>
-    </widget>
+    </object>
   </child>
 
   <child>
-    <widget class="GtkMenuItem" id="view_memory1">
+    <object class="GtkMenuItem" id="view_memory1">
       <property name="visible">True</property>
       <property name="label" translatable="yes">View _memory</property>
       <property name="use_underline">True</property>
-      <signal name="activate" handler="on_view_memory1_activate" last_modification_time="Mon, 02 Aug 2004 14:31:35 GMT"/>
+      <signal name="activate" handler="on_view_memory1_activate"/>
       <accelerator key="M" modifiers="GDK_CONTROL_MASK" signal="activate"/>
-    </widget>
+    </object>
   </child>
-</widget>
+</object>
 
-<widget class="GtkDialog" id="dbgcode_font">
+<object class="GtkDialog" id="dbgcode_font">
   <property name="visible">True</property>
   <property name="title" translatable="yes">Change font</property>
   <property name="type">GTK_WINDOW_TOPLEVEL</property>
@@ -941,18 +932,18 @@
   <property name="has_separator">True</property>
 
   <child internal-child="vbox">
-    <widget class="GtkVBox" id="dialog-vbox1">
+    <object class="GtkVBox" id="dialog-vbox1">
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<widget class="GtkHButtonBox" id="dialog-action_area1">
+	<object class="GtkHButtonBox" id="dialog-action_area1">
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
 	  <child>
-	    <widget class="GtkButton" id="cancelbutton1">
+	    <object class="GtkButton" id="cancelbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -960,12 +951,11 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-6</property>
-	    </widget>
+	    </object>
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="okbutton1">
+	    <object class="GtkButton" id="okbutton1">
 	      <property name="visible">True</property>
 	      <property name="can_default">True</property>
 	      <property name="can_focus">True</property>
@@ -973,10 +963,9 @@
 	      <property name="use_stock">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <property name="response_id">-5</property>
-	    </widget>
+	    </object>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">False</property>
@@ -986,7 +975,7 @@
       </child>
 
       <child>
-	<widget class="GtkTable" id="table1">
+	<object class="GtkTable" id="table1">
 	  <property name="visible">True</property>
 	  <property name="n_rows">3</property>
 	  <property name="n_columns">2</property>
@@ -995,7 +984,7 @@
 	  <property name="column_spacing">0</property>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton6">
+	    <object class="GtkRadioButton" id="radiobutton6">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">custom</property>
@@ -1005,8 +994,8 @@
 	      <property name="active">False</property>
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
-	      <signal name="clicked" handler="on_radiobutton6_clicked" object="button9" last_modification_time="Sun, 18 Nov 2007 11:16:11 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_radiobutton6_clicked" object="button9" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">0</property>
 	      <property name="right_attach">1</property>
@@ -1018,16 +1007,16 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkButton" id="button9">
+	    <object class="GtkButton" id="button9">
 	      <property name="visible">True</property>
 	      <property name="sensitive">False</property>
 	      <property name="can_focus">True</property>
 	      <property name="relief">GTK_RELIEF_NORMAL</property>
 	      <property name="focus_on_click">True</property>
-	      <signal name="clicked" handler="on_dbgcode_button9_clicked" last_modification_time="Sun, 18 Nov 2007 11:21:30 GMT"/>
+	      <signal name="clicked" handler="on_dbgcode_button9_clicked"/>
 
 	      <child>
-		<widget class="GtkImage" id="image239">
+		<object class="GtkImage" id="image239">
 		  <property name="visible">True</property>
 		  <property name="stock">gtk-select-font</property>
 		  <property name="icon_size">4</property>
@@ -1035,9 +1024,9 @@
 		  <property name="yalign">0.5</property>
 		  <property name="xpad">0</property>
 		  <property name="ypad">0</property>
-		</widget>
+		</object>
 	      </child>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">1</property>
 	      <property name="right_attach">2</property>
@@ -1049,7 +1038,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkRadioButton" id="radiobutton4">
+	    <object class="GtkRadioButton" id="radiobutton4">
 	      <property name="visible">True</property>
 	      <property name="can_focus">True</property>
 	      <property name="label" translatable="yes">default</property>
@@ -1060,8 +1049,8 @@
 	      <property name="inconsistent">False</property>
 	      <property name="draw_indicator">True</property>
 	      <property name="group">radiobutton6</property>
-	      <signal name="clicked" handler="on_radiobutton4_clicked" object="button9" last_modification_time="Sun, 18 Nov 2007 11:15:47 GMT"/>
-	    </widget>
+	      <signal name="clicked" handler="on_radiobutton4_clicked" object="button9" swapped="yes"/>
+	    </object>
 	    <packing>
 	      <property name="left_attach">0</property>
 	      <property name="right_attach">1</property>
@@ -1072,7 +1061,7 @@
 	  </child>
 
 	  <child>
-	    <widget class="GtkLabel" id="label5">
+	    <object class="GtkLabel" id="label5">
 	      <property name="visible">True</property>
 	      <property name="label" translatable="yes">Font:</property>
 	      <property name="use_underline">False</property>
@@ -1088,7 +1077,7 @@
 	      <property name="width_chars">-1</property>
 	      <property name="single_line_mode">False</property>
 	      <property name="angle">0</property>
-	    </widget>
+	    </object>
 	    <packing>
 	      <property name="left_attach">0</property>
 	      <property name="right_attach">2</property>
@@ -1098,15 +1087,20 @@
 	      <property name="y_options"></property>
 	    </packing>
 	  </child>
-	</widget>
+	</object>
 	<packing>
 	  <property name="padding">0</property>
 	  <property name="expand">True</property>
 	  <property name="fill">True</property>
 	</packing>
       </child>
-    </widget>
+    </object>
   </child>
-</widget>
 
-</glade-interface>
+  <action-widgets>
+    <action-widget response="-6">cancelbutton1</action-widget>
+    <action-widget response="-5">okbutton1</action-widget>
+  </action-widgets>
+</object>
+
+</interface>
