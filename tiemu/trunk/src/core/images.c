@@ -1059,7 +1059,7 @@ int ti68k_load_upgrade(const char *filename)
 	err = ti68k_get_tib_infos(filename, &tib, !0);
 	if(err)
     {
-		free(img->data);
+		free(tib.data);	// the data of the image are already released
       	tiemu_info(_("Unable to get information on FLASH upgrade: <%s>"), filename);
       	return err;
     }
