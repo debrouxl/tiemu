@@ -98,15 +98,6 @@ static void set_scale(int view_mode)
 	}
 	else if(view_mode == VIEW_FULL)
 	{
-		GdkScreen* screen = gdk_screen_get_default();
-		gint sw = gdk_screen_get_width(screen);
-		gint sh = gdk_screen_get_height(screen);
-
-		sf = (float)sw / lr.w;
-		sf = (float)sh / lr.h;
-		//printf("%i %i %f\n", sw, lr.w, sf);
-		//printf("%i %i %f\n", sh, lr.h, sf);
-
 		options.scale = sf = (float)1.0;	// restricted to 3.0, too CPU intensive !
 	}
 }
