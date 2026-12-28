@@ -139,8 +139,8 @@ int hw_mem_init(void)
     default: break;
     }
   
-    // blit ROM
-    memcpy(tihw.rom, img->data, img->size);
+    // blit ROM (the image may be bigger than the memory of the calculator)
+    memcpy(tihw.rom, img->data, img->size < tihw.rom_size ? img->size : tihw.rom_size);
     free(img->data);
 
     if(!tihw.ram || !tihw.rom || !tihw.io || !tihw.io2)
