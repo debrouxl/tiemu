@@ -26,6 +26,19 @@
 #define GLADE_HOOKUP_OBJECT_NO_REF(component,widget,name) \
   g_object_set_data (G_OBJECT (component), name, widget)
 
+/* Add a button to the end of the toolbar */
+static GtkWidget*
+add_tool_button (GtkToolbar *toolbar, const gchar *pixmap, const gchar *label)
+{
+  GtkWidget *icon = create_pixmap (GTK_WIDGET (toolbar), pixmap);
+  GtkToolItem *button = gtk_tool_button_new (icon, label);
+
+  gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
+  gtk_toolbar_insert (toolbar, button, -1);
+
+  return GTK_WIDGET (button);
+}
+
 GtkWidget*
 create_main_window (void)
 {
@@ -57,7 +70,6 @@ create_main_window (void)
   GtkWidget *hbox1;
   GtkWidget *handlebox1;
   GtkWidget *toolbar1;
-  GtkWidget *tmp_toolbar_icon;
   GtkWidget *tb_properties;
   GtkWidget *tb_lcd_pos;
   GtkWidget *tb_key_pos;
@@ -179,41 +191,14 @@ create_main_window (void)
   gtk_widget_show (toolbar1);
   gtk_container_add (GTK_CONTAINER (handlebox1), toolbar1);
   gtk_toolbar_set_style (GTK_TOOLBAR (toolbar1), GTK_TOOLBAR_BOTH);
-  gtk_toolbar_set_orientation (GTK_TOOLBAR (toolbar1), GTK_ORIENTATION_VERTICAL);
+  gtk_orientable_set_orientation (GTK_ORIENTABLE (toolbar1), GTK_ORIENTATION_VERTICAL);
 
-  tmp_toolbar_icon = create_pixmap (main_window, "prop.xpm");
-  tb_properties = gtk_toolbar_append_element (GTK_TOOLBAR (toolbar1),
-                                GTK_TOOLBAR_CHILD_BUTTON,
-                                NULL,
-                                _("Properties"),
-                                NULL, NULL,
-                                tmp_toolbar_icon, NULL, NULL);
-  gtk_label_set_use_underline (GTK_LABEL (((GtkToolbarChild*) (g_list_last (GTK_TOOLBAR (toolbar1)->children)->data))->label), TRUE);
-  gtk_widget_show (tb_properties);
-
-  gtk_toolbar_append_space (GTK_TOOLBAR (toolbar1));
-
-  tmp_toolbar_icon = create_pixmap (main_window, "screen.xpm");
-  tb_lcd_pos = gtk_toolbar_append_element (GTK_TOOLBAR (toolbar1),
-                                GTK_TOOLBAR_CHILD_BUTTON,
-                                NULL,
-                                _("LCD"),
-                                NULL, NULL,
-                                tmp_toolbar_icon, NULL, NULL);
-  gtk_label_set_use_underline (GTK_LABEL (((GtkToolbarChild*) (g_list_last (GTK_TOOLBAR (toolbar1)->children)->data))->label), TRUE);
-  gtk_widget_show (tb_lcd_pos);
-
-  gtk_toolbar_append_space (GTK_TOOLBAR (toolbar1));
-
-  tmp_toolbar_icon = create_pixmap (main_window, "keyboard.xpm");
-  tb_key_pos = gtk_toolbar_append_element (GTK_TOOLBAR (toolbar1),
-                                GTK_TOOLBAR_CHILD_BUTTON,
-                                NULL,
-                                _("Keys"),
-                                NULL, NULL,
-                                tmp_toolbar_icon, NULL, NULL);
-  gtk_label_set_use_underline (GTK_LABEL (((GtkToolbarChild*) (g_list_last (GTK_TOOLBAR (toolbar1)->children)->data))->label), TRUE);
-  gtk_widget_show (tb_key_pos);
+  tb_properties = add_tool_button (GTK_TOOLBAR (toolbar1), "prop.xpm", _("Properties"));
+  gtk_toolbar_insert (GTK_TOOLBAR (toolbar1), gtk_separator_tool_item_new (), -1);
+  tb_lcd_pos = add_tool_button (GTK_TOOLBAR (toolbar1), "screen.xpm", _("LCD"));
+  gtk_toolbar_insert (GTK_TOOLBAR (toolbar1), gtk_separator_tool_item_new (), -1);
+  tb_key_pos = add_tool_button (GTK_TOOLBAR (toolbar1), "keyboard.xpm", _("Keys"));
+  gtk_widget_show_all (toolbar1);
 
   scrolledwindow1 = gtk_scrolled_window_new (NULL, NULL);
   gtk_widget_show (scrolledwindow1);

@@ -607,7 +607,7 @@ on_main_window_delete_destroy_event            (GtkWidget       *widget,
 
 
 void
-on_tb_properties_clicked               (GtkButton       *button,
+on_tb_properties_clicked               (GtkToolButton   *button,
                                         gpointer         user_data)
 {
   if(pixbuf == NULL)
@@ -618,7 +618,7 @@ on_tb_properties_clicked               (GtkButton       *button,
 
 
 void
-on_tb_lcd_pos_clicked                  (GtkButton       *button,
+on_tb_lcd_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data)
 {
   if(pixbuf == NULL)
@@ -629,7 +629,7 @@ on_tb_lcd_pos_clicked                  (GtkButton       *button,
 
 
 void
-on_tb_key_pos_clicked                  (GtkButton       *button,
+on_tb_key_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data)
 {
   if(pixbuf == NULL)

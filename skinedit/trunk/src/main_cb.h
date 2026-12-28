@@ -94,15 +94,15 @@ on_main_window_delete_destroy_event    (GtkWidget       *widget,
                                         gpointer         user_data);
 
 void
-on_tb_properties_clicked               (GtkButton       *button,
+on_tb_properties_clicked               (GtkToolButton   *button,
                                         gpointer         user_data);
 
 void
-on_tb_lcd_pos_clicked                  (GtkButton       *button,
+on_tb_lcd_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data);
 
 void
-on_tb_key_pos_clicked                  (GtkButton       *button,
+on_tb_key_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data);
 
 gboolean
