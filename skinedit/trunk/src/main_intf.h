@@ -5,7 +5,10 @@
 # include <gtk/gtk.h>	//#include "gtksdl.h"
 
 GtkWidget* create_main_window (void);
-GtkWidget* create_filesel (void);
+GtkWidget* create_filesel (const gchar *title, GtkFileChooserAction action, gboolean images);
+gchar* close_filesel (GtkWidget *filesel, gint response);
+
+extern GtkWidget *main_wnd;
 
 extern GtkWidget *drawingarea1;	// sdl_event
 extern GtkWidget *statusbar;

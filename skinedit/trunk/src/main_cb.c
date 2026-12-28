@@ -80,9 +80,6 @@ on_new_activate                        (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
   GtkWidget *filesel;
-  GSList *formats;
-  gchar *ext_list = NULL;
-  unsigned int i;
   
   /* must save & destroy pixbuf */
   
@@ -126,34 +123,9 @@ on_new_activate                        (GtkMenuItem     *menuitem,
 
   gtk_statusbar_pop(GTK_STATUSBAR(statusbar), 1);
 
-  filesel = create_filesel();
+  filesel = create_filesel(_("Select JPEG image"), GTK_FILE_CHOOSER_ACTION_OPEN, TRUE);
 
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select JPEG image"));
-
-  ext_list = g_strdup("");
-  formats = gdk_pixbuf_get_formats ();
-  
-  for(i=0; i < g_slist_length(formats); i++)
-    {
-      GSList *elt;
-      GdkPixbufFormat *fmt;
-      gchar **exts;
-      
-      elt = g_slist_nth(formats, i);
-      fmt = (GdkPixbufFormat *)elt->data;
-      exts = gdk_pixbuf_format_get_extensions(fmt);
-      
-      ext_list = g_strconcat(ext_list, "*.", exts[0], "; ", NULL);
-      g_strfreev(exts);
-    }
-  g_slist_free (formats);
-  
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), ext_list);
-  g_free(ext_list);
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-                      GTK_SIGNAL_FUNC(on_filesel_new_ok_clicked),
-                      NULL);
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_new_response), NULL);
 
   gtk_widget_show(filesel);
 }
@@ -206,17 +178,29 @@ on_open_activate                       (GtkMenuItem     *menuitem,
 
   gtk_statusbar_pop(GTK_STATUSBAR(statusbar), 1);
 
-  filesel = create_filesel();
+  filesel = create_filesel(_("Select skin"), GTK_FILE_CHOOSER_ACTION_OPEN, FALSE);
 
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select skin"));
-
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-                      GTK_SIGNAL_FUNC(on_filesel_open_ok_clicked),
-                      NULL);
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_open_response), NULL);
 
   gtk_widget_show(filesel);
+}
+
+
+/* File selector to save the current skin */
+static GtkWidget *
+create_save_filesel(const gchar *title)
+{
+  GtkWidget *filesel = create_filesel(title, GTK_FILE_CHOOSER_ACTION_SAVE, FALSE);
+
+  if (skin_infos.skin_path != NULL)
+    {
+      gchar *name = g_path_get_basename(skin_infos.skin_path);
+
+      gtk_file_chooser_set_current_name(GTK_FILE_CHOOSER(filesel), name);
+      g_free(name);
+    }
+
+  return filesel;
 }
 
 
@@ -248,15 +232,9 @@ on_save_as_activate                    (GtkMenuItem     *menuitem,
   if(pixbuf == NULL)
     return;
 
-  filesel = create_filesel();
+  filesel = create_save_filesel(_("Select destination file"));
   
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select destination file"));
-
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-		      GTK_SIGNAL_FUNC(on_filesel_save_as_ok_clicked),
-		      user_data);
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_save_as_response), user_data);
   
   gtk_widget_show(filesel);
 }
@@ -271,15 +249,10 @@ on_vti_v21_activate                    (GtkMenuItem     *menuitem,
   if(pixbuf == NULL)
     return;
   
-  filesel = create_filesel();
+  filesel = create_save_filesel(_("Select destination file -- VTi v2.1 export"));
   
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select destination file -- VTi v2.1 export"));
-  
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-		      GTK_SIGNAL_FUNC(on_filesel_vti_export_ok_clicked),
-		      GUINT_TO_POINTER(EXPORT_VTI_2_1));
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_vti_export_response),
+		   GUINT_TO_POINTER(EXPORT_VTI_2_1));
   
   gtk_widget_show(filesel);
 }
@@ -294,15 +267,10 @@ on_vti_v25_activate                    (GtkMenuItem     *menuitem,
   if(pixbuf == NULL)
     return;
 
-  filesel = create_filesel();
+  filesel = create_save_filesel(_("Select destination file -- VTi v2.5 export"));
   
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select destination file -- VTi v2.5 export"));
-
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-		      GTK_SIGNAL_FUNC(on_filesel_vti_export_ok_clicked),
-		      GUINT_TO_POINTER(EXPORT_VTI_2_5));
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_vti_export_response),
+		   GUINT_TO_POINTER(EXPORT_VTI_2_5));
   
   gtk_widget_show(filesel);
 }
@@ -643,17 +611,6 @@ on_tb_key_pos_clicked                  (GtkToolButton   *button,
  * FILESEL
  */
 
-gboolean
-on_filesel_delete_destroy_event                (GtkWidget       *widget,
-						GdkEvent        *event,
-						gpointer         user_data)
-{
-  gtk_widget_destroy(widget);
-
-  return FALSE;
-}
-
-
 static char* convert_image_to_jpeg(char *filename)
 {
   GdkPixbuf *img;
@@ -702,18 +659,17 @@ static char* convert_image_to_jpeg(char *filename)
 }
 
 void
-on_filesel_new_ok_clicked                  (GtkButton       *button,
-					    gpointer         user_data)
+on_filesel_new_response                (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         user_data)
 {
   FILE *fp = NULL;
-  const char *fn = NULL;
+  gchar *fn = close_filesel(GTK_WIDGET(dialog), response);
   gchar *s;
 
-  fn = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
-  
   if (fn != NULL)
     {
-      s = convert_image_to_jpeg((char *)fn);
+      s = convert_image_to_jpeg(fn);
       if(s != NULL)
 	{
 	  fp = fopen(fn, "rb");
@@ -732,18 +688,17 @@ on_filesel_new_ok_clicked                  (GtkButton       *button,
 	}
     }
   
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+  g_free(fn);
   on_properties_activate(NULL ,NULL);
 }
 
 
 void
-on_filesel_open_ok_clicked                  (GtkButton       *button,
-					     gpointer         user_data)
+on_filesel_open_response               (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         user_data)
 {
-  const char *skin = NULL;
-
-  skin = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
+  gchar *skin = close_filesel(GTK_WIDGET(dialog), response);
 
   if (skin != NULL)
     {
@@ -751,27 +706,26 @@ on_filesel_open_ok_clicked                  (GtkButton       *button,
 	skin_infos.changed = 1;
     }
 
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+  g_free(skin);
 
   on_properties_activate(NULL, NULL);
 }
 
 
 void
-on_filesel_save_as_ok_clicked                  (GtkButton       *button,
-						gpointer         user_data)
+on_filesel_save_as_response            (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         user_data)
 {
-  const char *path = NULL;
+  gchar *path = close_filesel(GTK_WIDGET(dialog), response);
 
-  path = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
+  if (path == NULL)
+    return;
 
-  if (path != NULL)
-    {
-      if (write_skin_as(path) == 0)
-	skin_infos.changed = 0;
-    }
+  if (write_skin_as(path) == 0)
+    skin_infos.changed = 0;
 
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+  g_free(path);
 
   switch(GPOINTER_TO_UINT(user_data))
     {
@@ -791,12 +745,11 @@ on_filesel_save_as_ok_clicked                  (GtkButton       *button,
 
 
 void
-on_filesel_vti_export_ok_clicked                  (GtkButton       *button,
-						   gpointer         version)
+on_filesel_vti_export_response         (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         version)
 {
-  const char *path = NULL;
-  
-  path = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
+  gchar *path = close_filesel(GTK_WIDGET(dialog), response);
   
   if (path != NULL)
     {
@@ -807,15 +760,7 @@ on_filesel_vti_export_ok_clicked                  (GtkButton       *button,
 	}
     }
   
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
-}
-
-
-void
-on_filesel_cancel_clicked               (GtkButton       *button,
-                                        gpointer         user_data)
-{
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+  g_free(path);
 }
 
 /* Backing pixbuf for drawing area */

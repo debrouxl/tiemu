@@ -316,40 +316,58 @@ create_main_window (void)
   return main_window;
 }
 
+/* Folder of the last file chosen by the user */
+static gchar *filesel_folder = NULL;
+
 GtkWidget*
-create_filesel (void)
+create_filesel (const gchar *title, GtkFileChooserAction action, gboolean images)
 {
   GtkWidget *filesel;
-  GtkWidget *filesel_ok;
-  GtkWidget *filesel_cancel;
+  GtkFileFilter *filter;
 
-  filesel = gtk_file_selection_new (_("Select File"));
-  gtk_container_set_border_width (GTK_CONTAINER (filesel), 10);
+  filesel = gtk_file_chooser_dialog_new (title, GTK_WINDOW (main_wnd), action,
+                                         "gtk-cancel", GTK_RESPONSE_CANCEL,
+                                         (action == GTK_FILE_CHOOSER_ACTION_SAVE) ? "gtk-save" : "gtk-open",
+                                         GTK_RESPONSE_ACCEPT,
+                                         NULL);
   gtk_window_set_modal (GTK_WINDOW (filesel), TRUE);
+  gtk_dialog_set_default_response (GTK_DIALOG (filesel), GTK_RESPONSE_ACCEPT);
+  gtk_file_chooser_set_do_overwrite_confirmation (GTK_FILE_CHOOSER (filesel), TRUE);
 
-  filesel_ok = GTK_FILE_SELECTION (filesel)->ok_button;
-  gtk_widget_show (filesel_ok);
-  gtk_widget_set_can_default (filesel_ok, TRUE);
+  /* only list the images which can be loaded, or the skins */
+  filter = gtk_file_filter_new ();
+  if (images)
+    gtk_file_filter_add_pixbuf_formats (filter);
+  else
+    {
+      gtk_file_filter_add_pattern (filter, "*.skn");
+      gtk_file_filter_add_pattern (filter, "*.SKN");
+    }
+  gtk_file_chooser_set_filter (GTK_FILE_CHOOSER (filesel), filter);
 
-  filesel_cancel = GTK_FILE_SELECTION (filesel)->cancel_button;
-  gtk_widget_show (filesel_cancel);
-  gtk_widget_set_can_default (filesel_cancel, TRUE);
-
-  g_signal_connect ((gpointer) filesel, "delete_event",
-                    G_CALLBACK (on_filesel_delete_destroy_event),
-                    NULL);
-  g_signal_connect ((gpointer) filesel, "destroy_event",
-                    G_CALLBACK (on_filesel_delete_destroy_event),
-                    NULL);
-  g_signal_connect ((gpointer) filesel_cancel, "clicked",
-                    G_CALLBACK (on_filesel_cancel_clicked),
-                    NULL);
-
-  /* Store pointers to all widgets, for use by lookup_widget(). */
-  GLADE_HOOKUP_OBJECT_NO_REF (filesel, filesel, "filesel");
-  GLADE_HOOKUP_OBJECT_NO_REF (filesel, filesel_ok, "filesel_ok");
-  GLADE_HOOKUP_OBJECT_NO_REF (filesel, filesel_cancel, "filesel_cancel");
+  if (filesel_folder == NULL)
+    filesel_folder = g_get_current_dir ();
+  gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (filesel), filesel_folder);
 
   return filesel;
 }
 
+/* Close the file selector and return the chosen file (to be freed), or NULL */
+gchar*
+close_filesel (GtkWidget *filesel, gint response)
+{
+  gchar *filename = NULL;
+
+  if (response == GTK_RESPONSE_ACCEPT)
+    filename = gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (filesel));
+
+  if (filename != NULL)
+    {
+      g_free (filesel_folder);
+      filesel_folder = g_path_get_dirname (filename);
+    }
+
+  gtk_widget_destroy (filesel);
+
+  return filename;
+}
