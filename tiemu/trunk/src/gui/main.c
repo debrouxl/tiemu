@@ -158,6 +158,10 @@ int main(int argc, char **argv)
     /* 
 		Init GTK+ toolkit
 	*/
+	/* The program places its windows and keeps the aspect ratio of the
+	   calculator, and Wayland can't do that: prefer X11 (XWayland).
+	   GDK_BACKEND still allows to choose. */
+	gdk_set_allowed_backends("x11,*");
 	gtk_init(&argc, &argv);
     add_pixmap_directory(inst_paths.pixmap_dir);
 
