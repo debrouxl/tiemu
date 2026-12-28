@@ -139,23 +139,11 @@ static void
 do_popup_menu (GtkWidget *my_widget, GdkEventButton *event)
 {
 	GtkWidget *menu;
-	int event_button, event_time;
 
 	menu = display_popup_menu();
 
-	if (event)
-    {
-      event_button = event->button;
-      event_time = event->time;
-    }
-	else
-    {
-      event_button = 0;
-      event_time = gtk_get_current_event_time ();
-    }
-
-	gtk_menu_popup (GTK_MENU (menu), NULL, NULL, NULL, NULL, 
-                  event_button, event_time);
+	// no event: use the current one (key press)
+	gtk_menu_popup_at_pointer (GTK_MENU (menu), (GdkEvent *)event);
 	gtk_widget_show(menu);
 }
 

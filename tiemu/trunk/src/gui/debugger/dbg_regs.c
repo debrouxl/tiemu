@@ -64,7 +64,7 @@ typedef struct
 } WidgetRegs;
 
 static WidgetRegs	wregs = { 0 };
-static GdkColor red, black;
+static GdkRGBA red;
 
 static int validate_value(const char *str, int ndigits)
 {
@@ -88,9 +88,7 @@ on_dbgregs_checkbutton_toggled         (GtkToggleButton *togglebutton,
 
 static void change_widget_color(GtkWidget *widget, int changed)
 {
-#if 1
-	gtk_widget_modify_text(widget, GTK_STATE_NORMAL, changed ? &red : &black);
-#endif
+	gtk_widget_override_color(widget, GTK_STATE_FLAG_NORMAL, changed ? &red : NULL);
 }
 
 static void labels_refresh(void)
@@ -234,27 +232,29 @@ GtkWidget* dbgregs_create_window(void)
 	{
 		PangoContext *context;
 		PangoFontDescription *desc;
-		const gchar *family;
 		int size;
 		int i;
 		
 		context = gtk_widget_get_pango_context(wregs.pc);
-		desc = pango_context_get_font_description(context);
-		family = pango_font_description_get_family(desc);
+		desc = pango_font_description_copy(pango_context_get_font_description(context));
 		size = pango_font_description_get_size(desc);
 
 		pango_font_description_set_family(desc, "Courier");
-		pango_font_description_set_size(desc, (int)(size*0.8));
+		if(pango_font_description_get_size_is_absolute(desc))
+			pango_font_description_set_absolute_size(desc, size*0.8);
+		else
+			pango_font_description_set_size(desc, (int)(size*0.8));
 
-		gtk_widget_modify_font(wregs.pc, desc);
-		gtk_widget_modify_font(wregs.sr, desc);
-		gtk_widget_modify_font(wregs.usp, desc);
-		gtk_widget_modify_font(wregs.ssp, desc);
+		gtk_widget_override_font(wregs.pc, desc);
+		gtk_widget_override_font(wregs.sr, desc);
+		gtk_widget_override_font(wregs.usp, desc);
+		gtk_widget_override_font(wregs.ssp, desc);
 		for(i = 0; i < 8; i++)
 		{
-			gtk_widget_modify_font(wregs.d[i], desc);
-			gtk_widget_modify_font(wregs.a[i], desc);
+			gtk_widget_override_font(wregs.d[i], desc);
+			gtk_widget_override_font(wregs.a[i], desc);
 		}
+		pango_font_description_free(desc);
 	}
 	else
 	{
@@ -263,20 +263,19 @@ GtkWidget* dbgregs_create_window(void)
 
 		desc = pango_font_description_from_string(options3.dbg_font_name);
 
-		gtk_widget_modify_font(wregs.pc, desc);
-		gtk_widget_modify_font(wregs.sr, desc);
-		gtk_widget_modify_font(wregs.usp, desc);
-		gtk_widget_modify_font(wregs.ssp, desc);
+		gtk_widget_override_font(wregs.pc, desc);
+		gtk_widget_override_font(wregs.sr, desc);
+		gtk_widget_override_font(wregs.usp, desc);
+		gtk_widget_override_font(wregs.ssp, desc);
 		for(i = 0; i < 8; i++)
 		{
-			gtk_widget_modify_font(wregs.d[i], desc);
-			gtk_widget_modify_font(wregs.a[i], desc);
+			gtk_widget_override_font(wregs.d[i], desc);
+			gtk_widget_override_font(wregs.a[i], desc);
 		}
 	}
 
-	// Set colors
-	gdk_color_parse("Black", &black);
-	gdk_color_parse("Red", &red);
+	// Set color of the changed values
+	gdk_rgba_parse(&red, "Red");
 
 	return dbox;
 }
@@ -479,7 +478,6 @@ on_dbgregs_button_press_event          (GtkWidget       *widget,
 	}
 	else if (event->button == 3)
     {
-        GdkEventButton *bevent;
         GtkWidget *menu;  
 		const gchar *label = gtk_label_get_text(GTK_LABEL(widget));
 		const gchar *text;
@@ -501,12 +499,9 @@ on_dbgregs_button_press_event          (GtkWidget       *widget,
         sscanf(text, "%x", &value);
 
         // popup menu
-       	bevent = (GdkEventButton *) (event);
         menu = display_dbgregs_popup_menu();
 
-		gtk_menu_popup(GTK_MENU(menu),
-				   NULL, NULL, NULL, NULL,
-				   bevent->button, bevent->time);
+		gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *)event);
 	    gtk_widget_show(menu);
 
 		return TRUE;

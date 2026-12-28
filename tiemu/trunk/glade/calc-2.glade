@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
-<requires lib="gtk+" version="2.24"/>
+<requires lib="gtk+" version="3.22"/>
 
 <object class="GtkWindow" id="calc_wnd">
   <property name="events">GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK | GDK_KEY_PRESS_MASK | GDK_KEY_RELEASE_MASK | GDK_VISIBILITY_NOTIFY_MASK</property>
@@ -35,7 +35,7 @@
       <property name="can_focus">True</property>
       <property name="has_focus">True</property>
       <signal name="configure_event" handler="on_drawingarea1_configure_event"/>
-      <signal name="expose_event" handler="on_drawingarea1_expose_event"/>
+      <signal name="draw" handler="on_drawingarea1_draw"/>
     </object>
   </child>
 </object>

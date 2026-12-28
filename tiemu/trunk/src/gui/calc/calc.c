@@ -63,7 +63,7 @@ SKIN_INFOS         skin_infos = { 0 };
 
 extern GdkPixbuf*  lcd_mem;
 extern GdkPixbuf*  lcd;
-extern GdkPixmap*  pixmap;
+extern cairo_surface_t* pixmap;
 
 extern Pc2TiKey*   kbd_keymap;
 extern const char* skn_keymap;
@@ -171,12 +171,11 @@ static void set_window(int full_redraw)
 	if(pixmap != NULL)
 	{
 		// free current backing pixmap
-		g_object_unref(pixmap);
-		pixmap = NULL;
+		cairo_surface_destroy(pixmap);
 
 		// and allocate a new one
-		pixmap = gdk_pixmap_new(gtk_widget_get_window(main_wnd), wr.w, wr.h, -1);
-		if(pixmap == NULL)
+		pixmap = cairo_image_surface_create(CAIRO_FORMAT_RGB24, wr.w, wr.h);
+		if(cairo_surface_status(pixmap) != CAIRO_STATUS_SUCCESS)
 		{
 			gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
 			tiemu_error(0, s);
@@ -196,15 +195,20 @@ static void set_constraints(void)
 	if(1)
 	{
 		GdkGeometry geom = { -1 };
-		GdkWindowHints mask = GDK_HINT_MIN_SIZE | GDK_HINT_ASPECT;
+		GdkWindowHints mask = GDK_HINT_MIN_SIZE | GDK_HINT_BASE_SIZE | GDK_HINT_ASPECT;
 		double r = (float)wr.w / wr.h;
 
 		geom.min_width = 100;
 		geom.min_height = 100;
 
+		// the aspect ratio is computed without the base size, which is
+		// the minimum size by default
+		geom.base_width = 0;
+		geom.base_height = 0;
+
 		geom.min_aspect = r;
 		geom.max_aspect = r;
-		gtk_window_set_geometry_hints(GTK_WINDOW(main_wnd), area, &geom, mask);
+		gtk_window_set_geometry_hints(GTK_WINDOW(main_wnd), NULL, &geom, mask);
 
 		//printf("set_constraints: %i %i %1.2f\n", wr.w, wr.h, r);
 	}
@@ -226,6 +230,8 @@ gint display_main_wnd(void)
 	area = ui_builder_get_widget(builder, "drawingarea1");
 	g_object_unref(builder);
 
+	// the drawing area gets this size first
+	gtk_window_set_default_size(GTK_WINDOW(main_wnd), wr.w, wr.h);
 	gtk_window_move(GTK_WINDOW(main_wnd), options3.calc.rect.x, options3.calc.rect.y);
 	set_constraints();
 	gtk_widget_realize(main_wnd);	// set drawing area valid
@@ -292,16 +298,13 @@ GLADE_CB gboolean on_drawingarea1_configure_event (GtkWidget       *widget,
 	return FALSE;
 }
 
-GLADE_CB gboolean on_drawingarea1_expose_event (GtkWidget       *widget,
-                                                GdkEventExpose  *event,
-                                                gpointer         user_data)
+GLADE_CB gboolean on_drawingarea1_draw (GtkWidget       *widget,
+                                        cairo_t         *cr,
+                                        gpointer         user_data)
 {
-	cairo_t *cr = gdk_cairo_create(event->window);
-
-	gdk_cairo_rectangle(cr, &event->area);
-	gdk_cairo_set_source_pixmap(cr, pixmap, 0, 0);
-	cairo_fill(cr);
-	cairo_destroy(cr);
+	cairo_set_source_surface(cr, pixmap, 0, 0);
+	cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);	// for HiDPI screens
+	cairo_paint(cr);
 
 	return FALSE;
 }
@@ -545,8 +548,8 @@ int hid_init(void)
 	display_main_wnd();
 
 	// Allocate the backing pixmap (used for drawing and refresh)
-	pixmap = gdk_pixmap_new(gtk_widget_get_window(main_wnd), wr.w, wr.h, -1);
-	if(pixmap == NULL)
+	pixmap = cairo_image_surface_create(CAIRO_FORMAT_RGB24, wr.w, wr.h);
+	if(cairo_surface_status(pixmap) != CAIRO_STATUS_SUCCESS)
 	{
 		gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
 		tiemu_error(0, s);
@@ -597,7 +600,7 @@ int hid_exit(void)
 
 	if(pixmap != NULL)
 	{
-		g_object_unref(pixmap);
+		cairo_surface_destroy(pixmap);
 		pixmap = NULL;
 	}
 
@@ -738,7 +741,7 @@ int  hid_screenshot_single(void)
 	else if((options2.size == IMG_SKIN) && (options2.type == IMG_COL))
 	{
 		// get pixbuf from backing pixmap
-		pixbuf = gdk_pixbuf_get_from_drawable(NULL, pixmap, NULL, 0, 0, 0, 0, wr.w, wr.h);
+		pixbuf = gdk_pixbuf_get_from_surface(pixmap, 0, 0, wr.w, wr.h);
 	}
 	else
 	{

@@ -76,7 +76,7 @@ gint display_manpage_dbox()
 
 	// Change font
 	font_desc = pango_font_description_from_string ("Courier");
-	gtk_widget_modify_font (text, font_desc);
+	gtk_widget_override_font (text, font_desc);
 	pango_font_description_free (font_desc);
 
 	// Set text, or keep the "Cannot find..." one

@@ -434,12 +434,9 @@ dbgbkpts_button1_clicked                     (GtkButton       *button,
                                         gpointer         user_data)
 {
 	GtkWidget *menu;
-	guint butt = 0;
-	guint32 time2;
 
-	time2 = gtk_get_current_event_time();
 	menu = display_dbgbkpts_popup_menu();
-	gtk_menu_popup(GTK_MENU(menu), NULL, NULL, NULL, NULL, butt, time2);
+	gtk_menu_popup_at_pointer(GTK_MENU(menu), NULL);
 	gtk_widget_show(menu);
 }
 

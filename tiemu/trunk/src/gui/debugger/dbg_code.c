@@ -362,25 +362,6 @@ GtkWidget* dbgcode_create_window(void)
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	g_object_set(G_OBJECT(dbox), "allow-shrink", TRUE, NULL);
-
-	/*
-	{
-		GtkStyle *copy;
-
-		GtkStyle *style = gtk_rc_get_style(dbox);
-		printf("=>> %i\n", style->ythickness);
-
-		copy =  gtk_style_copy(style);
-		gtk_style_detach(style);
-
-		style->ythickness = 0;
-
-		gtk_widget_realize(dbox);
-		gtk_style_attach(copy, dbox);		
-	}
-	*/
-
     data = ui_builder_get_widget(builder, "windows1_menu");
     g_signal_connect(G_OBJECT(data), "map", G_CALLBACK(update_submenu), NULL);
 
@@ -712,15 +693,11 @@ on_treeview1_button_press_event        (GtkWidget       *widget,
     case GDK_BUTTON_PRESS:	// third button clicked
 	    if (event->button == 3) 
         {
-            GdkEventButton *bevent;
             GtkWidget *menu;
 
-		    bevent = (GdkEventButton *) (event);
             menu = display_dbgcode_popup_menu();
 
-		    gtk_menu_popup(GTK_MENU(menu),
-				       NULL, NULL, NULL, NULL,
-				       bevent->button, bevent->time);
+		    gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *)event);
 	        gtk_widget_show(menu);
 
 		    return TRUE;
@@ -1241,15 +1218,15 @@ on_dbgcode_button9_clicked             (GtkButton       *button,
 	GtkWidget *dlg;
 	gchar *str;
 	
-	dlg = gtk_font_selection_dialog_new(_("Choose font..."));
+	dlg = gtk_font_chooser_dialog_new(_("Choose font..."), NULL);
 	if(tmp_name)
-		gtk_font_selection_dialog_set_font_name(GTK_FONT_SELECTION_DIALOG(dlg), tmp_name);
+		gtk_font_chooser_set_font(GTK_FONT_CHOOSER(dlg), tmp_name);
 	result = gtk_dialog_run(GTK_DIALOG(dlg));	
 
 	switch (result) 
 	{ 
 	case GTK_RESPONSE_OK:
-		str = gtk_font_selection_dialog_get_font_name(GTK_FONT_SELECTION_DIALOG(dlg));
+		str = gtk_font_chooser_get_font(GTK_FONT_CHOOSER(dlg));
 		g_free(tmp_name);
 		tmp_name = g_strdup(str);
 		gtk_label_set_text(GTK_LABEL(font), str);

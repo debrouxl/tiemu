@@ -197,11 +197,11 @@ static GtkWidget* clist_create(GtkListStore **st)
                 G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
 				G_TYPE_STRING,
 
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-				G_TYPE_BOOLEAN, GDK_TYPE_COLOR, G_TYPE_STRING, GDK_TYPE_COLOR,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+				G_TYPE_BOOLEAN, GDK_TYPE_RGBA, G_TYPE_STRING, GDK_TYPE_RGBA,
 				-1
             );
     model = GTK_TREE_MODEL(store);
@@ -220,7 +220,7 @@ static GtkWidget* clist_create(GtkListStore **st)
             text[i], renderer, 
             "text", i,
 			"font", COL_FONT,
-			"foreground-gdk", COL_GRAY,
+			"foreground-rgba", COL_GRAY,
 			NULL);
 
     for (i = COL_0; i <= COL_F; i++)
@@ -232,8 +232,8 @@ static GtkWidget* clist_create(GtkListStore **st)
             "text", i, 
 			"font", COL_FONT,
             "editable", COL_EDITABLE,
-            "foreground-gdk", COL_COLOR,
-            "background-gdk", COL_S0 + i - COL_0,
+            "foreground-rgba", COL_COLOR,
+            "background-rgba", COL_S0 + i - COL_0,
             NULL);
 
         g_signal_connect(G_OBJECT(renderer), "edited",
@@ -247,7 +247,7 @@ static GtkWidget* clist_create(GtkListStore **st)
             text[i], renderer, 
             "text", i,
 			"font", COL_FONT,
-			"foreground-gdk", COL_GRAY,
+			"foreground-rgba", COL_GRAY,
 			NULL);
     
     for (i = 0; i < CLIST_NVCOLS; i++) 
@@ -277,16 +277,16 @@ static void clist_populate(GtkListStore *store, uint32_t start, int length)
     gchar *str;
     char ascii[17];
     uint32_t a;
-	GdkColor gray, black, red, white;
-    GdkColor *color = &black;
+	GdkRGBA gray, black, red, white;
+    GdkRGBA *color = &black;
 
     //static uint8_t old[DUMP_SIZE] = { 0 };
     //static uint8_t *old_ptr;
 
-	gdk_color_parse("DarkGray", &gray);
-	gdk_color_parse("Black", &black);
-	gdk_color_parse("Red", &red);
-	gdk_color_parse("White", &white);
+	gdk_rgba_parse(&gray, "DarkGray");
+	gdk_rgba_parse(&black, "Black");
+	gdk_rgba_parse(&red, "Red");
+	gdk_rgba_parse(&white, "White");
 
     //old_ptr = old;
     for(a = start; a < start+length; a += 0x10)
@@ -581,12 +581,9 @@ dbgmem_button6_clicked                     (GtkButton       *button,
                                         gpointer         user_data)
 {
 	GtkWidget *menu;
-	guint butt = 0;
-	guint32 time2;
 
-	time2 = gtk_get_current_event_time();
 	menu = memmap_menu();
-	gtk_menu_popup(GTK_MENU(menu), NULL, NULL, NULL, NULL, butt, time2);
+	gtk_menu_popup_at_pointer(GTK_MENU(menu), NULL);
 	gtk_widget_show(menu);
 }
 
@@ -717,7 +714,6 @@ on_treeview_btn_press_event        (GtkWidget       *widget,
     case GDK_BUTTON_PRESS:	// third button clicked
         if (event->button == 3) 
         {
-            GdkEventButton *bevent;
             GtkWidget *menu;
 
             //--- set cell focus
@@ -732,12 +728,9 @@ on_treeview_btn_press_event        (GtkWidget       *widget,
             //printf("%i %i %i %i (%i)\n", tx, ty, cx, cy, ret);
             //---
 
-		    bevent = (GdkEventButton *) (event);
             menu = display_dbgmem_popup_menu();
 
-		    gtk_menu_popup(GTK_MENU(menu),
-				       NULL, NULL, NULL, NULL,
-				       bevent->button, bevent->time);
+		    gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *)event);
 	        gtk_widget_show(menu);
 
 		    return TRUE;
@@ -1196,10 +1189,10 @@ static gint search_highlight(uint32_t blk_beg, uint32_t blk_end, int state)
     GtkTreeIter iter;
     gboolean valid;
 
-    GdkColor white, green;
+    GdkRGBA white, green;
 
-	gdk_color_parse("White", &white);
-	gdk_color_parse("Green", &green);
+	gdk_rgba_parse(&white, "White");
+	gdk_rgba_parse(&green, "Green");
 
 	// retrieve addr by tab name
 	tab = gtk_notebook_get_nth_page(nb, page);

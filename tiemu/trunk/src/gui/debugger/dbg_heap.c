@@ -228,16 +228,12 @@ on_heap_button_press_event        (GtkWidget       *widget,
 	}
 	else if(l && event->button == 3)
 	{
-		GdkEventButton *bevent;
         GtkWidget *menu;  
 
         // popup menu
-       	bevent = (GdkEventButton *) (event);
         menu = display_dbgheap_popup_menu();
 
-		gtk_menu_popup(GTK_MENU(menu),
-				   NULL, NULL, NULL, NULL,
-				   bevent->button, bevent->time);
+		gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *)event);
 	    gtk_widget_show(menu);
 
 		g_list_foreach (l, (GFunc)gtk_tree_path_free, NULL);

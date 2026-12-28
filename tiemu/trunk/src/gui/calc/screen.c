@@ -57,7 +57,7 @@ extern GtkWidget *area;
 
 GdkPixbuf *lcd_mem = NULL;
 GdkPixbuf *lcd = NULL;
-GdkPixmap *pixmap = NULL;
+cairo_surface_t *pixmap = NULL;
 
 uint32_t*	lcd_bytmap;				// LCD buffer (color-mapped as grayscale)
 
@@ -168,11 +168,11 @@ void compute_grayscale(void)
 	}
 }
 
-/* Draw a part of an image into the pixmap (next, into window on expose event) */
+/* Draw a part of an image into the pixmap (next, into window on draw event) */
 static void draw_image(GdkPixbuf *image, int src_x, int src_y,
                        int dst_x, int dst_y, int width, int height)
 {
-	cairo_t *cr = gdk_cairo_create(pixmap);
+	cairo_t *cr = cairo_create(pixmap);
 
 	gdk_cairo_set_source_pixbuf(cr, image, dst_x - src_x, dst_y - src_y);
 	cairo_rectangle(cr, dst_x, dst_y, width, height);
