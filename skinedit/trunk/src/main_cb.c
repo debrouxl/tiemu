@@ -76,8 +76,6 @@ on_new_activate                        (GtkMenuItem     *menuitem,
 {
   GtkWidget *filesel;
   
-  /* must save & destroy pixbuf */
-  
   if (skin_infos.changed)
     {
       gtk_widget_show(create_skin_changed(GUINT_TO_POINTER(ACTION_NEW)));
@@ -110,11 +108,7 @@ on_new_activate                        (GtkMenuItem     *menuitem,
   keys_button_press = 0;
 
   if (pixbuf != NULL)
-    {
-      g_object_unref(pixbuf);
-      pixbuf = NULL;
-      clear_skin_infos();
-    }
+    erase_rubberbox(drawingarea1);
 
   gtk_statusbar_pop(GTK_STATUSBAR(statusbar), 1);
 
@@ -131,8 +125,6 @@ on_open_activate                       (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
   GtkWidget *filesel;
-
-  /* must save & destroy pixbuf */
 
   if (skin_infos.changed)
     {
@@ -165,11 +157,7 @@ on_open_activate                       (GtkMenuItem     *menuitem,
   keys_button_press = 0;
 
   if (pixbuf != NULL)
-    {
-      g_object_unref(pixbuf);
-      pixbuf = NULL;
-      clear_skin_infos();
-    }
+    erase_rubberbox(drawingarea1);
 
   gtk_statusbar_pop(GTK_STATUSBAR(statusbar), 1);
 
@@ -677,29 +665,31 @@ on_filesel_new_response                (GtkDialog       *dialog,
   gchar *fn = close_filesel(GTK_WIDGET(dialog), response);
   gchar *s;
 
-  if (fn != NULL)
+  if (fn == NULL)
+    return;
+
+  unload_skin();
+
+  s = convert_image_to_jpeg(fn);
+  if (s != NULL)
     {
-      s = convert_image_to_jpeg(fn);
-      if(s != NULL)
+      /* show the image as it will be saved in the skin */
+      fp = fopen(s, "rb");
+      if (fp != NULL)
 	{
-	  /* show the image as it will be saved in the skin */
-	  fp = fopen(s, "rb");
-	  if (fp != NULL)
+	  if (load_image(fp) == 0)
 	    {
-	      if (load_image(fp) == 0)
-		{
-		  skin_infos.changed = 1;
-		  skin_infos.type = SKIN_TYPE_NEW;
-		  skin_infos.jpeg_path = strdup(s);	//strdup(jpeg);
-		  g_free(s);
-		}
-	      
-	      fclose(fp);
+	      skin_infos.changed = 1;
+	      skin_infos.type = SKIN_TYPE_NEW;
+	      skin_infos.jpeg_path = strdup(s);
 	    }
+
+	  fclose(fp);
 	}
+      g_free(s);
     }
-  
-  if (fn != NULL && pixbuf == NULL)
+
+  if (pixbuf == NULL)
     {
       gchar *name = g_path_get_basename(fn);
 
@@ -719,11 +709,11 @@ on_filesel_open_response               (GtkDialog       *dialog,
 {
   gchar *skin = close_filesel(GTK_WIDGET(dialog), response);
 
-  if (skin != NULL)
-    {
-      if(load_skin(skin) == 0)
-	skin_infos.changed = 1;
-    }
+  if (skin == NULL)
+    return;
+
+  if(load_skin(skin) == 0)
+    skin_infos.changed = 1;
 
   g_free(skin);
 

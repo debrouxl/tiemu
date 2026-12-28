@@ -47,7 +47,7 @@
 
 
 /* Forget the current skin */
-static void
+void
 unload_skin(void)
 {
   if (pixbuf != NULL)
