@@ -39,7 +39,12 @@
 
 void dnd_init(void)
 {
-	gtk_drag_dest_set (main_wnd, 0, NULL, 0, 0);
+	static const GtkTargetEntry targets[] = {
+		{ (char *)"text/uri-list", 0, 0 }
+	};
+
+	gtk_drag_dest_set (main_wnd, GTK_DEST_DEFAULT_MOTION, 
+			   targets, G_N_ELEMENTS(targets), GDK_ACTION_COPY);
 }
 
 GLADE_CB gboolean
@@ -50,13 +55,11 @@ on_calc_wnd_drag_drop              (GtkWidget       *widget,
                                         guint            giventime,
                                         gpointer         user_data)
 {
-	GList *targets = gdk_drag_context_list_targets(context);
+	GdkAtom target = gtk_drag_dest_find_target (widget, context, NULL);
 
-	if (targets)
+	if (target != GDK_NONE)
     {
-      gtk_drag_get_data (widget, context, 
-			 GDK_POINTER_TO_ATOM (targets->data), 
-			 giventime);
+      gtk_drag_get_data (widget, context, target, giventime);
       return TRUE;
     }
 
@@ -64,6 +67,55 @@ on_calc_wnd_drag_drop              (GtkWidget       *widget,
 }
 
 extern int import_romversion(const char *filename);
+
+// Load the dropped file(s). This is done after the end of the drop, because
+// a new skin destroys the window which has received the files.
+static gboolean dnd_load_files(gpointer data)
+{
+	gchar **filenames = (gchar **)data;
+	gchar *fn = filenames[0];
+	guint length = g_strv_length(filenames);
+
+	if((length == 1) && !strcmp(tifiles_fext_get(fn), "skn"))
+	{
+		// Load new skin (fs_misc.c)
+		g_free(options.skin_file);
+		options.skin_file = g_strdup(fn);
+
+		hid_change_skin(options.skin_file);
+	}
+	else if(length == 1 && (!strcmp(tifiles_fext_get(fn), "rom") || 
+			ti68k_is_a_rom_file(fn) || ti68k_is_a_tib_file(fn)))
+	{
+		// Add rom to wizard
+		if(!engine_is_stopped()) engine_stop();
+		import_romversion(fn);
+		display_romversion_dbox(FALSE);
+		engine_start();
+	}
+	else if((length == 1) && !strcmp(tifiles_fext_get(fn), "sav"))
+	{
+		// Load save state
+		engine_stop();
+		fs_load_state(fn);
+		engine_start();
+	}
+	else if(tifiles_file_is_ti(fn) && 
+			(tifiles_calc_is_ti9x(tifiles_file_get_model(fn)) ||
+				tifiles_file_is_tigroup(fn))) 
+	{
+		// Send one or more file (fs_misc.c)
+		if(!engine_is_stopped())
+		{
+			engine_stop();
+			fs_send_files(filenames);
+			engine_start();
+		}
+	}
+
+	g_strfreev(filenames);
+	return FALSE;
+}
 
 GLADE_CB void
 on_calc_wnd_drag_data_received     (GtkWidget       *widget,
@@ -75,108 +127,38 @@ on_calc_wnd_drag_data_received     (GtkWidget       *widget,
                                         guint            giventime,
                                         gpointer         user_data)
 {
-	gchar **filenames = NULL;
+	gchar **uris = gtk_selection_data_get_uris(data);
+	gchar **filenames;
+	guint i, n = 0;
 
-	if ((gtk_selection_data_get_length(data) >= 0) && (gtk_selection_data_get_format(data) == 8))
-    {
-		gchar *tok, *str = (gchar *)gtk_selection_data_get_data(data);
-		gchar **uris, **p;
-		guint length;
-		gchar *fn;
+	// convert URIs to filenames
+	filenames = g_new0(gchar *, uris ? g_strv_length(uris) + 1 : 1);
+	for(i = 0; uris && uris[i]; i++)
+	{
+		GError *error = NULL;
+		gchar *fn = g_filename_from_uri(uris[i], NULL, &error);
 
-		g_print ("Received \"%s\"\n", str);
-
-		// is this an URI?
-		if(g_ascii_strncasecmp(str, "file://", 7))
-			gtk_drag_finish (context, FALSE, FALSE, giventime);
-
-		// tails '\r\n' termination
-		if ((tok = strrchr(str, '\r')) || (tok = strrchr(str, '\n')))
-			*tok = '\0';
-
-		// split if several filenames
-		uris = g_strsplit(str, "\r\n", 0);
-		length =  g_strv_length(uris);
-		printf("uris size = %u\n", length);
-
-		// convert URIs to filenames
-		for(p = uris; *p; p++)
+		if(fn == NULL)
 		{
-			// is this an URI?
-			if (!g_ascii_strncasecmp(*p, "file://", 7)) 
-			{
-				GError *error = NULL;
-
-				// convert URI to filename
-				fn = g_filename_from_uri(*p, NULL, &error);
-				if(fn == NULL)
-				{
-					fprintf(stderr, "DnD error: %s\n", error ? error->message : "g_filename_from_uri error");
-					g_strfreev(uris);
-
-					goto ocwwdr_end;
-				}
-
-				// tails string
-				if ((tok = strchr(fn, '\r')) || (tok = strchr(fn, '\n')))
-					*tok = '\0';
-
-				// debug
-				printf("fn = <%s>\n", fn);
-				g_free(*p);
-				*p = fn;
-			}
+			fprintf(stderr, "DnD error: %s\n", error->message);
+			g_error_free(error);
+			break;
 		}
 
-		// we have got our filenames...
-		filenames = uris;
-		fn = filenames[0];
+		filenames[n++] = fn;
+	}
 
-		// let's them process!
-		if((length == 1) && !strcmp(tifiles_fext_get(fn), "skn"))
-		{
-			// Load new skin (fs_misc.c)
-			g_free(options.skin_file);
-			options.skin_file = g_strdup(fn);
+	// all the files are needed
+	if(n > 0 && uris[i] == NULL)
+	{
+		gtk_drag_finish (context, TRUE, FALSE, giventime);
+		g_idle_add(dnd_load_files, filenames);
+	}
+	else
+	{
+		gtk_drag_finish (context, FALSE, FALSE, giventime);
+		g_strfreev(filenames);
+	}
 
-			hid_change_skin(options.skin_file);
-		}
-		else if(length == 1 && (!strcmp(tifiles_fext_get(fn), "rom") || 
-				ti68k_is_a_rom_file(fn) || ti68k_is_a_tib_file(fn)))
-		{
-			{
-				// Add rom to wizard
-				if(!engine_is_stopped()) engine_stop();
-				import_romversion(fn);
-				display_romversion_dbox(FALSE);
-				engine_start();
-			}
-		}
-		else if((length == 1) && !strcmp(tifiles_fext_get(fn), "sav"))
-		{
-			// Load save state
-			engine_stop();
-			fs_load_state(fn);
-			engine_start();
-		}
-		else if(tifiles_file_is_ti(fn) && 
-				(tifiles_calc_is_ti9x(tifiles_file_get_model(fn)) ||
-					tifiles_file_is_tigroup(fn))) 
-		{
-			// Send one or more file (fs_misc.c)
-			if(engine_is_stopped()) goto ocwwdr_end;
-
-			engine_stop();
-			fs_send_files(filenames);
-			engine_start();
-		}
-
-      gtk_drag_finish (context, TRUE, FALSE, giventime);
-	  g_strfreev(filenames);
-      return;
-    }
-  
-ocwwdr_end:
-	g_strfreev(filenames);
-	gtk_drag_finish (context, FALSE, FALSE, giventime);
+	g_strfreev(uris);
 }
