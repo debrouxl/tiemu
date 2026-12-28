@@ -84,16 +84,24 @@ void ti68k_display_hw_param_block(HW_PARM_BLOCK *s)
 
 /*
     Read hardware parameter block from image.
+	Returns -1 if it is outside of the image.
 */
-int ti68k_get_hw_param_block(uint8_t *rom_data, uint8_t rom_base, HW_PARM_BLOCK *s)
+int ti68k_get_hw_param_block(uint8_t *rom_data, uint32_t rom_size, uint8_t rom_base, HW_PARM_BLOCK *s)
 {
 	int i = 0;
     uint32_t addr;
 
+    memset(s, 0, sizeof(HW_PARM_BLOCK));
+
+	if(rom_size < 0x108)
+		return -1;
+
     addr = rd_long(&rom_data[0x104]);
     addr &= 0x000fffff;
 
-    memset(s, 0, sizeof(HW_PARM_BLOCK));
+	if(addr + 2+4*10 > rom_size)	// length and 10 fields
+		return -1;
+
     s->len = rd_word(&(rom_data[addr+0]));
 	if(s->len > 2+(4*i++))
 		s->hardwareID = rd_long(&(rom_data[addr+2]));

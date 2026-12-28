@@ -52,6 +52,7 @@
 #include "ti68k_def.h"
 #include "images.h"
 #include "hwpm.h"
+#include "timem.h"
 #include "logging.h"
 
 #define is_num(c)   isdigit(c)
@@ -218,6 +219,53 @@ void ti68k_display_img_infos(IMG_INFO *s)
 }
 
 /*
+	Check that a ROM dump can be used: size, reset vector and ROM base address
+	have to match the calculator.
+*/
+static int check_rom_infos(IMG_INFO *rom)
+{
+	uint32_t pc = rd_long((uint8_t *)&rom->data[4]) & 0xffffff;
+	int size_ok, base_ok;
+
+	switch(rom->calc_type)
+	{
+	case TI92:
+		size_ok = (rom->size <= 2*MB);
+		base_ok = (rom->rom_base == 0x20 || rom->rom_base == 0x40);
+		break;
+	// more than 2 MB: V200 or Titanium ROM, patched for these calculators
+	case TI92p:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_TI92P >> 16);
+		break;
+	case TI89:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_TI89 >> 16);
+		break;
+	// less than 4 MB: will be completed
+	case V200:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_V200 >> 16);
+		break;
+	case TI89t:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_TI89T >> 16);
+		break;
+	default:	// unknown hardware ID
+		return ERR_INVALID_ROM;
+	}
+
+	if(!size_ok)
+		return ERR_INVALID_ROM_SIZE;
+
+	// the first instruction has to be in the ROM, at an even address
+	if(!base_ok || (pc & 1) || pc - (rom->rom_base << 16) >= (uint32_t)rom->size)
+		return ERR_INVALID_ROM;
+
+	return 0;
+}
+
+/*
 	Get some information on the ROM dump:
 	- size
 	- ROM base address
@@ -232,6 +280,8 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
 {
   	FILE *file;
     HW_PARM_BLOCK hwblock;
+	long size;
+	int err;
 
 	// No filename, exits
     if(!strcmp(g_basename(filename), ""))
@@ -247,24 +297,29 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
 
   	// Retrieve ROM size
   	fseek(file, 0, SEEK_END);
-  	rom->size = ftell(file);
+  	size = ftell(file);
   	fseek(file, 0, SEEK_SET);
 
-  	if(rom->size < 256) 
-    	return ERR_INVALID_ROM_SIZE;
-	if (rom->size == 8*MB)
+	if (size == 8*MB)
 	{
 	  // TiLP used to dump 8 MB images for HW4, try to load them anyway.
 	  tiemu_info(_("Warning: truncating 8 MB image to 4 MB: <%s>"), filename);
-	  rom->size = 4*MB;
+	  size = 4*MB;
 	}
-  	if (rom->size > 4*MB)
+	if (size != 1*MB && size != 2*MB && size != 4*MB)
+	{
+		fclose(file);
     	return ERR_INVALID_ROM_SIZE;
+	}
+	rom->size = size;
   
 	if(rom->data == NULL)
   		rom->data = malloc(rom->size + 4);
 	if(rom->data == NULL)
+	{
+		fclose(file);
 		return ERR_MALLOC;
+	}
 	memset(rom->data, 0xff, rom->size);
 	if (fread(rom->data, 1, rom->size, file) < (size_t)rom->size)
 	{
@@ -292,7 +347,7 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
     else
     {
         // Get hw param block to determine calc type & hw type
-        if(ti68k_get_hw_param_block((uint8_t*)rom->data, rom->rom_base, 
+        if(ti68k_get_hw_param_block((uint8_t*)rom->data, rom->size, rom->rom_base, 
 				    &hwblock) == -1)
 	    return ERR_INVALID_ROM;
         ti68k_display_hw_param_block(&hwblock);
@@ -310,10 +365,16 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
         {
             if(hwblock.len < 24)
                 rom->hw_type = HW1;
+            else if(hwblock.gateArray > HW4)
+                return ERR_INVALID_ROM;	// would be refused as an image
             else
                 rom->hw_type = (char)hwblock.gateArray;
         }
     }
+
+	err = check_rom_infos(rom);
+	if(err)
+		return err;
 
 	if(!preload)
 		free(rom->data);
@@ -940,9 +1001,9 @@ int ti68k_load_image(const char *filename)
 	{
 		HW_PARM_BLOCK hwblock;
 
-		ti68k_get_hw_param_block((uint8_t *)img->data, img->rom_base, 
-					 &hwblock);
-		ti68k_display_hw_param_block(&hwblock);
+		if(ti68k_get_hw_param_block((uint8_t *)img->data, img->size, img->rom_base, 
+					 &hwblock) == 0)
+			ti68k_display_hw_param_block(&hwblock);
 	}
 #endif
 

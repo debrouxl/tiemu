@@ -60,7 +60,7 @@ typedef struct {
 */
 
 void ti68k_display_hw_param_block(HW_PARM_BLOCK *s);
-int ti68k_get_hw_param_block(uint8_t *rom_data, uint8_t rom_base, HW_PARM_BLOCK *block);
+int ti68k_get_hw_param_block(uint8_t *rom_data, uint32_t rom_size, uint8_t rom_base, HW_PARM_BLOCK *block);
 int ti68k_put_hw_param_block(uint8_t *rom_data, uint8_t rom_base, const HW_PARM_BLOCK *s);
 
 #endif
