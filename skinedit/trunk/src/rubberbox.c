@@ -49,8 +49,6 @@ mouse_motion(GtkWidget *drawingarea, GdkEventMotion *event, gpointer action)
   int x = (int)event->x; /* pointer coords */
   int y = (int)event->y;
 
-  gdk_event_request_motions(event); /* ask for the next motion hint */
-
   if ((event->state & GDK_BUTTON1_MASK) == 0) /* button 1 is not pressed */
     return FALSE;
 

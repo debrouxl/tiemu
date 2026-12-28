@@ -773,24 +773,16 @@ on_drawingarea1_configure_event        (GtkWidget       *widget,
 
 /* Redraw the screen from the backing pixbuf */
 gboolean
-on_drawingarea1_expose_event           (GtkWidget       *widget,
-                                        GdkEventExpose  *event,
+on_drawingarea1_draw                   (GtkWidget       *widget,
+                                        cairo_t         *cr,
                                         gpointer         user_data)
 {
-  cairo_t *cr;
-
   if(pixbuf == NULL)
     return FALSE;
-
-  cr = gdk_cairo_create(gtk_widget_get_window(widget));
-  gdk_cairo_region(cr, event->region);
-  cairo_clip(cr);
 
   gdk_cairo_set_source_pixbuf(cr, pixbuf, 0, 0);
   cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST); /* for HiDPI screens */
   cairo_paint(cr);
-
-  cairo_destroy(cr);
   
   return TRUE;
 }

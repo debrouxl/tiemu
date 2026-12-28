@@ -204,7 +204,7 @@ sbar_print(char *fmt, ...)
 }
 
 
-/* Set the color of an area of the properties dialog, drawn by on_lcd_color_expose_event */
+/* Set the color of an area of the properties dialog, drawn by on_lcd_color_draw */
 void
 set_lcd_color(GtkWidget *area, uint32_t color)
 {
