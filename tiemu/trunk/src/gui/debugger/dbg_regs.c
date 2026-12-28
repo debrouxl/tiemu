@@ -85,6 +85,9 @@ static int validate_value(const char *str, int ndigits)
 GLADE_CB void
 on_dbgregs_checkbutton_toggled         (GtkToggleButton *togglebutton,
                                         gpointer         user_data);
+GLADE_CB void
+on_dbgregs_spinbutton_value_changed    (GtkSpinButton   *spinbutton,
+                                        gpointer         user_data);
 
 static void change_widget_color(GtkWidget *widget, int changed)
 {
@@ -146,7 +149,9 @@ static void labels_refresh(void)
 	// refresh SR
 	ti68k_register_get_sr(&data);
 
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.i), on_dbgregs_spinbutton_value_changed, NULL);
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(wregs.i), (data >> 8) & 7);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.i), on_dbgregs_spinbutton_value_changed, NULL);
 
 	g_signal_handlers_block_by_func(G_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.t), data & (1 << FLAG_T));
@@ -443,14 +448,14 @@ on_dbgregs_checkbutton_toggled         (GtkToggleButton *togglebutton,
 
 
 GLADE_CB void
-on_dbgregs_spinbutton_changed          (GtkEditable     *editable,
+on_dbgregs_spinbutton_value_changed    (GtkSpinButton   *spinbutton,
                                         gpointer         user_data)
 {
 	int i;
 	uint32_t data;
 	gchar *str;
 
-	i = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(editable));
+	i = gtk_spin_button_get_value_as_int(spinbutton);
 
 	ti68k_register_get_sr(&data);
 	data &= ~0x700;
