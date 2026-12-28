@@ -79,9 +79,10 @@ gint display_manpage_dbox()
 	gtk_widget_modify_font (text, font_desc);
 	pango_font_description_free (font_desc);
 
-	// Set text
+	// Set text, or keep the "Cannot find..." one
 	txtbuf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(text));
-	gtk_text_buffer_set_text(txtbuf, buffer, len);
+	if(len > 0)
+		gtk_text_buffer_set_text(txtbuf, buffer, len);
 
 	while (gtk_events_pending())
 		gtk_main_iteration();

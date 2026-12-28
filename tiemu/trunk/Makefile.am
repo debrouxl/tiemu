@@ -9,7 +9,10 @@ if USE_GROFF
 SUBDIRS += man
 endif
 
-dist_doc_DATA = COPYING RELEASE AUTHORS LICENSES
+dist_doc_DATA = COPYING AUTHORS LICENSES
+
+# displayed by the program
+dist_pkgdata_DATA = RELEASE
 
 EXTRA_DIST = BUGS README.* TODO docs desktop sdk po/copy.bat po/TRANSLATORS install.bat
 

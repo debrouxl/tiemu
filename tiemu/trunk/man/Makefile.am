@@ -1,5 +1,6 @@
 man_MANS = tiemu.1
-doc_DATA = Manpage.txt
+# displayed by the program
+pkgdata_DATA = Manpage.txt
 
 EXTRA_DIST = $(man_MANS) cleaner.c Manpage.txt
 
