@@ -204,41 +204,11 @@ sbar_print(char *fmt, ...)
 }
 
 
+/* Set the color of an area of the properties dialog, drawn by on_lcd_color_expose_event */
 void
 set_lcd_color(GtkWidget *area, uint32_t color)
 {
-  unsigned char buf[3 * 25 * 20];
-  unsigned char r, g, b;
-  int i, j;
-
-  GdkGC *context;
-  GdkPixmap *pic;
-
-  gdk_rgb_init();
-
-  pic = gdk_pixmap_new(area->window, 25, 20, -1);
-
-  context = gdk_gc_new(pic);
-
-  r = (color >> 16) & 0xff;
-  g = (color >> 8) & 0xff;
-  b = color & 0xff;
-
-  for (i = 0; i < 25; i++)
-    for (j = 0; j < 20; j++)
-      {
-	buf[3 * (25*j + i)] = r;
-	buf[3 * (25*j + i) + 1] = g;
-	buf[3 * (25*j + i) + 2] = b;
-      }
-
-  gdk_draw_rgb_image(pic, context, 0, 0, 25, 20, GDK_RGB_DITHER_NORMAL, buf, 3*25);
-
-  gdk_window_set_back_pixmap(area->window, pic, FALSE);
-
-  gdk_gc_destroy(context);
-  gdk_pixmap_unref(pic);
-  
-  gdk_window_clear(area->window);
+  g_object_set_data(G_OBJECT(area), "lcd_color", GUINT_TO_POINTER(color));
+  gtk_widget_queue_draw(area);
 }
 #endif /* !__MACOSX__ */

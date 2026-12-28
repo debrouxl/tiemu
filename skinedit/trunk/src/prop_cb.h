@@ -51,6 +51,11 @@ on_prop_dialog_delete_destroy_event            (GtkWidget       *widget,
                                         gpointer         user_data);
 
 gboolean
+on_lcd_color_expose_event              (GtkWidget       *widget,
+                                        GdkEventExpose  *event,
+                                        gpointer         user_data);
+
+gboolean
 on_lcd_custom_white_button_press_event (GtkWidget       *widget,
                                         GdkEventButton  *event,
                                         gpointer         user_data);

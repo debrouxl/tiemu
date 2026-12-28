@@ -133,6 +133,24 @@ on_prop_dialog_delete_destroy_event            (GtkWidget       *widget,
 
 
 gboolean
+on_lcd_color_expose_event              (GtkWidget       *widget,
+                                        GdkEventExpose  *event,
+                                        gpointer         user_data)
+{
+  guint color = GPOINTER_TO_UINT(g_object_get_data(G_OBJECT(widget), "lcd_color"));
+  cairo_t *cr = gdk_cairo_create(gtk_widget_get_window(widget));
+
+  cairo_set_source_rgb(cr, ((color >> 16) & 0xff) / 255.0,
+		       ((color >> 8) & 0xff) / 255.0,
+		       (color & 0xff) / 255.0);
+  cairo_paint(cr);
+  cairo_destroy(cr);
+
+  return TRUE;
+}
+
+
+gboolean
 on_lcd_custom_white_button_press_event (GtkWidget       *widget,
                                         GdkEventButton  *event,
                                         gpointer         user_data)

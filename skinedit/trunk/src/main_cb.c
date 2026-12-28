@@ -32,11 +32,6 @@
 
 #include <gtk/gtk.h>
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_STATE
-#define GTK_WIDGET_STATE(wid) (gtk_widget_get_state(wid))
-#endif
-
 #include "support.h"
 #include "struct.h"
 #include "defs.h"
@@ -782,35 +777,20 @@ on_drawingarea1_expose_event           (GtkWidget       *widget,
                                         GdkEventExpose  *event,
                                         gpointer         user_data)
 {
-  GdkRect rect;
+  cairo_t *cr;
 
   if(pixbuf == NULL)
     return FALSE;
 
-  memcpy(&rect, &(event->area), sizeof(GdkRectangle));
-  /*
-  if (rect.x < 0) 
-    rect.x = 0;
-  if (rect.y < 0) 
-    rect.y = 0;	
-  */
-  if (rect.x > (gint)skin_infos.width - 1) 
-    rect.x = (gint)skin_infos.width - 1;
-  if (rect.y > (gint)skin_infos.height - 1) 
-    rect.y = (gint)skin_infos.height - 1;
+  cr = gdk_cairo_create(gtk_widget_get_window(widget));
+  gdk_cairo_region(cr, event->region);
+  cairo_clip(cr);
 
-  if (rect.x + rect.w > (gint)skin_infos.width - 1) 
-    rect.w = (gint)skin_infos.width - rect.x - 1;
-  if (rect.y + rect.h > (gint)skin_infos.height - 1) 
-    rect.h = (gint)skin_infos.height - rect.y - 1;
-  
-  gdk_draw_pixbuf(widget->window,
-		  widget->style->fg_gc[GTK_WIDGET_STATE(widget)],
-		  pixbuf, 
-		  rect.x, rect.y,
-		  rect.x, rect.y,
-		  rect.w, rect.h,
-		  GDK_RGB_DITHER_NONE, 0, 0);
+  gdk_cairo_set_source_pixbuf(cr, pixbuf, 0, 0);
+  cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST); /* for HiDPI screens */
+  cairo_paint(cr);
+
+  cairo_destroy(cr);
   
   return TRUE;
 }

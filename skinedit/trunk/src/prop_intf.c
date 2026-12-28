@@ -408,6 +408,24 @@ create_prop_dialog (void)
   gtk_widget_add_events(GTK_WIDGET(lcd_custom_black),
 			GDK_BUTTON_PRESS_MASK);
 
+  g_signal_connect ((gpointer) lcd_hi_white, "expose_event",
+                    G_CALLBACK (on_lcd_color_expose_event),
+                    NULL);
+  g_signal_connect ((gpointer) lcd_hi_black, "expose_event",
+                    G_CALLBACK (on_lcd_color_expose_event),
+                    NULL);
+  g_signal_connect ((gpointer) lcd_low_white, "expose_event",
+                    G_CALLBACK (on_lcd_color_expose_event),
+                    NULL);
+  g_signal_connect ((gpointer) lcd_low_black, "expose_event",
+                    G_CALLBACK (on_lcd_color_expose_event),
+                    NULL);
+  g_signal_connect ((gpointer) lcd_custom_white, "expose_event",
+                    G_CALLBACK (on_lcd_color_expose_event),
+                    NULL);
+  g_signal_connect ((gpointer) lcd_custom_black, "expose_event",
+                    G_CALLBACK (on_lcd_color_expose_event),
+                    NULL);
   g_signal_connect ((gpointer) lcd_custom_white, "button_press_event",
                     G_CALLBACK (on_lcd_custom_white_button_press_event),
                     NULL);
