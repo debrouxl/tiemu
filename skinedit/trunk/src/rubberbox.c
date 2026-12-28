@@ -118,8 +118,9 @@ button_press(GtkWidget *drawing_area, GdkEventButton *event, gpointer action)
 {
   if (event->button == 1) /* left button */
     {
-      ox = (int)event->x;
-      oy = (int)event->y;
+      /* the drawing area can be larger than the image */
+      ox = CLAMP((int)event->x, 0, (gint)skin_infos.width - 1);
+      oy = CLAMP((int)event->y, 0, (gint)skin_infos.height - 1);
       
       erase_rubberbox(drawing_area);
     }
@@ -170,6 +171,9 @@ draw_rubberbox(GtkWidget *drawing_area, GdkRect rect)
   c = rect;
   oc = old_rect;
   
+  if ((c.x < 0) || (c.y < 0) || (c.w < 0) || (c.h < 0))
+    return;
+
   if ((c.x > (int)skin_infos.width) || (c.y > (int)skin_infos.height) || 
       ((c.x + c.w) > (int)skin_infos.width) || ((c.y + c.h) > (int)skin_infos.height))
     return;
@@ -177,11 +181,12 @@ draw_rubberbox(GtkWidget *drawing_area, GdkRect rect)
   g_object_unref(pixbuf);
   pixbuf = gdk_pixbuf_copy(skin_infos.img_orig);
   
-  draw_hline(c.x, c.y, c.w);
-  draw_hline(c.x, c.y + c.h, c.w);
+  /* the last lines are inside of the image if the frame ends at its border */
+  draw_hline(c.x, MIN(c.y, (gint)skin_infos.height - 1), c.w);
+  draw_hline(c.x, MIN(c.y + c.h, (gint)skin_infos.height - 1), c.w);
   
-  draw_vline(c.x, c.y, c.h);
-  draw_vline(c.x + c.w, c.y, c.h);
+  draw_vline(MIN(c.x, (gint)skin_infos.width - 1), c.y, c.h);
+  draw_vline(MIN(c.x + c.w, (gint)skin_infos.width - 1), c.y, c.h);
   
   /*
    * 2 calls to gtk_widget_queue_draw_area :
