@@ -97,7 +97,7 @@ on_recv_file_from_tiemu1_activate     (GtkMenuItem     *menuitem,
 {
 	int active;
 	if(engine_is_stopped()) return;
-	active = GTK_CHECK_MENU_ITEM(menuitem)->active;
+	active = gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem));
 #ifndef NO_SOUND
 	if (active)
 		audio_disable();
@@ -112,7 +112,7 @@ on_emulate_sound1_activate     (GtkMenuItem     *menuitem,
 #ifndef NO_SOUND
 	int active;
 	if(engine_is_stopped()) return;
-	active = GTK_CHECK_MENU_ITEM(menuitem)->active;
+	active = gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem));
 	if (active) {
 		params.recv_file = 0;
 		audio_enable();
@@ -307,7 +307,7 @@ on_restrict_to_actual_speed1_activate  (GtkMenuItem     *menuitem,
 {
 	int engine_was_stopped = engine_is_stopped();
 	engine_stop();
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
     	params.restricted = 0;
   	else
     	params.restricted = 1;
@@ -318,7 +318,7 @@ GLADE_CB void
 on_hw_protection1_activate             (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
     	params.hw_protect = 0;
   	else
     	params.hw_protect = 1;
@@ -352,7 +352,7 @@ GLADE_CB void
 on_normal_view1_activate               (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-	if(GTK_CHECK_MENU_ITEM(menuitem)->active == TRUE) 
+	if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) == TRUE) 
 		hid_switch_normal_view();
 }
 
@@ -361,7 +361,7 @@ GLADE_CB void
 on_large_view1_activate                (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-	if(GTK_CHECK_MENU_ITEM(menuitem)->active == TRUE) 
+	if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) == TRUE) 
 		hid_switch_large_view();
 }
 
@@ -370,7 +370,7 @@ GLADE_CB void
 on_full_view1_activate                 (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-	if(GTK_CHECK_MENU_ITEM(menuitem)->active == TRUE) 
+	if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) == TRUE) 
 		hid_switch_fullscreen();
 }
 
@@ -433,7 +433,7 @@ GLADE_CB void
 on_copy_to_clipboard1_activate        (GtkMenuItem     *menuitem,
                                        gpointer         user_data)
 {
-	options2.clipboard = GTK_CHECK_MENU_ITEM(menuitem)->active ? 1 : 0;
+	options2.clipboard = gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) ? 1 : 0;
 }
 
 /* menu part 5.4 (key press options) */
@@ -607,7 +607,7 @@ on_exit_without_saving_state1_activate (GtkMenuItem     *menuitem,
 		GdkEvent* event = gdk_event_new(GDK_KEY_PRESS);
 
 		event->key.type = GDK_KEY_PRESS;
-		event->key.window = main_wnd->window;
+		event->key.window = gtk_widget_get_window(main_wnd);
 		event->key.send_event = FALSE;
 		event->key.time = GDK_CURRENT_TIME;
 		event->key.state = GDK_LOCK_MASK;
@@ -651,7 +651,7 @@ GtkWidget* display_popup_menu(void)
 	// set version
 	data = ui_builder_get_widget(builder, "popup_menu_header");
 	s = g_strdup_printf("TiEmu, version %s", TIEMU_VERSION);
-	gtk_label_set_text(GTK_LABEL(GTK_BIN(data)->child), s);
+	gtk_label_set_text(GTK_LABEL(gtk_bin_get_child(GTK_BIN(data))), s);
 	g_free(s);
 
 	// init check buttons
@@ -665,14 +665,14 @@ GtkWidget* display_popup_menu(void)
 #endif
 
 	data = ui_builder_get_widget(builder, "restrict1");
-	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_restrict_to_actual_speed1_activate, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(data), (VCB)on_restrict_to_actual_speed1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), params.restricted);
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_restrict_to_actual_speed1_activate, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(data), (VCB)on_restrict_to_actual_speed1_activate, NULL);
 
 	data = ui_builder_get_widget(builder, "hw_protection1");
-	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_hw_protection1_activate, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(data), (VCB)on_hw_protection1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), params.hw_protect);
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_hw_protection1_activate, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(data), (VCB)on_hw_protection1_activate, NULL);
 
 	// hide the custom view radio button
 	data = ui_builder_get_widget(builder, "custom_view1");
@@ -758,14 +758,14 @@ GtkWidget* display_popup_menu(void)
 	}
 
 	data = ui_builder_get_widget(builder, "start_recording1");
-	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_start_recording1_activate, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(data), (VCB)on_start_recording1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), options.kp_rec_enabled);
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_start_recording1_activate, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(data), (VCB)on_start_recording1_activate, NULL);
 
 	data = ui_builder_get_widget(builder, "start_playing1");
-	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_start_playing1_activate, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(data), (VCB)on_start_playing1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), options.kp_ply_enabled);
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_start_playing1_activate, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(data), (VCB)on_start_playing1_activate, NULL);
 
 	data = ui_builder_get_widget(builder, "copy_to_clipboard1");
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), options2.clipboard);
@@ -848,9 +848,9 @@ static void go_to_bookmark(const char *link)
 		dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL,
 					   GTK_MESSAGE_INFO,
 					   GTK_BUTTONS_CLOSE, "%s", message);
-		g_signal_connect_swapped(GTK_OBJECT(dialog), "response",
+		g_signal_connect_swapped(G_OBJECT(dialog), "response",
 					 G_CALLBACK(gtk_widget_destroy),
-					 GTK_OBJECT(dialog));
+					 G_OBJECT(dialog));
 		gtk_widget_show_all(GTK_WIDGET(dialog));
 		
 		while(gtk_events_pending()) gtk_main_iteration();

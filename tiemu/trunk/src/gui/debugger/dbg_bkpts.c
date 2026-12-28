@@ -32,11 +32,6 @@
 #include <string.h>
 #include <gtk/gtk.h>
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
-
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
@@ -391,7 +386,7 @@ GtkWidget* dbgbkpts_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(wnd));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.bkpts) && !options3.bkpts.closed)
+	if(!gtk_widget_get_visible(dbgw.bkpts) && !options3.bkpts.closed)
 		gtk_widget_show(wnd);
 
 	return wnd;

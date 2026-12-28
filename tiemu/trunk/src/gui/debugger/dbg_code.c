@@ -33,11 +33,6 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_SENSITIVE
-#define GTK_WIDGET_SENSITIVE(wid) (gtk_widget_get_sensitive(wid))
-#endif
-
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
@@ -1122,7 +1117,7 @@ void gdbcallback_refresh_debugger(void)
 
 int dbgcode_quit_enabled(void)
 {
-	return GTK_WIDGET_SENSITIVE(mi.m8);
+	return gtk_widget_get_sensitive(mi.m8);
 }
 
 static int close_debugger_wrapper(gpointer data)

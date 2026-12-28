@@ -38,11 +38,6 @@
 #include <windows.h>
 #endif
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
-
 #include "intl.h"
 #include "ti68k_int.h"
 #include "struct.h"
@@ -79,21 +74,21 @@ void dbgwnds_minimize_all(int all)
 	if(options3.dbg_dock)
 		return;
 
-    if(GTK_WIDGET_VISIBLE(dbgw.regs))
+    if(gtk_widget_get_visible(dbgw.regs))
         gtk_window_iconify(GTK_WINDOW(dbgw.regs));
-    if(GTK_WIDGET_VISIBLE(dbgw.bkpts))
+    if(gtk_widget_get_visible(dbgw.bkpts))
         gtk_window_iconify(GTK_WINDOW(dbgw.bkpts));
-    if(GTK_WIDGET_VISIBLE(dbgw.mem))
+    if(gtk_widget_get_visible(dbgw.mem))
         gtk_window_iconify(GTK_WINDOW(dbgw.mem));
-    if(GTK_WIDGET_VISIBLE(dbgw.pclog))
+    if(gtk_widget_get_visible(dbgw.pclog))
         gtk_window_iconify(GTK_WINDOW(dbgw.pclog));
-    if(GTK_WIDGET_VISIBLE(dbgw.code) & all)
+    if(gtk_widget_get_visible(dbgw.code) & all)
         gtk_window_iconify(GTK_WINDOW(dbgw.code));
-    if(GTK_WIDGET_VISIBLE(dbgw.stack))
+    if(gtk_widget_get_visible(dbgw.stack))
         gtk_window_iconify(GTK_WINDOW(dbgw.stack));
-	if(GTK_WIDGET_VISIBLE(dbgw.heap))
+	if(gtk_widget_get_visible(dbgw.heap))
         gtk_window_iconify(GTK_WINDOW(dbgw.heap));
-	if(GTK_WIDGET_VISIBLE(dbgw.iop))
+	if(gtk_widget_get_visible(dbgw.iop))
         gtk_window_iconify(GTK_WINDOW(dbgw.iop));
 }
 
@@ -103,21 +98,21 @@ void dbgwnds_unminimize_all(int all)
 	if(options3.dbg_dock)
 		return;
 
-    if(GTK_WIDGET_VISIBLE(dbgw.regs))
+    if(gtk_widget_get_visible(dbgw.regs))
         gtk_window_deiconify(GTK_WINDOW(dbgw.regs));
-    if(GTK_WIDGET_VISIBLE(dbgw.bkpts))
+    if(gtk_widget_get_visible(dbgw.bkpts))
         gtk_window_deiconify(GTK_WINDOW(dbgw.bkpts));
-    if(GTK_WIDGET_VISIBLE(dbgw.mem))
+    if(gtk_widget_get_visible(dbgw.mem))
         gtk_window_deiconify(GTK_WINDOW(dbgw.mem));
-    if(GTK_WIDGET_VISIBLE(dbgw.pclog))
+    if(gtk_widget_get_visible(dbgw.pclog))
         gtk_window_deiconify(GTK_WINDOW(dbgw.pclog));
-    if(GTK_WIDGET_VISIBLE(dbgw.code) & all)
+    if(gtk_widget_get_visible(dbgw.code) & all)
         gtk_window_deiconify(GTK_WINDOW(dbgw.code));
-    if(GTK_WIDGET_VISIBLE(dbgw.stack))
+    if(gtk_widget_get_visible(dbgw.stack))
         gtk_window_deiconify(GTK_WINDOW(dbgw.stack));
-	if(GTK_WIDGET_VISIBLE(dbgw.heap))
+	if(gtk_widget_get_visible(dbgw.heap))
         gtk_window_deiconify(GTK_WINDOW(dbgw.heap));
-	if(GTK_WIDGET_VISIBLE(dbgw.iop))
+	if(gtk_widget_get_visible(dbgw.iop))
         gtk_window_deiconify(GTK_WINDOW(dbgw.iop));
 }
 
@@ -127,21 +122,21 @@ void dbgwnds_show_all(int all)
     if(options3.dbg_dock)
 		return;
 
-    if(!GTK_WIDGET_VISIBLE(dbgw.regs))
+    if(!gtk_widget_get_visible(dbgw.regs))
         gtk_widget_show(dbgw.regs);
-    if(!GTK_WIDGET_VISIBLE(dbgw.bkpts))
+    if(!gtk_widget_get_visible(dbgw.bkpts))
         gtk_widget_show(dbgw.bkpts);
-    if(!GTK_WIDGET_VISIBLE(dbgw.mem))
+    if(!gtk_widget_get_visible(dbgw.mem))
         gtk_widget_show(dbgw.mem);
-    if(!GTK_WIDGET_VISIBLE(dbgw.pclog))
+    if(!gtk_widget_get_visible(dbgw.pclog))
         gtk_widget_show(dbgw.pclog);
-    if(!GTK_WIDGET_VISIBLE(dbgw.code) && all)
+    if(!gtk_widget_get_visible(dbgw.code) && all)
         gtk_widget_show(dbgw.code);
-    if(!GTK_WIDGET_VISIBLE(dbgw.stack))
+    if(!gtk_widget_get_visible(dbgw.stack))
         gtk_widget_show(dbgw.stack);
-	if(!GTK_WIDGET_VISIBLE(dbgw.heap))
+	if(!gtk_widget_get_visible(dbgw.heap))
         gtk_widget_show(dbgw.heap);
-	if(!GTK_WIDGET_VISIBLE(dbgw.iop))
+	if(!gtk_widget_get_visible(dbgw.iop))
         gtk_widget_show(dbgw.iop);
 }
 
@@ -151,21 +146,21 @@ void dbgwnds_hide_all(int all)
     if(options3.dbg_dock)
 		return;
 
-    if(GTK_WIDGET_VISIBLE(dbgw.regs))
+    if(gtk_widget_get_visible(dbgw.regs))
         gtk_widget_hide(dbgw.regs);
-    if(GTK_WIDGET_VISIBLE(dbgw.bkpts))
+    if(gtk_widget_get_visible(dbgw.bkpts))
         gtk_widget_hide(dbgw.bkpts);
-    if(GTK_WIDGET_VISIBLE(dbgw.mem))
+    if(gtk_widget_get_visible(dbgw.mem))
         gtk_widget_hide(dbgw.mem);
-    if(GTK_WIDGET_VISIBLE(dbgw.pclog))
+    if(gtk_widget_get_visible(dbgw.pclog))
         gtk_widget_hide(dbgw.pclog);
-    if(GTK_WIDGET_VISIBLE(dbgw.code) && all)
+    if(gtk_widget_get_visible(dbgw.code) && all)
         gtk_widget_hide(dbgw.code);
-    if(GTK_WIDGET_VISIBLE(dbgw.stack))
+    if(gtk_widget_get_visible(dbgw.stack))
         gtk_widget_hide(dbgw.stack);
-	if(GTK_WIDGET_VISIBLE(dbgw.heap))
+	if(gtk_widget_get_visible(dbgw.heap))
         gtk_widget_hide(dbgw.heap);
-	if(GTK_WIDGET_VISIBLE(dbgw.iop))
+	if(gtk_widget_get_visible(dbgw.iop))
         gtk_widget_hide(dbgw.iop);
 }
 
@@ -178,7 +173,7 @@ GLADE_CB void
 on_registers1_activate                 (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
         gtk_widget_hide(dbgw.regs);
   	else
 		gtk_widget_show(dbgw.regs);
@@ -189,7 +184,7 @@ GLADE_CB void
 on_breakpoints1_activate               (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
         gtk_widget_hide(dbgw.bkpts);
   	else
         gtk_widget_show(dbgw.bkpts);
@@ -200,7 +195,7 @@ GLADE_CB void
 on_memory1_activate                    (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
         gtk_widget_hide(dbgw.mem);
   	else
         gtk_widget_show(dbgw.mem);
@@ -210,7 +205,7 @@ GLADE_CB void
 on_pc_log1_activate                    (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
         gtk_widget_hide(dbgw.pclog);
   	else
         gtk_widget_show(dbgw.pclog);
@@ -220,7 +215,7 @@ GLADE_CB void
 on_stack_frame1_activate                    (GtkMenuItem     *menuitem,
                                              gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
         gtk_widget_hide(dbgw.stack);
   	else
         gtk_widget_show(dbgw.stack);
@@ -230,7 +225,7 @@ GLADE_CB void
 on_heap_frame1_activate                    (GtkMenuItem     *menuitem,
                                              gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
         gtk_widget_hide(dbgw.heap);
   	else
         gtk_widget_show(dbgw.heap);
@@ -240,7 +235,7 @@ GLADE_CB void
 on_ioports_frame1_activate                    (GtkMenuItem     *menuitem,
                                              gpointer         user_data)
 {
-    if(GTK_CHECK_MENU_ITEM(menuitem)->active != TRUE) 
+    if(gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menuitem)) != TRUE) 
         gtk_widget_hide(dbgw.iop);
   	else
         gtk_widget_show(dbgw.iop);
@@ -252,7 +247,7 @@ on_transient1_activate                 (GtkMenuItem     *menu_item,
 {
 	// This make dbg wnd's as children of the main window.
 	// Thus, the taskbar is not filled-up with a lot of windows.
-	options3.transient = GTK_CHECK_MENU_ITEM(menu_item)->active;
+	options3.transient = gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menu_item));
  
 	msg_box1(_("Warning"), _("You will have to save configuration and restart TiEmu for changes to take effect!"));
 }
@@ -277,7 +272,7 @@ on_dockmode1_activate                  (GtkMenuItem     *menu_item,
 	if(options3.dbg_dock)
 		gtk_widget_destroy(dbgw.dock);
 
-	options3.dbg_dock = GTK_CHECK_MENU_ITEM(menu_item)->active;	
+	options3.dbg_dock = gtk_check_menu_item_get_active(GTK_CHECK_MENU_ITEM(menu_item));	
 
 	gtk_main_quit();
 }
@@ -332,8 +327,7 @@ on_restore_all1_activate               (GtkMenuItem     *menuitem,
 // reflects window state in menu
 void update_submenu(GtkWidget *widget, gpointer user_data)
 {
-    GtkMenuShell *shell = GTK_MENU_SHELL(widget);
-    GList *list = shell->children;
+    GList *list = gtk_container_get_children(GTK_CONTAINER(widget));
     GList *elt;
     GtkCheckMenuItem *item;
 
@@ -342,9 +336,9 @@ void update_submenu(GtkWidget *widget, gpointer user_data)
     item = GTK_CHECK_MENU_ITEM(elt->data);
 	if(!options3.dbg_dock)
 	{
-		g_signal_handlers_block_by_func(GTK_OBJECT(item), on_registers1_activate, NULL);
-		gtk_check_menu_item_set_active(item, GTK_WIDGET_VISIBLE(dbgw.regs));
-		g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_registers1_activate, NULL);
+		g_signal_handlers_block_by_func(G_OBJECT(item), on_registers1_activate, NULL);
+		gtk_check_menu_item_set_active(item, gtk_widget_get_visible(dbgw.regs));
+		g_signal_handlers_unblock_by_func(G_OBJECT(item), on_registers1_activate, NULL);
 	}
 	else
 		gtk_widget_set_sensitive(GTK_WIDGET(item), FALSE);
@@ -354,9 +348,9 @@ void update_submenu(GtkWidget *widget, gpointer user_data)
     item = GTK_CHECK_MENU_ITEM(elt->data);
 	if(!options3.dbg_dock)
 	{
-		g_signal_handlers_block_by_func(GTK_OBJECT(item), on_breakpoints1_activate, NULL);
-		gtk_check_menu_item_set_active(item, GTK_WIDGET_VISIBLE(dbgw.bkpts));
-		g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_breakpoints1_activate, NULL);
+		g_signal_handlers_block_by_func(G_OBJECT(item), on_breakpoints1_activate, NULL);
+		gtk_check_menu_item_set_active(item, gtk_widget_get_visible(dbgw.bkpts));
+		g_signal_handlers_unblock_by_func(G_OBJECT(item), on_breakpoints1_activate, NULL);
 	}
 	else
 		gtk_widget_set_sensitive(GTK_WIDGET(item), FALSE);
@@ -366,9 +360,9 @@ void update_submenu(GtkWidget *widget, gpointer user_data)
     item = GTK_CHECK_MENU_ITEM(elt->data);
 	if(!options3.dbg_dock)
 	{
-		g_signal_handlers_block_by_func(GTK_OBJECT(item), on_memory1_activate, NULL);
-		gtk_check_menu_item_set_active(item, GTK_WIDGET_VISIBLE(dbgw.mem));
-		g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_memory1_activate, NULL);
+		g_signal_handlers_block_by_func(G_OBJECT(item), on_memory1_activate, NULL);
+		gtk_check_menu_item_set_active(item, gtk_widget_get_visible(dbgw.mem));
+		g_signal_handlers_unblock_by_func(G_OBJECT(item), on_memory1_activate, NULL);
 	}
 	else
 		gtk_widget_set_sensitive(GTK_WIDGET(item), FALSE);
@@ -376,18 +370,18 @@ void update_submenu(GtkWidget *widget, gpointer user_data)
     // pclog
     elt = g_list_nth(list, 3);
     item = GTK_CHECK_MENU_ITEM(elt->data);
-    g_signal_handlers_block_by_func(GTK_OBJECT(item), on_pc_log1_activate, NULL);
-    gtk_check_menu_item_set_active(item, GTK_WIDGET_VISIBLE(dbgw.pclog));
-    g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_pc_log1_activate, NULL);
+    g_signal_handlers_block_by_func(G_OBJECT(item), on_pc_log1_activate, NULL);
+    gtk_check_menu_item_set_active(item, gtk_widget_get_visible(dbgw.pclog));
+    g_signal_handlers_unblock_by_func(G_OBJECT(item), on_pc_log1_activate, NULL);
 
     // stack
     elt = g_list_nth(list, 4);
     item = GTK_CHECK_MENU_ITEM(elt->data);
 	if(!options3.dbg_dock)
 	{
-		g_signal_handlers_block_by_func(GTK_OBJECT(item), on_stack_frame1_activate, NULL);
-		gtk_check_menu_item_set_active(item, GTK_WIDGET_VISIBLE(dbgw.stack));
-		g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_stack_frame1_activate, NULL);
+		g_signal_handlers_block_by_func(G_OBJECT(item), on_stack_frame1_activate, NULL);
+		gtk_check_menu_item_set_active(item, gtk_widget_get_visible(dbgw.stack));
+		g_signal_handlers_unblock_by_func(G_OBJECT(item), on_stack_frame1_activate, NULL);
 	}
 	else
 		gtk_widget_set_sensitive(GTK_WIDGET(item), FALSE);
@@ -397,9 +391,9 @@ void update_submenu(GtkWidget *widget, gpointer user_data)
     item = GTK_CHECK_MENU_ITEM(elt->data);
 	if(!options3.dbg_dock)
 	{
-		g_signal_handlers_block_by_func(GTK_OBJECT(item), on_heap_frame1_activate, NULL);
-		gtk_check_menu_item_set_active(item, GTK_WIDGET_VISIBLE(dbgw.heap));
-		g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_heap_frame1_activate, NULL);
+		g_signal_handlers_block_by_func(G_OBJECT(item), on_heap_frame1_activate, NULL);
+		gtk_check_menu_item_set_active(item, gtk_widget_get_visible(dbgw.heap));
+		g_signal_handlers_unblock_by_func(G_OBJECT(item), on_heap_frame1_activate, NULL);
 	}
 	else
 		gtk_widget_set_sensitive(GTK_WIDGET(item), FALSE);
@@ -407,23 +401,23 @@ void update_submenu(GtkWidget *widget, gpointer user_data)
 	// ioports
 	elt = g_list_nth(list, 6);
     item = GTK_CHECK_MENU_ITEM(elt->data);
-    g_signal_handlers_block_by_func(GTK_OBJECT(item), on_ioports_frame1_activate, NULL);
-    gtk_check_menu_item_set_active(item, GTK_WIDGET_VISIBLE(dbgw.iop));
-    g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_ioports_frame1_activate, NULL);
+    g_signal_handlers_block_by_func(G_OBJECT(item), on_ioports_frame1_activate, NULL);
+    gtk_check_menu_item_set_active(item, gtk_widget_get_visible(dbgw.iop));
+    g_signal_handlers_unblock_by_func(G_OBJECT(item), on_ioports_frame1_activate, NULL);
 
 	// dock/multi mode
 	elt = g_list_nth(list, 8);
 	item = GTK_CHECK_MENU_ITEM(elt->data);
-    g_signal_handlers_block_by_func(GTK_OBJECT(item), on_dockmode1_activate, NULL);
+    g_signal_handlers_block_by_func(G_OBJECT(item), on_dockmode1_activate, NULL);
     gtk_check_menu_item_set_active(item, options3.dbg_dock);
-    g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_dockmode1_activate, NULL);
+    g_signal_handlers_unblock_by_func(G_OBJECT(item), on_dockmode1_activate, NULL);
 
 	// transient mode
 	elt = g_list_nth(list, 9);
     item = GTK_CHECK_MENU_ITEM(elt->data);
-    g_signal_handlers_block_by_func(GTK_OBJECT(item), on_transient1_activate, NULL);
+    g_signal_handlers_block_by_func(G_OBJECT(item), on_transient1_activate, NULL);
     gtk_check_menu_item_set_active(item, options3.transient);
-    g_signal_handlers_unblock_by_func(GTK_OBJECT(item), on_transient1_activate, NULL);
+    g_signal_handlers_unblock_by_func(G_OBJECT(item), on_transient1_activate, NULL);
 
 	if(options3.dbg_dock)
 	{
@@ -435,6 +429,8 @@ void update_submenu(GtkWidget *widget, gpointer user_data)
 			gtk_widget_set_sensitive(GTK_WIDGET(elt->data), FALSE);
 		}
 	}
+
+	g_list_free(list);
 }
 
 // callbacks from dbg_regs.c
@@ -451,7 +447,7 @@ void window_get_rect(GtkWidget *widget, GdkRect *rect)
 #ifdef __WIN32__
 	{
 		BOOL bResult;
-		HWND hWnd = GDK_WINDOW_HWND(widget->window);
+		HWND hWnd = GDK_WINDOW_HWND(gtk_widget_get_window(widget));
 		RECT lpRect;
 		GdkRectangle gdkRect;
 
@@ -467,7 +463,7 @@ void window_get_rect(GtkWidget *widget, GdkRect *rect)
 		rect->y += gdkRect.y;
 	}
 #else
-	gdk_window_get_position(widget->window, &rect->x, &rect->y);
+	gdk_window_get_position(gtk_widget_get_window(widget), &rect->x, &rect->y);
 #endif
 }
 

@@ -35,11 +35,6 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
-
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
@@ -155,33 +150,33 @@ static void labels_refresh(void)
 
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(wregs.i), (data >> 8) & 7);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.t), data & (1 << FLAG_T));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.s), data & (1 << FLAG_S));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.x), data & (1 << FLAG_X));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.n), data & (1 << FLAG_N));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.z), data & (1 << FLAG_Z));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.v), data & (1 << FLAG_V));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.c), data & (1 << FLAG_C));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
 }
 
 /*
@@ -306,7 +301,7 @@ GtkWidget* dbgregs_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(dbgw.regs));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.regs) && !options3.regs.closed)
+	if(!gtk_widget_get_visible(dbgw.regs) && !options3.regs.closed)
 		gtk_widget_show(dbgw.regs);
 
 	return dbgw.regs;

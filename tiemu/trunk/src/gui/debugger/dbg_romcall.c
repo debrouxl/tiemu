@@ -154,7 +154,7 @@ void dbgromcall_create_window(GtkBuilder *builder)
 
 	pbar = data = ui_builder_get_widget(builder, "progressbar1");
 	combo = data = ui_builder_get_widget(builder, "comboboxentry1");
-	entry = GTK_ENTRY(GTK_BIN(combo)->child);
+	entry = GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combo)));
 
 	// create storage
 	store = gtk_list_store_new(CLIST_NCOLS,
@@ -216,7 +216,7 @@ static void goto_romcall(const char *str)
 
 GLADE_CB void on_combo_entry1_changed (GtkComboBox *combobox, gpointer user_data)
 {
-	GtkEntry *entry = GTK_ENTRY(GTK_BIN(combobox)->child);
+	GtkEntry *entry = GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combobox)));
 
 	gchar *str = gtk_editable_get_chars(GTK_EDITABLE(entry), 0, -1);
 	goto_romcall(str);

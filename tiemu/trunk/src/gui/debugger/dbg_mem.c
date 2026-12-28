@@ -32,11 +32,6 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
-
 // Deprecated in GTK 2.22+, but still used by the prototype of the switch-page signal...
 // Our switch-page callback does not use the GtkNotebookPage argument anyway, so let's just make a dummy definition.
 #if GTK_CHECK_VERSION(2,22,0)
@@ -445,7 +440,7 @@ GtkWidget* dbgmem_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(dbgw.mem));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.mem) && !options3.mem.closed)
+	if(!gtk_widget_get_visible(dbgw.mem) && !options3.mem.closed)
 		gtk_widget_show(dbgw.mem);
 
     return dbgw.mem;
@@ -1358,8 +1353,8 @@ gint display_dbgmem_search(uint32_t addr)
         g_free(old_str);
         old_str = g_strdup(str);
 
-        ascii = GTK_TOGGLE_BUTTON(check1)->active;
-        casse = GTK_TOGGLE_BUTTON(check2)->active;
+        ascii = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(check1));
+        casse = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(check2));
 
         gtk_widget_set_sensitive(entry, FALSE);
         while(gtk_events_pending()) gtk_main_iteration();

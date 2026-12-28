@@ -129,9 +129,9 @@ static gint display_step1_dbox(void)
 				dialog = gtk_message_dialog_new(NULL, GTK_DIALOG_MODAL,
 						GTK_MESSAGE_INFO,
 						GTK_BUTTONS_CLOSE, _("Importing TIBs. Please wait..."));
-				g_signal_connect_swapped(GTK_OBJECT(dialog), "response",
+				g_signal_connect_swapped(G_OBJECT(dialog), "response",
 						G_CALLBACK(gtk_widget_destroy),
-						GTK_OBJECT(dialog));
+						G_OBJECT(dialog));
 				gtk_widget_show_all(GTK_WIDGET(dialog));
 				while(gtk_events_pending()) gtk_main_iteration();
 				

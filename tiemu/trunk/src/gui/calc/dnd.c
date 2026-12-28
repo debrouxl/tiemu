@@ -50,10 +50,12 @@ on_calc_wnd_drag_drop              (GtkWidget       *widget,
                                         guint            giventime,
                                         gpointer         user_data)
 {
-	if (context->targets)
+	GList *targets = gdk_drag_context_list_targets(context);
+
+	if (targets)
     {
       gtk_drag_get_data (widget, context, 
-			 GDK_POINTER_TO_ATOM (context->targets->data), 
+			 GDK_POINTER_TO_ATOM (targets->data), 
 			 giventime);
       return TRUE;
     }
@@ -75,9 +77,9 @@ on_calc_wnd_drag_data_received     (GtkWidget       *widget,
 {
 	gchar **filenames = NULL;
 
-	if ((data->length >= 0) && (data->format == 8))
+	if ((gtk_selection_data_get_length(data) >= 0) && (gtk_selection_data_get_format(data) == 8))
     {
-		gchar *tok, *str = (gchar *)(data->data);
+		gchar *tok, *str = (gchar *)gtk_selection_data_get_data(data);
 		gchar **uris, **p;
 		guint length;
 		gchar *fn;

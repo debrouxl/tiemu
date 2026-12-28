@@ -38,11 +38,6 @@
 #include <gtk/gtk.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_STATE
-#define GTK_WIDGET_STATE(wid) (gtk_widget_get_state(wid))
-#endif
-
 #include "intl.h"
 #include "paths.h"
 #include "skinops.h"
@@ -169,7 +164,7 @@ static void set_infos(void)	// set window & lcd sizes
 // part 3: set changes on window
 static void set_window(int full_redraw) 
 {
-	if(main_wnd->window == NULL)
+	if(gtk_widget_get_window(main_wnd) == NULL)
 		return;
 
 	// resize window and drawing area
@@ -178,7 +173,7 @@ static void set_window(int full_redraw)
 
 #if defined(__WIN32__) && defined(ALLOW_RESIZE_WIN32)
 	if(!full_redraw)
-		gdk_window_resize(main_wnd->window, wr.w, wr.h);
+		gdk_window_resize(gtk_widget_get_window(main_wnd), wr.w, wr.h);
 #endif
 
 	// reallocate backing pixmap
@@ -189,7 +184,7 @@ static void set_window(int full_redraw)
 		pixmap = NULL;
 
 		// and allocate a new one
-		pixmap = gdk_pixmap_new(main_wnd->window, wr.w, wr.h, -1);
+		pixmap = gdk_pixmap_new(gtk_widget_get_window(main_wnd), wr.w, wr.h, -1);
 		if(pixmap == NULL)
 		{
 			gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
@@ -255,7 +250,7 @@ gint display_main_wnd(void)
 
 extern void on_exit_without_saving_state1_activate(GtkMenuItem* item, gpointer data);
 
-GLADE_CB void on_calc_wnd_destroy (GtkObject *object, gpointer user_data)
+GLADE_CB void on_calc_wnd_destroy (GtkWidget *object, gpointer user_data)
 {
 	// Uninstall LCD refresh (to avoid earlier use of main_wnd by hid_lcd_update)
 	g_source_remove(tid);
@@ -310,8 +305,8 @@ GLADE_CB gboolean on_drawingarea1_expose_event (GtkWidget       *widget,
                                                 GdkEventExpose  *event,
                                                 gpointer         user_data)
 {
-	gdk_draw_pixmap(widget->window,
-	                widget->style->fg_gc[GTK_WIDGET_STATE (widget)],
+	gdk_draw_pixmap(gtk_widget_get_window(widget),
+	                widget->style->fg_gc[gtk_widget_get_state(widget)],
 	                pixmap,
 	                event->area.x, event->area.y,
 	                event->area.x, event->area.y,
@@ -559,7 +554,7 @@ int hid_init(void)
 	display_main_wnd();
 
 	// Allocate the backing pixmap (used for drawing and refresh)
-	pixmap = gdk_pixmap_new(main_wnd->window, wr.w, wr.h, -1);
+	pixmap = gdk_pixmap_new(gtk_widget_get_window(main_wnd), wr.w, wr.h, -1);
 	if(pixmap == NULL)
 	{
 		gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
@@ -583,7 +578,7 @@ int hid_init(void)
 	gtk_widget_show(main_wnd);	// show wnd here
 
 	if(options.view == VIEW_FULL)
-		gdk_window_fullscreen(main_wnd->window);
+		gdk_window_fullscreen(gtk_widget_get_window(main_wnd));
 
 	lcd_planes[0] = tihw.lcd_adr;
 	lcd_planebufs[0] = &tihw.ram[tihw.lcd_adr];
@@ -672,7 +667,7 @@ int hid_switch_fullscreen(void)
 		set_infos();
 		set_window(1);
 		redraw_skin();
-		gdk_window_fullscreen(main_wnd->window);
+		gdk_window_fullscreen(gtk_widget_get_window(main_wnd));
 	}
 
 	return 0;
@@ -686,7 +681,7 @@ int hid_switch_normal_view(void)
 		set_infos();
 		set_window(1);
 		redraw_skin();
-		gdk_window_unfullscreen(main_wnd->window);
+		gdk_window_unfullscreen(gtk_widget_get_window(main_wnd));
 	}
 
     return 0;
@@ -700,7 +695,7 @@ int hid_switch_large_view(void)
 		set_infos();
 		set_window(1);
 		redraw_skin();
-		gdk_window_unfullscreen(main_wnd->window);
+		gdk_window_unfullscreen(gtk_widget_get_window(main_wnd));
 	}
 
 	return 0;
