@@ -73,13 +73,9 @@ PKG_CHECK_MODULES(GLIB, glib-2.0 >= 2.6.0)
 AC_SUBST(GLIB_CFLAGS)
 AC_SUBST(GLIB_LIBS)
 
-PKG_CHECK_MODULES(GTK, gtk+-2.0 >= 2.6.0)
+PKG_CHECK_MODULES(GTK, gtk+-2.0 >= 2.24.0)
 AC_SUBST(GTK_CFLAGS)
 AC_SUBST(GTK_LIBS)
-
-PKG_CHECK_MODULES(GLADE, libglade-2.0 >= 2.4.0)
-AC_SUBST(GLADE_CFLAGS)
-AC_SUBST(GLADE_LIBS)
 
 # D-Bus support
 AC_ARG_WITH(dbus, AC_HELP_STRING([--with-dbus], [Compile with D-Bus support]), [dbus=$withval], [dbus=no])
@@ -267,12 +263,12 @@ case "$host" in
 esac
 LDFLAGS="$LDFLAGS $EXFL"
 
-# On Darwin, libglade chokes on stripped executables.
+# On Darwin, GtkBuilder does not find the callbacks of stripped executables.
 case "$host" in
   *-apple-darwin*)
     case "$CFLAGS $CXXFLAGS $LDFLAGS" in
       *" -s "*|"-s "*|*" -s"|"-s")
-         echo "warning: cannot strip libglade executables on this host"
+         echo "warning: cannot strip GtkBuilder executables on this host"
          CFLAGS=`echo "$CFLAGS"|sed 's/\( -s\)* / /g;s/^-s //g;s/ -s$//g;s/^-s$//g'`
          CXXFLAGS=`echo "$CXXFLAGS"|sed 's/\( -s\)* / /g;s/^-s //g;s/ -s$//g;s/^-s$//g'`
          LDFLAGS=`echo "$LDFLAGS"|sed 's/\( -s\)* / /g;s/^-s //g;s/ -s$//g;s/^-s$//g'`

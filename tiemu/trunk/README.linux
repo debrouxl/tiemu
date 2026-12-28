@@ -10,7 +10,7 @@ REQUIREMENTS
 
  - A UNIX computer (Intel x86 or PPC) and C compiler (gcc, clang)
  - X11 (X Window System)
- - GTK+ 2.6 or higher from <http://www.gtk.org>
+ - GTK+ 2.24 (not 3.x) from <http://www.gtk.org>
  - libticonv, libtifiles2, libticables2 and libticalcs2 libraries from the TiLP II project <http://tilp.info>
 
 
