@@ -208,7 +208,7 @@ char *msg_entry(const char *title, const char *message, const char *content)
 	gint result;
 	ret_val = 0;
 
-	builder = ui_builder_new("user_boxes-2.glade", "entry_dbox", NULL);
+	builder = ui_builder_new("dboxes-2.glade", "entry_dbox", NULL);
 	if (!builder)
 		g_error("dboxes.c: GUI loading failed !\n");
 	gtk_builder_connect_signals(builder, NULL);
