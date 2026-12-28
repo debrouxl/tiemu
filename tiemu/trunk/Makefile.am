@@ -12,7 +12,7 @@ endif
 dist_doc_DATA = COPYING AUTHORS LICENSES
 
 # displayed by the program
-dist_pkgdata_DATA = RELEASE
+dist_pkgdata_DATA = COPYING RELEASE
 
 EXTRA_DIST = BUGS README.* TODO docs desktop sdk po/copy.bat po/TRANSLATORS install.bat
 

@@ -104,7 +104,8 @@ gint display_about_dbox(void)
 	gtk_about_dialog_set_version(dlg, TIEMU_VERSION);
 	gtk_about_dialog_set_comments(dlg, version);
 	gtk_about_dialog_set_copyright(dlg, "Copyright (c) 1999-2007 The TiEmu Team");
-	gtk_about_dialog_set_license(dlg, buffer);
+	if(len > 0)
+		gtk_about_dialog_set_license(dlg, buffer);
 	gtk_about_dialog_set_website(dlg, "http://lpg.ticalc.org/prj_tiemu");
 	gtk_about_dialog_set_authors(dlg, authors);
 	gtk_about_dialog_set_documenters(dlg, documenters);
