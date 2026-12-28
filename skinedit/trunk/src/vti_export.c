@@ -142,7 +142,7 @@ exit:
 int
 write_vti_core(FILE *fp)
 {
-  uint32_t tmpint;
+  uint32_t tmpint = 0;
   int i;
   int ret = -1;
 
@@ -158,7 +158,8 @@ write_vti_core(FILE *fp)
     {
       tmpint = 83;
     }
-  else if (strcmp(skin_infos.calc, CALC_TI83P) == 0)
+  else if ((strcmp(skin_infos.calc, CALC_TI83P) == 0) ||
+           (strcmp(skin_infos.calc, CALC_TI84P) == 0))
     {
       tmpint = 84;
     }
@@ -170,7 +171,8 @@ write_vti_core(FILE *fp)
     {
       tmpint = 86;
     } 
-  else if (strcmp(skin_infos.calc, CALC_TI89) == 0)
+  else if ((strcmp(skin_infos.calc, CALC_TI89) == 0) ||
+           (strcmp(skin_infos.calc, CALC_TI89T) == 0))
     {
       tmpint = 89;
     }
@@ -178,7 +180,8 @@ write_vti_core(FILE *fp)
     {
       tmpint = 92;
     }
-  else if (strcmp(skin_infos.calc, CALC_TI92P) == 0)
+  else if ((strcmp(skin_infos.calc, CALC_TI92P) == 0) ||
+           (strcmp(skin_infos.calc, CALC_V200) == 0))
     {
       tmpint = 94;
     }
