@@ -305,12 +305,12 @@ GLADE_CB gboolean on_drawingarea1_expose_event (GtkWidget       *widget,
                                                 GdkEventExpose  *event,
                                                 gpointer         user_data)
 {
-	gdk_draw_pixmap(gtk_widget_get_window(widget),
-	                widget->style->fg_gc[gtk_widget_get_state(widget)],
-	                pixmap,
-	                event->area.x, event->area.y,
-	                event->area.x, event->area.y,
-	                event->area.width, event->area.height);
+	cairo_t *cr = gdk_cairo_create(event->window);
+
+	gdk_cairo_rectangle(cr, &event->area);
+	gdk_cairo_set_source_pixmap(cr, pixmap, 0, 0);
+	cairo_fill(cr);
+	cairo_destroy(cr);
 
 	return FALSE;
 }

@@ -67,10 +67,7 @@ float		sf;	// scaling factor
 LCD_RECT	ls;	// LCD rectangle in skin
 LCD_RECT	lr;	// LCD rectangle in window
 SKN_RECT	sr;	// skin rectangle
-union {
-  WND_RECT wr;
-  GdkRectangle gr;
-}	wr;	// window rectangle
+WND_RECT	wr;	// window rectangle
 
 static uint32_t convtab[512];      	// planar to chunky conversion table
 static RGB      grayscales[16];		// gray scales rgb values (colormap)
@@ -171,6 +168,18 @@ void compute_grayscale(void)
 	}
 }
 
+/* Draw a part of an image into the pixmap (next, into window on expose event) */
+static void draw_image(GdkPixbuf *image, int src_x, int src_y,
+                       int dst_x, int dst_y, int width, int height)
+{
+	cairo_t *cr = gdk_cairo_create(pixmap);
+
+	gdk_cairo_set_source_pixbuf(cr, image, dst_x - src_x, dst_y - src_y);
+	cairo_rectangle(cr, dst_x, dst_y, width, height);
+	cairo_fill(cr);
+	cairo_destroy(cr);
+}
+
 /* Redraw the skin into window but don't reload skin file */
 void redraw_skin(void) 
 {
@@ -180,12 +189,11 @@ void redraw_skin(void)
 
 	// scale image
 	g_object_unref(skin_infos.image);
-	skin_infos.image = gdk_pixbuf_scale_simple(skin_infos.raw, wr.wr.w, wr.wr.h, GDK_INTERP_NEAREST);
+	skin_infos.image = gdk_pixbuf_scale_simple(skin_infos.raw, wr.w, wr.h, GDK_INTERP_NEAREST);
 
-	// and draw image into pixmap (next, into window on expose event)
-    gdk_draw_pixbuf(pixmap, main_wnd->style->fg_gc[gtk_widget_get_state(main_wnd)],
-		  skin_infos.image, 0, 0, 0, 0, -1, -1, GDK_RGB_DITHER_NONE, 0, 0);
-	gdk_window_invalidate_rect(gtk_widget_get_window(main_wnd), &wr.gr, FALSE);
+	// and draw
+	draw_image(skin_infos.image, 0, 0, 0, 0, wr.w, wr.h);
+	gtk_widget_queue_draw(area);
 }
 
 /* Redraw the lcd only */
@@ -200,8 +208,7 @@ void redraw_lcd(void)
 		gdk_pixbuf_scale_simple(skin_infos.raw, sr.w, sr.h, GDK_INTERP_NEAREST);
 
 	// and draw
-	gdk_draw_pixbuf(pixmap, main_wnd->style->fg_gc[gtk_widget_get_state(main_wnd)],
-		  skin_infos.image, ls.x, ls.y, lr.x, lr.y, lr.w, lr.h, GDK_RGB_DITHER_NONE, 0, 0);
+	draw_image(skin_infos.image, ls.x, ls.y, lr.x, lr.y, lr.w, lr.h);
 	gtk_widget_queue_draw_area(area, lr.x, lr.y, lr.w, lr.h);
 }
 
@@ -319,18 +326,14 @@ int hid_update_lcd(void)
 			g_object_unref(skin_infos.image);
 			skin_infos.image = gdk_pixbuf_scale_simple(lcd, lr.w, lr.h, GDK_INTERP_NEAREST);
 
-			// and draw image into pixmap (next, into window on expose event)
-			gdk_draw_pixbuf(pixmap, main_wnd->style->fg_gc[gtk_widget_get_state(main_wnd)],
-			 skin_infos.image, src.x, src.y, lr.x, lr.y, src.w, src.h,
-			  GDK_RGB_DITHER_NONE, 0, 0);
+			// and draw
+			draw_image(skin_infos.image, src.x, src.y, lr.x, lr.y, src.w, src.h);
 			gtk_widget_queue_draw_area(area, lr.x, lr.y, src.w, src.h);
 		}
 		else
 		{
-			// and draw image into pixmap (next, into window on expose event)
-			gdk_draw_pixbuf(pixmap, main_wnd->style->fg_gc[gtk_widget_get_state(main_wnd)],
-			  lcd_mem, src.x, src.y, lr.x, lr.y, src.w, src.h,
-			  GDK_RGB_DITHER_NONE, 0, 0);
+			// and draw
+			draw_image(lcd_mem, src.x, src.y, lr.x, lr.y, src.w, src.h);
 			gtk_widget_queue_draw_area(area, lr.x, lr.y, src.w, src.h);
 		}
     }
