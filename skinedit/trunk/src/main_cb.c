@@ -607,12 +607,13 @@ on_tb_key_pos_clicked                  (GtkToolButton   *button,
  * FILESEL
  */
 
-static char* convert_image_to_jpeg(char *filename)
+static char* convert_image_to_jpeg(const char *filename)
 {
   GdkPixbuf *img;
   GError *error = NULL;
   gboolean status;
-  gchar *s, *d;
+  gchar *s;
+  const gchar *d;
   
   /* Load image */
   img = gdk_pixbuf_new_from_file(filename, &error);
@@ -636,10 +637,21 @@ static char* convert_image_to_jpeg(char *filename)
       return s;
     }	
   
+  /* JPEG has no transparency: use a white background */
+  if(gdk_pixbuf_get_has_alpha(img))
+    {
+      int w = gdk_pixbuf_get_width(img);
+      int h = gdk_pixbuf_get_height(img);
+      GdkPixbuf *rgb = gdk_pixbuf_new(GDK_COLORSPACE_RGB, FALSE, 8, w, h);
+
+      gdk_pixbuf_fill(rgb, 0xffffffff);
+      gdk_pixbuf_composite(img, rgb, 0, 0, w, h, 0, 0, 1, 1, GDK_INTERP_NEAREST, 255);
+      g_object_unref(img);
+      img = rgb;
+    }
+
   /* Replace filename extension by jpg */
-  s = g_strdup(filename);
-  d = strrchr(s, '.');
-  strcpy(++d, "jpg");
+  s = g_strdup_printf("%.*s.jpg", (int)(d - filename), filename);
   
   /* Save image as JPEG */
   status = gdk_pixbuf_save (img, s, "jpeg", &error, "quality", "100", NULL);
@@ -648,9 +660,11 @@ static char* convert_image_to_jpeg(char *filename)
       fprintf(stderr, "Failed to save pixbuf file: %s: %s\n", filename, error->message);
       g_error_free(error);
       g_object_unref(img);
+      g_free(s);
       return NULL;
     }
   
+  g_object_unref(img);
   return s;
 }
 
@@ -668,7 +682,8 @@ on_filesel_new_response                (GtkDialog       *dialog,
       s = convert_image_to_jpeg(fn);
       if(s != NULL)
 	{
-	  fp = fopen(fn, "rb");
+	  /* show the image as it will be saved in the skin */
+	  fp = fopen(s, "rb");
 	  if (fp != NULL)
 	    {
 	      if (load_image(fp) == 0)
