@@ -52,24 +52,14 @@
 
 DbgHandleBoxes dbghb = { 0 };
 
-static GtkWidget* gtk_widget_get_child_(GtkWidget* widget)
-{
-	GtkWidget *child = gtk_bin_get_child(GTK_BIN(widget));
-	return child;
-}
-
 static void gtk_widget_reparent_(GtkWidget* dst, GtkWidget* src)
 {
-	GtkWidget *child = gtk_widget_get_child_(src);
+	GtkWidget *child = gtk_bin_get_child(GTK_BIN(src));
 
-#if 1
-	gtk_widget_reparent(child, dst);
-#else
 	g_object_ref(child);
 	gtk_container_remove(GTK_CONTAINER(src), child);
 	gtk_container_add(GTK_CONTAINER(dst), child);
 	g_object_unref(child);
-#endif
 }
 
 GtkWidget* dbgdock_create_window(void)
