@@ -1207,8 +1207,6 @@ msgid "1"
 msgstr "1"
 
 #: builder/dbg_bits.str:18 builder/dbg_bits.str:27 builder/dbg_code.str:48
-#: builder/dbg_regs.str:13 builder/dbg_regs.str:15 builder/dbg_regs.str:16
-#: builder/dbg_regs.str:19 builder/dbg_regs.str:20 builder/dbg_regs.str:21
 msgid "0"
 msgstr "0"
 
@@ -1489,7 +1487,7 @@ msgid "Set PC to _selection"
 msgstr "Initialiser le PC sur la sélection"
 
 #: builder/dbg_code.str:60 builder/dbg_heap.str:9 builder/dbg_mem.str:22
-#: builder/dbg_regs.str:10 builder/dbg_stack.str:12
+#: builder/dbg_regs.str:7 builder/dbg_stack.str:12
 msgid "View _memory"
 msgstr "Visualiser la _mémoire"
 
@@ -1568,7 +1566,7 @@ msgstr ""
 "Double-cliquer une linge pour ouvrir un onglet à l'adresse pointée par le "
 "descripteur dans la fenêtre de visualisation de la mémoire."
 
-#: builder/dbg_ioports.str:7 builder/dbg_regs.str:7 builder/dbg_regs.str:28
+#: builder/dbg_ioports.str:7 builder/dbg_regs.str:8
 msgid "Show registers"
 msgstr "Affiche les registres"
 
@@ -1576,7 +1574,7 @@ msgstr "Affiche les registres"
 msgid "I/O ports"
 msgstr "Ports d'E/S"
 
-#: builder/dbg_ioports.str:9 builder/dbg_regs.str:9
+#: builder/dbg_ioports.str:9
 msgid "Double-click value or item to edit."
 msgstr "Double-cliquer une ligne pour mettre à jour la configuration."
 
@@ -1674,152 +1672,136 @@ msgstr "Trace PC"
 msgid "Double-click the row to disassemble."
 msgstr "Double-cliquer une ligne pour mettre à jour la configuration."
 
-#: builder/dbg_regs.str:8 builder/dbg_regs.str:29
+#: builder/dbg_regs.str:9
 msgid "Registers"
 msgstr "Registres"
 
-#: builder/dbg_regs.str:11
-msgid "Status Register"
-msgstr "Registre d'état"
-
-#: builder/dbg_regs.str:12 builder/dbg_regs.str:72
+#: builder/dbg_regs.str:52
 msgid "T"
 msgstr "T"
 
-#: builder/dbg_regs.str:14 builder/dbg_regs.str:73
+#: builder/dbg_regs.str:53
 msgid "S"
 msgstr "S"
 
-#: builder/dbg_regs.str:17
-msgid "I2"
-msgstr "I2"
-
-#: builder/dbg_regs.str:18
-msgid "I1"
-msgstr "I1"
-
-#: builder/dbg_regs.str:22 builder/dbg_regs.str:74
+#: builder/dbg_regs.str:54
 msgid "X"
 msgstr "X"
 
-#: builder/dbg_regs.str:23 builder/dbg_regs.str:68
+#: builder/dbg_regs.str:48
 msgid "N"
 msgstr "N"
 
-#: builder/dbg_regs.str:24 builder/dbg_regs.str:69
+#: builder/dbg_regs.str:49
 msgid "Z"
 msgstr "Z"
 
-#: builder/dbg_regs.str:25 builder/dbg_regs.str:70
+#: builder/dbg_regs.str:50
 msgid "V"
 msgstr "V"
 
-#: builder/dbg_regs.str:26 builder/dbg_regs.str:71
+#: builder/dbg_regs.str:51
 msgid "C"
 msgstr "C"
 
-#: builder/dbg_regs.str:27
-msgid "I0"
-msgstr "I0"
-
-#: builder/dbg_regs.str:30
+#: builder/dbg_regs.str:10
 msgid "D1="
 msgstr "D1="
 
-#: builder/dbg_regs.str:31
+#: builder/dbg_regs.str:11
 msgid "D2="
 msgstr "D2="
 
-#: builder/dbg_regs.str:32
+#: builder/dbg_regs.str:12
 msgid "D3="
 msgstr "D3="
 
-#: builder/dbg_regs.str:33
+#: builder/dbg_regs.str:13
 msgid "D4="
 msgstr "D4="
 
-#: builder/dbg_regs.str:34
+#: builder/dbg_regs.str:14
 msgid "D5="
 msgstr "D5="
 
-#: builder/dbg_regs.str:35
+#: builder/dbg_regs.str:15
 msgid "D6="
 msgstr "D6="
 
-#: builder/dbg_regs.str:36
+#: builder/dbg_regs.str:16
 msgid "D7="
 msgstr "D7="
 
-#: builder/dbg_regs.str:37
+#: builder/dbg_regs.str:17
 msgid "A0="
 msgstr "A0="
 
-#: builder/dbg_regs.str:38
+#: builder/dbg_regs.str:18
 msgid "A1="
 msgstr "A1="
 
-#: builder/dbg_regs.str:39
+#: builder/dbg_regs.str:19
 msgid "A2="
 msgstr "A2="
 
-#: builder/dbg_regs.str:40
+#: builder/dbg_regs.str:20
 msgid "A3="
 msgstr "A3="
 
-#: builder/dbg_regs.str:41
+#: builder/dbg_regs.str:21
 msgid "A4="
 msgstr "A4="
 
-#: builder/dbg_regs.str:42
+#: builder/dbg_regs.str:22
 msgid "A5="
 msgstr "A5="
 
-#: builder/dbg_regs.str:43
+#: builder/dbg_regs.str:23
 msgid "A6="
 msgstr "A6="
 
-#: builder/dbg_regs.str:44
+#: builder/dbg_regs.str:24
 msgid "A7="
 msgstr "A7="
 
-#: builder/dbg_regs.str:45 builder/dbg_regs.str:46 builder/dbg_regs.str:47
-#: builder/dbg_regs.str:48 builder/dbg_regs.str:49 builder/dbg_regs.str:50
-#: builder/dbg_regs.str:51 builder/dbg_regs.str:52 builder/dbg_regs.str:53
-#: builder/dbg_regs.str:54 builder/dbg_regs.str:55 builder/dbg_regs.str:56
-#: builder/dbg_regs.str:57 builder/dbg_regs.str:58 builder/dbg_regs.str:59
-#: builder/dbg_regs.str:76
+#: builder/dbg_regs.str:25 builder/dbg_regs.str:26 builder/dbg_regs.str:27
+#: builder/dbg_regs.str:28 builder/dbg_regs.str:29 builder/dbg_regs.str:30
+#: builder/dbg_regs.str:31 builder/dbg_regs.str:32 builder/dbg_regs.str:33
+#: builder/dbg_regs.str:34 builder/dbg_regs.str:35 builder/dbg_regs.str:36
+#: builder/dbg_regs.str:37 builder/dbg_regs.str:38 builder/dbg_regs.str:39
+#: builder/dbg_regs.str:56
 msgid "12345678"
 msgstr "12345678"
 
-#: builder/dbg_regs.str:60
+#: builder/dbg_regs.str:40
 msgid "USP="
 msgstr "USP="
 
-#: builder/dbg_regs.str:61
+#: builder/dbg_regs.str:41
 msgid "SSP="
 msgstr "SSP="
 
-#: builder/dbg_regs.str:62
+#: builder/dbg_regs.str:42
 msgid "PC="
 msgstr "PC="
 
-#: builder/dbg_regs.str:63
+#: builder/dbg_regs.str:43
 msgid "SR="
 msgstr "SR="
 
-#: builder/dbg_regs.str:64 builder/dbg_regs.str:65 builder/dbg_regs.str:66
+#: builder/dbg_regs.str:44 builder/dbg_regs.str:45 builder/dbg_regs.str:46
 msgid "123456"
 msgstr "123456"
 
-#: builder/dbg_regs.str:67
+#: builder/dbg_regs.str:47
 msgid "1234"
 msgstr "1234"
 
-#: builder/dbg_regs.str:75
+#: builder/dbg_regs.str:55
 msgid "I="
 msgstr "I="
 
-#: builder/dbg_regs.str:77
+#: builder/dbg_regs.str:57
 msgid "D0="
 msgstr "D0="
 
@@ -2751,3 +2733,15 @@ msgstr "Notez aussi que l'image obtenue n'a pas de bloc de démarrage."
 
 #~ msgid "Stack/Frame pointers"
 #~ msgstr "Pointeurs de Pile/Tas"
+
+#~ msgid "Status Register"
+#~ msgstr "Registre d'état"
+
+#~ msgid "I2"
+#~ msgstr "I2"
+
+#~ msgid "I1"
+#~ msgstr "I1"
+
+#~ msgid "I0"
+#~ msgstr "I0"
