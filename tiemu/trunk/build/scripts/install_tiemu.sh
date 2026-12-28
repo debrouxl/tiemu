@@ -50,7 +50,7 @@ SRCDIR="$HOME/lpg"
 # * zlib development files (zlib1g-dev, zlib-devel)
 # * libusb development files (libusb-dev, libusb-devel)
 #   (libusb 0.1.x preferred, but libticables now has a libusb 1.0 backend activated with "--enable-libusb10", see below)
-# * GTK+ 2.x and Glade development files (libgtk2.0-dev + libglade2-dev, gtk2-devel + libglade2-devel)
+# * GTK+ 2.24 development files (libgtk2.0-dev, gtk2-devel)
 # * SDL 1.2 development files (libsdl1.2-dev, SDL-devel)
 # * libncurses 5 development files (libncurses5-dev, ncurses-devel)
 # * GNU gettext
