@@ -27,6 +27,8 @@
 
 #include <stdio.h>
 #include <unistd.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -44,19 +46,60 @@
 
 
 
+/* Forget the current skin */
+static void
+unload_skin(void)
+{
+  if (pixbuf != NULL)
+    {
+      g_object_unref(pixbuf);
+      pixbuf = NULL;
+    }
+
+  clear_skin_infos();
+
+  gtk_widget_queue_draw(drawingarea1);
+}
+
+
+/* Read a string; its length may be wrong if the skin is damaged */
+static char *
+read_string(FILE *fp, uint32_t length)
+{
+  struct stat st;
+  char *str;
+
+  if ((fstat(fileno(fp), &st) != 0) || (length > st.st_size))
+    return NULL;
+
+  str = (char *)calloc(length + 1, 1);
+
+  if ((str != NULL) && (fread(str, length, 1, fp) < 1))
+    {
+      free(str);
+      str = NULL;
+    }
+
+  return str;
+}
+
+
 int
 load_skin(const char *path)
 {
   FILE *fp = NULL;
-  char buf[17];
+  char buf[17] = { 0 };
   int ret = 0;
 
   fp = fopen(path, "rb");
 
   if (fp == NULL)
     {
+      sbar_print(_("Unable to load %s"), g_basename(path));
       return -1;
     }
+
+  unload_skin();
 
   /*
    * Determine the type of skin being loaded
@@ -75,14 +118,20 @@ load_skin(const char *path)
     ret = load_skin_old_vti(fp);
   else if (strncmp(buf, "VTIv2.5", 7) == 0)
     ret = load_skin_vti(fp);
-  else
+  else if (strncmp(buf, "TiEmu v2", 8) == 0)
     ret = load_skin_tiemu(fp);
+  else
+    ret = -1;
 
 exit:
   fclose(fp);
 
   if (ret != 0)
-    return ret;
+    {
+      unload_skin();
+      sbar_print(_("Unable to load %s"), g_basename(path));
+      return ret;
+    }
 
   set_calc_keymap();
 
@@ -176,7 +225,7 @@ load_skin_vti(FILE *fp)
   if (skin_infos.name != NULL)
     {
       memset(skin_infos.name, 0, 65);
-      if (fread(skin_infos.name, 64, 1, fp) < 1) { free(skin_infos.name); goto exit; }
+      if (fread(skin_infos.name, 64, 1, fp) < 1) goto exit;
 
       if (strlen(skin_infos.name) == 0)
         {
@@ -241,12 +290,8 @@ load_skin_vti(FILE *fp)
   fseek(fp, 1448, SEEK_SET);
 
   ret = load_image(fp);
+
 exit:
-  if (ret < 0)
-    {
-      free(skin_infos.name);
-      free(skin_infos.author);
-    }
   return ret;
 }
 
@@ -278,16 +323,9 @@ load_skin_tiemu(FILE *fp)
 
   if (length > 0)
     {
-      skin_infos.name = (char *)malloc(length + 1);
+      skin_infos.name = read_string(fp, length);
 
-      if (skin_infos.name == NULL)
-        {
-          return -1;
-        }
-
-      memset(skin_infos.name, 0, length + 1);
-
-      if (fread(skin_infos.name, length, 1, fp) < 1) { free(skin_infos.name); goto exit; }
+      if (skin_infos.name == NULL) goto exit;
     }
 
 
@@ -302,16 +340,9 @@ load_skin_tiemu(FILE *fp)
 
   if (length > 0)
     {
-      skin_infos.author = (char *)malloc(length + 1);
+      skin_infos.author = read_string(fp, length);
 
-      if (skin_infos.author == NULL)
-      {
-        return -1;
-      }
-
-      memset(skin_infos.author, 0, length + 1);
-
-      if (fread(skin_infos.author, length, 1, fp) < 1) goto exit;
+      if (skin_infos.author == NULL) goto exit;
     }
 
   /*
@@ -379,12 +410,8 @@ load_skin_tiemu(FILE *fp)
   fseek(fp, jpeg_offset, SEEK_SET);
   
   ret = load_image(fp);
+
 exit:
-  if (ret < 0)
-    {
-      free(skin_infos.name);
-      free(skin_infos.author);
-    }
   return ret;
 }
 
@@ -436,8 +463,7 @@ load_image(FILE *fp)
   skin_infos.img_orig = gdk_pixbuf_loader_get_pixbuf(loader);
   if (skin_infos.img_orig == NULL) 
     {
-      fprintf(stderr, "Failed to load pixbuf from skin: %s\n", error->message);
-      g_error_free(error);
+      fprintf(stderr, "Failed to load pixbuf from skin\n");
       return -1;
     }
 

@@ -699,6 +699,14 @@ on_filesel_new_response                (GtkDialog       *dialog,
 	}
     }
   
+  if (fn != NULL && pixbuf == NULL)
+    {
+      gchar *name = g_path_get_basename(fn);
+
+      sbar_print(_("Unable to load %s"), name);
+      g_free(name);
+    }
+
   g_free(fn);
   on_properties_activate(NULL ,NULL);
 }

@@ -255,6 +255,11 @@ msgstr ""
 msgid "Loaded %s (image size : %d x %d, skin version : %s)"
 msgstr ""
 
+#: src/main_cb.c src/skinops.c
+#, c-format
+msgid "Unable to load %s"
+msgstr ""
+
 #: src/skinops.c:699 src/skinops.c:778
 #, c-format
 msgid "Skin saved (%s)"

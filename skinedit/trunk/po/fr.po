@@ -262,6 +262,11 @@ msgstr "Couleurs du LCD"
 msgid "Loaded %s (image size : %d x %d, skin version : %s)"
 msgstr "Chargé %s (taille image : %d x %d, version du skin : %s)"
 
+#: src/main_cb.c src/skinops.c
+#, c-format
+msgid "Unable to load %s"
+msgstr "Impossible de charger %s"
+
 #: src/skinops.c:699 src/skinops.c:778
 #, c-format
 msgid "Skin saved (%s)"
