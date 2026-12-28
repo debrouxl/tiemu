@@ -224,6 +224,7 @@ void ti68k_display_img_infos(IMG_INFO *s)
 */
 static int check_rom_infos(IMG_INFO *rom)
 {
+	uint32_t ssp = rd_long((uint8_t *)&rom->data[0]);
 	uint32_t pc = rd_long((uint8_t *)&rom->data[4]) & 0xffffff;
 	int size_ok, base_ok;
 
@@ -257,6 +258,10 @@ static int check_rom_infos(IMG_INFO *rom)
 
 	if(!size_ok)
 		return ERR_INVALID_ROM_SIZE;
+
+	// the initial stack has to be in the RAM area, at an even address
+	if((ssp & 1) || ssp >= 2*MB)
+		return ERR_INVALID_ROM;
 
 	// the first instruction has to be in the ROM, at an even address
 	if(!base_ok || (pc & 1) || pc - (rom->rom_base << 16) >= (uint32_t)rom->size)
