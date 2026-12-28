@@ -90,7 +90,8 @@
   <signal name="window_state_event" handler="on_dbgcode_window_state_event"/>
 
   <child>
-    <object class="GtkVBox" id="vbox1">
+    <object class="GtkBox" id="vbox1">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
@@ -554,7 +555,8 @@
       </child>
 
       <child>
-	<object class="GtkHBox" id="hbox2">
+	<object class="GtkBox" id="hbox2">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">5</property>
@@ -695,7 +697,8 @@
       </child>
 
       <child>
-	<object class="GtkHBox" id="hbox1">
+	<object class="GtkBox" id="hbox1">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">0</property>
@@ -748,7 +751,8 @@
       </child>
 
       <child>
-	<object class="GtkHBox" id="hbox3">
+	<object class="GtkBox" id="hbox3">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">True</property>
 	  <property name="spacing">0</property>
@@ -929,13 +933,15 @@
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox1">
+    <object class="GtkBox" id="dialog-vbox1">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area1">
+	<object class="GtkButtonBox" id="dialog-action_area1">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 

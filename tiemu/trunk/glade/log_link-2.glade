@@ -26,13 +26,15 @@
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox1">
+    <object class="GtkBox" id="dialog-vbox1">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area1">
+	<object class="GtkButtonBox" id="dialog-action_area1">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -58,7 +60,8 @@
 		  <property name="right_padding">0</property>
 
 		  <child>
-		    <object class="GtkHBox" id="hbox6">
+		    <object class="GtkBox" id="hbox6">
+		      <property name="orientation">horizontal</property>
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">2</property>
@@ -133,7 +136,8 @@
 		  <property name="right_padding">0</property>
 
 		  <child>
-		    <object class="GtkHBox" id="hbox7">
+		    <object class="GtkBox" id="hbox7">
+		      <property name="orientation">horizontal</property>
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">2</property>
@@ -208,7 +212,8 @@
 		  <property name="right_padding">0</property>
 
 		  <child>
-		    <object class="GtkHBox" id="hbox8">
+		    <object class="GtkBox" id="hbox8">
+		      <property name="orientation">horizontal</property>
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">2</property>
@@ -283,7 +288,8 @@
 		  <property name="right_padding">0</property>
 
 		  <child>
-		    <object class="GtkHBox" id="hbox9">
+		    <object class="GtkBox" id="hbox9">
+		      <property name="orientation">horizontal</property>
 		      <property name="visible">True</property>
 		      <property name="homogeneous">False</property>
 		      <property name="spacing">2</property>
@@ -345,13 +351,15 @@
       </child>
 
       <child>
-	<object class="GtkVBox" id="vbox2">
+	<object class="GtkBox" id="vbox2">
+	  <property name="orientation">vertical</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">0</property>
 
 	  <child>
-	    <object class="GtkHBox" id="hbox10">
+	    <object class="GtkBox" id="hbox10">
+	      <property name="orientation">horizontal</property>
 	      <property name="border_width">5</property>
 	      <property name="visible">True</property>
 	      <property name="homogeneous">False</property>
@@ -398,7 +406,8 @@
 	      </child>
 
 	      <child>
-		<object class="GtkHBox" id="hbox11">
+		<object class="GtkBox" id="hbox11">
+		  <property name="orientation">horizontal</property>
 		  <property name="visible">True</property>
 		  <property name="homogeneous">False</property>
 		  <property name="spacing">5</property>

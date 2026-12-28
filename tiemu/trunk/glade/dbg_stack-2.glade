@@ -20,13 +20,15 @@
   <signal name="window_state_event" handler="on_dbgstack_window_state_event"/>
 
   <child>
-    <object class="GtkVBox" id="vbox1">
+    <object class="GtkBox" id="vbox1">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child>
-	<object class="GtkHBox" id="hbox1">
+	<object class="GtkBox" id="hbox1">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">0</property>

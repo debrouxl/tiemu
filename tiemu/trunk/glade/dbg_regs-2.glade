@@ -85,13 +85,15 @@
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox1">
+    <object class="GtkBox" id="dialog-vbox1">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area1">
+	<object class="GtkButtonBox" id="dialog-action_area1">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -591,7 +593,8 @@
 	  </child>
 
 	  <child>
-	    <object class="GtkVSeparator" id="vseparator2">
+	    <object class="GtkSeparator" id="vseparator2">
+	      <property name="orientation">vertical</property>
 	      <property name="visible">True</property>
 	    </object>
 	    <packing>
@@ -604,7 +607,8 @@
 	  </child>
 
 	  <child>
-	    <object class="GtkVSeparator" id="vseparator3">
+	    <object class="GtkSeparator" id="vseparator3">
+	      <property name="orientation">vertical</property>
 	      <property name="visible">True</property>
 	    </object>
 	    <packing>
@@ -1027,7 +1031,8 @@
       <property name="column_spacing">0</property>
 
       <child>
-	<object class="GtkHSeparator" id="hseparator1">
+	<object class="GtkSeparator" id="hseparator1">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	</object>
 	<packing>
@@ -1927,7 +1932,8 @@
       </child>
 
       <child>
-	<object class="GtkVSeparator" id="vseparator4">
+	<object class="GtkSeparator" id="vseparator4">
+	  <property name="orientation">vertical</property>
 	  <property name="visible">True</property>
 	</object>
 	<packing>
@@ -1971,7 +1977,8 @@
       </child>
 
       <child>
-	<object class="GtkVSeparator" id="vseparator5">
+	<object class="GtkSeparator" id="vseparator5">
+	  <property name="orientation">vertical</property>
 	  <property name="visible">True</property>
 	</object>
 	<packing>
@@ -2110,7 +2117,8 @@
       </child>
 
       <child>
-	<object class="GtkHSeparator" id="hseparator2">
+	<object class="GtkSeparator" id="hseparator2">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	</object>
 	<packing>

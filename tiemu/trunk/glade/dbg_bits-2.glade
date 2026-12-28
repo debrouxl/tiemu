@@ -18,13 +18,15 @@
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox5">
+    <object class="GtkBox" id="dialog-vbox5">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area5">
+	<object class="GtkButtonBox" id="dialog-action_area5">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -61,14 +63,16 @@
       </child>
 
       <child>
-	<object class="GtkVBox" id="vbox27">
+	<object class="GtkBox" id="vbox27">
+	  <property name="orientation">vertical</property>
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">5</property>
 
 	  <child>
-	    <object class="GtkHBox" id="hbox7">
+	    <object class="GtkBox" id="hbox7">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	      <property name="homogeneous">False</property>
 	      <property name="spacing">0</property>
@@ -126,7 +130,8 @@
 	  </child>
 
 	  <child>
-	    <object class="GtkHBox" id="hbox8">
+	    <object class="GtkBox" id="hbox8">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	      <property name="homogeneous">False</property>
 	      <property name="spacing">0</property>
@@ -316,7 +321,8 @@
 	  </child>
 
 	  <child>
-	    <object class="GtkHBox" id="hbox9">
+	    <object class="GtkBox" id="hbox9">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	      <property name="homogeneous">False</property>
 	      <property name="spacing">0</property>

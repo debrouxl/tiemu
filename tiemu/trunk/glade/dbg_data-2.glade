@@ -18,13 +18,15 @@
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox4">
+    <object class="GtkBox" id="dialog-vbox4">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area4">
+	<object class="GtkButtonBox" id="dialog-action_area4">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -61,7 +63,8 @@
       </child>
 
       <child>
-	<object class="GtkVBox" id="vbox26">
+	<object class="GtkBox" id="vbox26">
+	  <property name="orientation">vertical</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
 	  <property name="spacing">0</property>
@@ -74,7 +77,8 @@
 	      <property name="shadow_type">GTK_SHADOW_ETCHED_IN</property>
 
 	      <child>
-		<object class="GtkHBox" id="hbox6">
+		<object class="GtkBox" id="hbox6">
+		  <property name="orientation">horizontal</property>
 		  <property name="visible">True</property>
 		  <property name="homogeneous">True</property>
 		  <property name="spacing">0</property>

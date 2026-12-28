@@ -18,13 +18,15 @@
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox4">
+    <object class="GtkBox" id="dialog-vbox4">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area4">
+	<object class="GtkButtonBox" id="dialog-action_area4">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -73,7 +75,8 @@
       </child>
 
       <child>
-	<object class="GtkVBox" id="vbox4">
+	<object class="GtkBox" id="vbox4">
+	  <property name="orientation">vertical</property>
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
@@ -105,7 +108,8 @@
 	  </child>
 
 	  <child>
-	    <object class="GtkHSeparator" id="hseparator4">
+	    <object class="GtkSeparator" id="hseparator4">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	    </object>
 	    <packing>
@@ -202,7 +206,8 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <object class="GtkHSeparator" id="hseparator5">
+	    <object class="GtkSeparator" id="hseparator5">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	    </object>
 	    <packing>
@@ -269,13 +274,15 @@ to get a ROM dump of your calculator ROM.</property>
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox5">
+    <object class="GtkBox" id="dialog-vbox5">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area5">
+	<object class="GtkButtonBox" id="dialog-action_area5">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -324,7 +331,8 @@ to get a ROM dump of your calculator ROM.</property>
       </child>
 
       <child>
-	<object class="GtkVBox" id="vbox5">
+	<object class="GtkBox" id="vbox5">
+	  <property name="orientation">vertical</property>
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
@@ -356,7 +364,8 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <object class="GtkHSeparator" id="hseparator6">
+	    <object class="GtkSeparator" id="hseparator6">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	    </object>
 	    <packing>
@@ -367,7 +376,8 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <object class="GtkVBox" id="vbox6">
+	    <object class="GtkBox" id="vbox6">
+	      <property name="orientation">vertical</property>
 	      <property name="border_width">5</property>
 	      <property name="visible">True</property>
 	      <property name="homogeneous">False</property>
@@ -506,7 +516,8 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <object class="GtkHSeparator" id="hseparator7">
+	    <object class="GtkSeparator" id="hseparator7">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	    </object>
 	    <packing>
@@ -573,13 +584,15 @@ to get a ROM dump of your calculator ROM.</property>
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox6">
+    <object class="GtkBox" id="dialog-vbox6">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area6">
+	<object class="GtkButtonBox" id="dialog-action_area6">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -651,13 +664,15 @@ to get a ROM dump of your calculator ROM.</property>
   <property name="focus_on_map">True</property>
 
   <child internal-child="vbox">
-    <object class="GtkVBox" id="dialog-vbox7">
+    <object class="GtkBox" id="dialog-vbox7">
+      <property name="orientation">vertical</property>
       <property name="visible">True</property>
       <property name="homogeneous">False</property>
       <property name="spacing">0</property>
 
       <child internal-child="action_area">
-	<object class="GtkHButtonBox" id="dialog-action_area7">
+	<object class="GtkButtonBox" id="dialog-action_area7">
+	  <property name="orientation">horizontal</property>
 	  <property name="visible">True</property>
 	  <property name="layout_style">GTK_BUTTONBOX_END</property>
 
@@ -682,7 +697,8 @@ to get a ROM dump of your calculator ROM.</property>
       </child>
 
       <child>
-	<object class="GtkVBox" id="vbox7">
+	<object class="GtkBox" id="vbox7">
+	  <property name="orientation">vertical</property>
 	  <property name="border_width">5</property>
 	  <property name="visible">True</property>
 	  <property name="homogeneous">False</property>
@@ -714,7 +730,8 @@ to get a ROM dump of your calculator ROM.</property>
 	  </child>
 
 	  <child>
-	    <object class="GtkHSeparator" id="hseparator8">
+	    <object class="GtkSeparator" id="hseparator8">
+	      <property name="orientation">horizontal</property>
 	      <property name="visible">True</property>
 	    </object>
 	    <packing>
