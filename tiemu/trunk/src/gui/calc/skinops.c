@@ -397,6 +397,13 @@ int skin_read_image(SKIN_INFOS *si, const char *filename)
 	lw = si->lcd_pos.right - si->lcd_pos.left;
 	lh = si->lcd_pos.bottom - si->lcd_pos.top;
 
+	// Without a valid screen, the scale would be meaningless
+	if(lw <= 0 || lh <= 0 || lw > sw || lh > sh)
+	{
+		fprintf(stderr, "Bad LCD position in this skin: <%s>\n", filename);
+		return -1;
+	}
+
 	rw = (float)lw / lcd_w;
 	rh = (float)lh / lcd_h;
 
