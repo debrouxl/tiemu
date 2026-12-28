@@ -113,8 +113,6 @@
 	      <signal name="button_press_event" handler="on_dbgstack_button_press_event"/>
 	    </object>
 	    <packing>
-	      <property name="tab_expand">False</property>
-	      <property name="tab_fill">True</property>
 	    </packing>
 	  </child>
 
@@ -163,8 +161,6 @@
 	      </child>
 	    </object>
 	    <packing>
-	      <property name="tab_expand">False</property>
-	      <property name="tab_fill">True</property>
 	    </packing>
 	  </child>
 

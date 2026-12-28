@@ -729,7 +729,6 @@
 	    <object class="GtkComboBox" id="comboboxentry1">
 	      <property name="has_entry">True</property>
 	      <property name="visible">True</property>
-	      <property name="add_tearoffs">False</property>
 	      <property name="has_frame">True</property>
 	      <property name="focus_on_click">True</property>
 	      <signal name="changed" handler="on_combo_entry1_changed"/>
@@ -826,7 +825,6 @@
       <child>
 	<object class="GtkProgressBar" id="progressbar1">
 	  <property name="visible">True</property>
-	  <property name="orientation">GTK_PROGRESS_LEFT_TO_RIGHT</property>
 	  <property name="fraction">0</property>
 	  <property name="pulse_step">0.10000000149</property>
 	  <property name="ellipsize">PANGO_ELLIPSIZE_NONE</property>
@@ -929,7 +927,6 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_DIALOG</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <property name="has_separator">True</property>
 
   <child internal-child="vbox">
     <object class="GtkVBox" id="dialog-vbox1">

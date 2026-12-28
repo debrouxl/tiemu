@@ -16,7 +16,6 @@
   <property name="type_hint">GDK_WINDOW_TYPE_HINT_DIALOG</property>
   <property name="gravity">GDK_GRAVITY_NORTH_WEST</property>
   <property name="focus_on_map">True</property>
-  <property name="has_separator">True</property>
 
   <child internal-child="vbox">
     <object class="GtkVBox" id="dialog-vbox4">
@@ -364,7 +363,6 @@
 		      <property name="entry_text_column">0</property>
 		      <property name="width_request">75</property>
 		      <property name="visible">True</property>
-		      <property name="add_tearoffs">False</property>
 		      <property name="has_frame">True</property>
 		      <property name="focus_on_click">True</property>
 		      <items>

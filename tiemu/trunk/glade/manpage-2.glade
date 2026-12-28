@@ -16,7 +16,6 @@
   <property name="default_height">480</property>
   <property name="resizable">True</property>
   <property name="destroy_with_parent">False</property>
-  <property name="has_separator">True</property>
 
   <child internal-child="vbox">
     <object class="GtkVBox" id="dialog-vbox2">

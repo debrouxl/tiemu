@@ -179,7 +179,6 @@
       <child>
 	<object class="GtkStatusbar" id="statusbar1">
 	  <property name="visible">True</property>
-	  <property name="has_resize_grip">False</property>
 	</object>
 	<packing>
 	  <property name="padding">0</property>
