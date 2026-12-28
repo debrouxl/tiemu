@@ -29,11 +29,11 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <string.h>
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "paths.h"
 #include "struct.h"
 #include "ti68k_int.h"
@@ -46,34 +46,32 @@ static GtkWidget *fcb = NULL;
 
 gint display_quicksend_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *data;
 	gint result;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("quicksend-2.glade"), 
-		 "quicksend_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("quicksend-2.glade", "quicksend_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "quicksend_dbox");
+	dbox = ui_builder_get_widget(builder, "quicksend_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 
 	tmp_enabled = options.qs_enabled;
 	tmp_file = g_strdup(options.qs_file);
 
-	fcb = glade_xml_get_widget(xml, "filechooserbutton1");
+	fcb = ui_builder_get_widget(builder, "filechooserbutton1");
 	gtk_widget_set_sensitive(fcb, tmp_enabled && tmp_file);
 	if(tmp_file && strlen(tmp_file))
 		gtk_file_chooser_set_filename(GTK_FILE_CHOOSER(fcb), tmp_file);
 	// filter wildcards to set
 	//"*.89?;*.92?;*.9x?;*.9X?;*.v2?;*.V2?;*.tig"
 
-	data = glade_xml_get_widget(xml, "checkbutton1");
+	data = ui_builder_get_widget(builder, "checkbutton1");
+	g_object_unref(builder);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), tmp_enabled);
 	
 	result = gtk_dialog_run(GTK_DIALOG(dbox));

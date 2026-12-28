@@ -30,11 +30,11 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "dbg_entry.h"
 #include "dbg_bkpts.h"
@@ -195,24 +195,23 @@ static void ctree_get_selection(void)
 
 gint dbgentry_display_dbox(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *data;
 	gint result;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_entry-2.glade"), "dbgentry_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_entry-2.glade", "dbgentry_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgentry_dbox");
+	dbox = ui_builder_get_widget(builder, "dbgentry_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 	//gtk_window_resize(GTK_WINDOW(dbox), 320, 240);
 		
-	data = glade_xml_get_widget(xml, "treeview1");
+	data = ui_builder_get_widget(builder, "treeview1");
+	g_object_unref(builder);
     ctree_create(data);
 	ctree_populate(data);	
 	

@@ -25,7 +25,6 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -35,10 +34,11 @@
 #include "intl.h"
 #include "paths.h"
 #include "engine.h"
+#include "ui_builder.h"
 
 gint display_release_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkTextBuffer *txtbuf;
 	GtkWidget *text;
@@ -71,14 +71,14 @@ gint display_release_dbox()
 		}
 	}
 
-	xml = glade_xml_new(tilp_paths_build_glade("release-2.glade"), "release_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("release-2.glade", "release_dbox", "textbuffer1", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "release_dbox");
-	text = glade_xml_get_widget(xml, "textview1");
+	dbox = ui_builder_get_widget(builder, "release_dbox");
+	text = ui_builder_get_widget(builder, "textview1");
+	g_object_unref(builder);
 
 	// Change font
 	font_desc = pango_font_description_from_string ("Courier");

@@ -31,7 +31,6 @@
 
 #include <string.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
 #if GTK_CHECK_VERSION(2,18,0)

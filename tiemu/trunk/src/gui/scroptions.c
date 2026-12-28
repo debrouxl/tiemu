@@ -29,11 +29,11 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <string.h>
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "paths.h"
 #include "struct.h"
 //#include "skinops.h"
@@ -48,53 +48,50 @@ void refresh_label(void);
 
 gint display_scroptions_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *data;
 	gint result;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("scroptions-2.glade"), 
-		 "scroptions_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("scroptions-2.glade", "scroptions_dbox", "adjustment1", "adjustment2", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "scroptions_dbox");
+	dbox = ui_builder_get_widget(builder, "scroptions_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 	memcpy(&tmp_options, &options2, sizeof(ScrOptions));
     tmp_options.file = g_strdup(options2.file);
 	tmp_options.folder = g_strdup(options2.folder);
 
-	frame = glade_xml_get_widget(xml, "frame5");
+	frame = ui_builder_get_widget(builder, "frame5");
 	gtk_widget_set_sensitive(frame, tmp_options.size == IMG_LCD);
 
 	switch (tmp_options.format)
 	{
 	case IMG_JPG: 
-		data = glade_xml_get_widget(xml, "radiobutton30");
+		data = ui_builder_get_widget(builder, "radiobutton30");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	case IMG_PNG: 
-		data = glade_xml_get_widget(xml, "radiobutton31");
+		data = ui_builder_get_widget(builder, "radiobutton31");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	case IMG_ICO: 
-		data = glade_xml_get_widget(xml, "radiobutton32");
+		data = ui_builder_get_widget(builder, "radiobutton32");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break; 
 	case IMG_EPS:
-		data = glade_xml_get_widget(xml, "radiobutton33");
+		data = ui_builder_get_widget(builder, "radiobutton33");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	case IMG_PDF:
-		data = glade_xml_get_widget(xml, "radiobutton34");
+		data = ui_builder_get_widget(builder, "radiobutton34");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	case IMG_BMP:
-		data = glade_xml_get_widget(xml, "radiobutton35");
+		data = ui_builder_get_widget(builder, "radiobutton35");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	}
@@ -102,11 +99,11 @@ gint display_scroptions_dbox()
 	switch (tmp_options.type)
 	{
 	case IMG_BW:
-		data = glade_xml_get_widget(xml, "radiobutton10");
+		data = ui_builder_get_widget(builder, "radiobutton10");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	case IMG_COL:
-		data = glade_xml_get_widget(xml, "radiobutton11");
+		data = ui_builder_get_widget(builder, "radiobutton11");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	}
@@ -114,28 +111,29 @@ gint display_scroptions_dbox()
 	switch (tmp_options.size)
 	{
 	case IMG_LCD:
-		data = glade_xml_get_widget(xml, "radiobutton20");
+		data = ui_builder_get_widget(builder, "radiobutton20");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	case IMG_SKIN:
-		data = glade_xml_get_widget(xml, "radiobutton21");
+		data = ui_builder_get_widget(builder, "radiobutton21");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		break;
 	}
 
-	data = glade_xml_get_widget(xml, "spinbutton1");
+	data = ui_builder_get_widget(builder, "spinbutton1");
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(data), tmp_options.shots);
 
-	data = glade_xml_get_widget(xml, "spinbutton2");
+	data = ui_builder_get_widget(builder, "spinbutton2");
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(data), tmp_options.skips);
 
-	label = glade_xml_get_widget(xml, "label10");
+	label = ui_builder_get_widget(builder, "label10");
 	refresh_label();
 		
-	data = glade_xml_get_widget(xml, "entry10");
+	data = ui_builder_get_widget(builder, "entry10");
 	gtk_entry_set_text(GTK_ENTRY(data), tmp_options.file);
 
-	data = glade_xml_get_widget(xml, "filechooserbutton1");
+	data = ui_builder_get_widget(builder, "filechooserbutton1");
+	g_object_unref(builder);
 	gtk_file_chooser_set_current_folder (GTK_FILE_CHOOSER (data), tmp_options.folder);
 	
 	result = gtk_dialog_run(GTK_DIALOG(dbox));

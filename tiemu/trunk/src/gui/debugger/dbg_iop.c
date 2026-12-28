@@ -33,7 +33,6 @@
 #include <string.h>
 #include <ctype.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #if GTK_CHECK_VERSION(2,18,0)
 #undef GTK_WIDGET_VISIBLE
@@ -43,6 +42,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -424,22 +424,21 @@ static GtkTreeStore *store;
 */
 GtkWidget* dbgiop_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
     GtkWidget *data;	
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_ioports-2.glade"), "dbgioports_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_ioports-2.glade", "dbgioports_window", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgioports_window");
+	dbox = ui_builder_get_widget(builder, "dbgioports_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	data = glade_xml_get_widget(xml, "treeview1");
+	data = ui_builder_get_widget(builder, "treeview1");
+	g_object_unref(builder);
     store = ctree_create(data);
 	ctree_populate(store);
 

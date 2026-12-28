@@ -28,11 +28,11 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <stdlib.h>
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "struct.h"
 #include "dboxes.h"
 #include "wizard.h"
@@ -61,17 +61,17 @@ gint display_wizard_dbox(void)
 
 static gint display_msg_dbox(void)
 {
-    GladeXML *xml;
+    GtkBuilder *builder;
 	GtkWidget *dbox;
 	gint result;
 
-    xml = glade_xml_new
-	    (tilp_paths_build_glade("wizard-2.glade"), "msg_dbox", PACKAGE);
-	if (!xml)
+    builder = ui_builder_new("wizard-2.glade", "msg_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "msg_dbox");
+	dbox = ui_builder_get_widget(builder, "msg_dbox");
+	g_object_unref(builder);
 
     result = gtk_dialog_run(GTK_DIALOG(dbox));
 	
@@ -83,41 +83,41 @@ static gint display_msg_dbox(void)
 
 static gint display_step1_dbox(void)
 {
-    GladeXML *xml;
+    GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *data;
 	gint result = 0;
 	GtkWidget *dialog;
 
-    xml = glade_xml_new
-	    (tilp_paths_build_glade("wizard-2.glade"), "step1_dbox", PACKAGE);
-	if (!xml)
+    builder = ui_builder_new("wizard-2.glade", "step1_dbox", NULL);
+	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "step1_dbox");
+	dbox = ui_builder_get_widget(builder, "step1_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_APPLY, GTK_RESPONSE_CANCEL,-1);
 
-    data = glade_xml_get_widget(xml, "applybutton1");
+    data = ui_builder_get_widget(builder, "applybutton1");
     gtk_widget_hide(data);
 
 #ifdef __IPAQ__
     // make menu smaller
-    data = glade_xml_get_widget(xml, "label19");
+    data = ui_builder_get_widget(builder, "label19");
     gtk_widget_hide(data);
-    data = glade_xml_get_widget(xml, "radiobutton1");
+    data = ui_builder_get_widget(builder, "radiobutton1");
     gtk_button_set_label(GTK_BUTTON(data), _("Use PedRom"));
-    data = glade_xml_get_widget(xml, "radiobutton2");
+    data = ui_builder_get_widget(builder, "radiobutton2");
     gtk_button_set_label(GTK_BUTTON(data), _("Use FLASH OS"));
-    data = glade_xml_get_widget(xml, "radiobutton3");
+    data = ui_builder_get_widget(builder, "radiobutton3");
     gtk_button_set_label(GTK_BUTTON(data), _("Use ROM dump"));
-    data = glade_xml_get_widget(xml, "radiobutton4");
+    data = ui_builder_get_widget(builder, "radiobutton4");
     gtk_widget_hide(data);
-    data = glade_xml_get_widget(xml, "label20");
+    data = ui_builder_get_widget(builder, "label20");
     gtk_widget_hide(data);
 #endif
 
+	g_object_unref(builder);
 	action = 1;	// default button
     result = gtk_dialog_run(GTK_DIALOG(dbox));
 
@@ -169,27 +169,27 @@ static gint display_step1_dbox(void)
 
 static gint display_step3_dbox(void)
 {
-    GladeXML *xml;
+    GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *data;
 	gint result;
 
-    xml = glade_xml_new
-	    (tilp_paths_build_glade("wizard-2.glade"), "step3_dbox", PACKAGE);
-	if (!xml)
+    builder = ui_builder_new("wizard-2.glade", "step3_dbox", NULL);
+	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "step3_dbox");
+	dbox = ui_builder_get_widget(builder, "step3_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_APPLY, GTK_RESPONSE_CANCEL,-1);
 
-    //data = glade_xml_get_widget(xml, "cancelbutton2");
+    //data = ui_builder_get_widget(builder, "cancelbutton2");
     //gtk_button_set_label(data, "<= Back");
-    data = glade_xml_get_widget(xml, "applybutton2");
+    data = ui_builder_get_widget(builder, "applybutton2");
     gtk_widget_hide(data);
-    //data = glade_xml_get_widget(xml, "okbutton2");
+    //data = ui_builder_get_widget(builder, "okbutton2");
     //gtk_button_set_label(data, "Next =>");
+	g_object_unref(builder);
 
     result = gtk_dialog_run(GTK_DIALOG(dbox));
     if(result == GTK_RESPONSE_OK)
@@ -208,18 +208,18 @@ static gint display_step3_dbox(void)
 
 gint display_wait_dbox(void)
 {
-    GladeXML *xml;
+    GtkBuilder *builder;
 	GtkWidget *dbox;
 	//GtkWidget *data;
 	gint result;
 
-    xml = glade_xml_new
-	    (tilp_paths_build_glade("wizard-2.glade"), "wait_dbox", PACKAGE);
-	if (!xml)
+    builder = ui_builder_new("wizard-2.glade", "wait_dbox", NULL);
+	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "wait_dbox");
+	dbox = ui_builder_get_widget(builder, "wait_dbox");
+	g_object_unref(builder);
 
     result = gtk_dialog_run(GTK_DIALOG(dbox));
 	switch (result) {

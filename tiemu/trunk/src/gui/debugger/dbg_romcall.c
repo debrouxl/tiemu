@@ -30,11 +30,11 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <string.h>
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "romcalls.h"
@@ -144,7 +144,7 @@ static void clist_populate(GtkListStore *store)
 
 static GtkListStore *store = NULL;
 
-void dbgromcall_create_window(GladeXML *xml)
+void dbgromcall_create_window(GtkBuilder *builder)
 {
 	GtkTreeModel *model;
 	GtkComboBox *combo;
@@ -152,8 +152,8 @@ void dbgromcall_create_window(GladeXML *xml)
 	GtkEntryCompletion* completion;
 	gpointer data;
 
-	pbar = data = glade_xml_get_widget(xml, "progressbar1");
-	combo = data = glade_xml_get_widget(xml, "comboboxentry1");
+	pbar = data = ui_builder_get_widget(builder, "progressbar1");
+	combo = data = ui_builder_get_widget(builder, "comboboxentry1");
 	entry = GTK_ENTRY(GTK_BIN(combo)->child);
 
 	// create storage

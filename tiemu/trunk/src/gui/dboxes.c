@@ -25,12 +25,12 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <string.h>
 
 #include "intl.h"
 #include "dboxes.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "paths.h"
 
 static gint ret_val = 0;
@@ -200,7 +200,7 @@ gint msg_box4(const char *title, const char *message)
 /* Create the dialog box entry and wait */
 char *msg_entry(const char *title, const char *message, const char *content)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *data;
 	GtkWidget *dbox;
 	GtkWidget *entry = NULL;
@@ -208,22 +208,21 @@ char *msg_entry(const char *title, const char *message, const char *content)
 	gint result;
 	ret_val = 0;
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("user_boxes-2.glade"), "entry_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("user_boxes-2.glade", "entry_dbox", NULL);
+	if (!builder)
 		g_error("dboxes.c: GUI loading failed !\n");
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = data = glade_xml_get_widget(xml, "entry_dbox");
+	dbox = data = ui_builder_get_widget(builder, "entry_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 	gtk_window_set_title(GTK_WINDOW(data), title);
 
-	data = glade_xml_get_widget(xml, "frame1");
+	data = ui_builder_get_widget(builder, "frame1");
 	gtk_frame_set_label(GTK_FRAME(data), message);
 
-	data = glade_xml_get_widget(xml, "entry1");
+	data = ui_builder_get_widget(builder, "entry1");
+	g_object_unref(builder);
 	entry = GTK_WIDGET(data);
 	gtk_entry_set_text(GTK_ENTRY(data), content);
 

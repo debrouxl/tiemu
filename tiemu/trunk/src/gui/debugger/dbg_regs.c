@@ -33,7 +33,6 @@
 #include <string.h>
 #include <ctype.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
 
 #if GTK_CHECK_VERSION(2,18,0)
@@ -44,6 +43,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -189,51 +189,50 @@ static void labels_refresh(void)
 */
 GtkWidget* dbgregs_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_regs-2.glade"), "dbgregs2_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_regs-2.glade", "dbgregs2_window", "adjustment1", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgregs2_window");
+	dbox = ui_builder_get_widget(builder, "dbgregs2_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	wregs.d[0] = glade_xml_get_widget(xml, "entry10");
-	wregs.d[1] = glade_xml_get_widget(xml, "entry11");
-	wregs.d[2] = glade_xml_get_widget(xml, "entry12");
-	wregs.d[3] = glade_xml_get_widget(xml, "entry13");
-	wregs.d[4] = glade_xml_get_widget(xml, "entry14");
-	wregs.d[5] = glade_xml_get_widget(xml, "entry15");
-	wregs.d[6] = glade_xml_get_widget(xml, "entry16");
-	wregs.d[7] = glade_xml_get_widget(xml, "entry17");
+	wregs.d[0] = ui_builder_get_widget(builder, "entry10");
+	wregs.d[1] = ui_builder_get_widget(builder, "entry11");
+	wregs.d[2] = ui_builder_get_widget(builder, "entry12");
+	wregs.d[3] = ui_builder_get_widget(builder, "entry13");
+	wregs.d[4] = ui_builder_get_widget(builder, "entry14");
+	wregs.d[5] = ui_builder_get_widget(builder, "entry15");
+	wregs.d[6] = ui_builder_get_widget(builder, "entry16");
+	wregs.d[7] = ui_builder_get_widget(builder, "entry17");
 
-	wregs.a[0] = glade_xml_get_widget(xml, "entry20");
-	wregs.a[1] = glade_xml_get_widget(xml, "entry21");
-	wregs.a[2] = glade_xml_get_widget(xml, "entry22");
-	wregs.a[3] = glade_xml_get_widget(xml, "entry23");
-	wregs.a[4] = glade_xml_get_widget(xml, "entry24");
-	wregs.a[5] = glade_xml_get_widget(xml, "entry25");
-	wregs.a[6] = glade_xml_get_widget(xml, "entry26");
-	wregs.a[7] = glade_xml_get_widget(xml, "entry27");
+	wregs.a[0] = ui_builder_get_widget(builder, "entry20");
+	wregs.a[1] = ui_builder_get_widget(builder, "entry21");
+	wregs.a[2] = ui_builder_get_widget(builder, "entry22");
+	wregs.a[3] = ui_builder_get_widget(builder, "entry23");
+	wregs.a[4] = ui_builder_get_widget(builder, "entry24");
+	wregs.a[5] = ui_builder_get_widget(builder, "entry25");
+	wregs.a[6] = ui_builder_get_widget(builder, "entry26");
+	wregs.a[7] = ui_builder_get_widget(builder, "entry27");
 
-	wregs.usp = glade_xml_get_widget(xml, "entry31");
-	wregs.ssp = glade_xml_get_widget(xml, "entry32");
-	wregs.pc = glade_xml_get_widget(xml, "entry33");
-	wregs.sr = glade_xml_get_widget(xml, "entry34");
+	wregs.usp = ui_builder_get_widget(builder, "entry31");
+	wregs.ssp = ui_builder_get_widget(builder, "entry32");
+	wregs.pc = ui_builder_get_widget(builder, "entry33");
+	wregs.sr = ui_builder_get_widget(builder, "entry34");
 
-	wregs.t = glade_xml_get_widget(xml, "checkbutton41");
-	wregs.s = glade_xml_get_widget(xml, "checkbutton42");
-	wregs.i = glade_xml_get_widget(xml, "spinbutton44");
-	wregs.x = glade_xml_get_widget(xml, "checkbutton51");
-	wregs.n = glade_xml_get_widget(xml, "checkbutton52");
-	wregs.z = glade_xml_get_widget(xml, "checkbutton53");
-	wregs.v = glade_xml_get_widget(xml, "checkbutton54");
-	wregs.c = glade_xml_get_widget(xml, "checkbutton55");
+	wregs.t = ui_builder_get_widget(builder, "checkbutton41");
+	wregs.s = ui_builder_get_widget(builder, "checkbutton42");
+	wregs.i = ui_builder_get_widget(builder, "spinbutton44");
+	wregs.x = ui_builder_get_widget(builder, "checkbutton51");
+	wregs.n = ui_builder_get_widget(builder, "checkbutton52");
+	wregs.z = ui_builder_get_widget(builder, "checkbutton53");
+	wregs.v = ui_builder_get_widget(builder, "checkbutton54");
+	wregs.c = ui_builder_get_widget(builder, "checkbutton55");
+	g_object_unref(builder);
 
 	// Change for a fixed size font
 	if(!options3.dbg_font_type && options3.dbg_font_name)
@@ -536,17 +535,16 @@ on_dbgregs_button_press_event          (GtkWidget       *widget,
 */
 static GtkWidget* display_dbgregs_popup_menu(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *menu;
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("dbg_regs-2.glade"), "dbgregs_popup",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_regs-2.glade", "dbgregs_popup", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	menu = glade_xml_get_widget(xml, "dbgregs_popup");
+	menu = ui_builder_get_widget(builder, "dbgregs_popup");
+	g_object_unref(builder);
 	return menu;
 }
 

@@ -31,7 +31,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
 
 #if GTK_CHECK_VERSION(2,18,0)
@@ -42,6 +41,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -69,7 +69,7 @@ enum {
 static gint NLINES = 10;
 #endif
 
-GladeXML *xml = NULL;
+static GtkBuilder *builder = NULL;
 
 static GtkListStore* clist_create(GtkWidget *widget)
 {
@@ -298,7 +298,7 @@ static void clist_refresh(GtkListStore *store, gboolean reload)
     }
 
     // update cycle counter
-    cyccnt_refresh(glade_get("label3"), glade_get("label4"));
+    cyccnt_refresh(ui_builder_get_widget(builder, "label3"), ui_builder_get_widget(builder, "label4"));
 }
 
 static GtkWidget *list;
@@ -356,14 +356,14 @@ GtkWidget* dbgcode_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;	
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_code-2.glade"), "dbgcode_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_code-2.glade", "dbgcode_window",
+		"image312", "image313", "image314", "image315",
+		"image316", "image317", "image318", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "dbgcode_window");
+	dbox = ui_builder_get_widget(builder, "dbgcode_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
@@ -386,36 +386,36 @@ GtkWidget* dbgcode_create_window(void)
 	}
 	*/
 
-    data = glade_xml_get_widget(xml, "windows1_menu");
+    data = ui_builder_get_widget(builder, "windows1_menu");
     g_signal_connect(G_OBJECT(data), "map", G_CALLBACK(update_submenu), NULL);
 
-	tb.b1 = glade_xml_get_widget(xml, "button1");
-	tb.b2 = glade_xml_get_widget(xml, "button2");
-	tb.b3 = glade_xml_get_widget(xml, "button3");
-	tb.b4 = glade_xml_get_widget(xml, "button4");
-	tb.b5 = glade_xml_get_widget(xml, "button5");
-	tb.b6 = glade_xml_get_widget(xml, "button6");
-	tb.b7 = glade_xml_get_widget(xml, "button7");
+	tb.b1 = ui_builder_get_widget(builder, "button1");
+	tb.b2 = ui_builder_get_widget(builder, "button2");
+	tb.b3 = ui_builder_get_widget(builder, "button3");
+	tb.b4 = ui_builder_get_widget(builder, "button4");
+	tb.b5 = ui_builder_get_widget(builder, "button5");
+	tb.b6 = ui_builder_get_widget(builder, "button6");
+	tb.b7 = ui_builder_get_widget(builder, "button7");
 
-    mi.m1 = glade_xml_get_widget(xml, "run1");
-    mi.m2 = glade_xml_get_widget(xml, "step1");
-    mi.m3 = glade_xml_get_widget(xml, "step_over1");
-	mi.m4 = glade_xml_get_widget(xml, "step_out1");
-    mi.m5 = glade_xml_get_widget(xml, "run_to_cursor1");
-    mi.m6 = glade_xml_get_widget(xml, "break1");
-    mi.m8 = glade_xml_get_widget(xml, "quit1");
+    mi.m1 = ui_builder_get_widget(builder, "run1");
+    mi.m2 = ui_builder_get_widget(builder, "step1");
+    mi.m3 = ui_builder_get_widget(builder, "step_over1");
+	mi.m4 = ui_builder_get_widget(builder, "step_out1");
+    mi.m5 = ui_builder_get_widget(builder, "run_to_cursor1");
+    mi.m6 = ui_builder_get_widget(builder, "break1");
+    mi.m8 = ui_builder_get_widget(builder, "quit1");
 
-	list = glade_xml_get_widget(xml, "treeview1");
+	list = ui_builder_get_widget(builder, "treeview1");
     store = clist_create(list);
 	clist_populate(store, ti68k_debug_get_pc());
 
 	gtk_tree_view_expand_all(GTK_TREE_VIEW(list));
 	gtk_widget_show(list);
 
-	data = glade_xml_get_widget(xml, "progressbar1");
+	data = ui_builder_get_widget(builder, "progressbar1");
 	gtk_widget_hide(data);
 
-	dbgromcall_create_window(xml);
+	dbgromcall_create_window(builder);
 	dbgromcall_refresh_window();
 
 	return dbox;
@@ -668,7 +668,7 @@ dbgcode_button8_clicked                     (GtkButton       *button,
                                         gpointer         user_data)
 {
 	ti68k_get_cycle_count(!0, NULL);
-	gtk_label_set_text(GTK_LABEL(glade_get("label3")), "0");
+	gtk_label_set_text(GTK_LABEL(ui_builder_get_widget(builder, "label3")), "0");
 }
 
 GLADE_CB void
@@ -694,17 +694,16 @@ on_revert1_activate                    (GtkMenuItem     *menuitem,
 */
 static GtkWidget* display_dbgcode_popup_menu(void)
 {
-	GladeXML *xml2;
+	GtkBuilder *builder2;
 	GtkWidget *menu;
 
-	xml2 = glade_xml_new
-	    (tilp_paths_build_glade("dbg_code-2.glade"), "dbgcode_popup",
-	     PACKAGE);
-	if (!xml2)
+	builder2 = ui_builder_new("dbg_code-2.glade", "dbgcode_popup", NULL);
+	if (!builder2)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml2);
+	gtk_builder_connect_signals(builder2, NULL);
 
-	menu = glade_xml_get_widget(xml2, "dbgcode_popup");
+	menu = ui_builder_get_widget(builder2, "dbgcode_popup");
+	g_object_unref(builder2);
 	return menu;
 }
 
@@ -1155,42 +1154,42 @@ GLADE_CB void
 on_font_activate                       (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
-	GladeXML *xml2;
+	GtkBuilder *builder2;
 	GtkWidget *dbox;
 	gpointer data;
 	gint result;
 	
-	xml2 = glade_xml_new
-		(tilp_paths_build_glade("dbg_code-2.glade"), "dbgcode_font", PACKAGE);
-	if (!xml2)
+	builder2 = ui_builder_new("dbg_code-2.glade", "dbgcode_font", NULL);
+	if (!builder2)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml2);
+	gtk_builder_connect_signals(builder2, NULL);
 	
-	dbox = glade_xml_get_widget(xml2, "dbgcode_font");
+	dbox = ui_builder_get_widget(builder2, "dbgcode_font");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
-	font = glade_xml_get_widget(xml2, "label5");
+	font = ui_builder_get_widget(builder2, "label5");
 
 	tmp_type = options3.dbg_font_type;
 	tmp_name = g_strdup(options3.dbg_font_name);
 
 	if(!tmp_type)
 	{
-		data = glade_xml_get_widget(xml2, "radiobutton4");
+		data = ui_builder_get_widget(builder2, "radiobutton4");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
-		data = glade_xml_get_widget(xml2, "button9");
+		data = ui_builder_get_widget(builder2, "button9");
 		gtk_widget_set_sensitive(GTK_WIDGET(data), FALSE);
 	}
 	else
 	{
-		data = glade_xml_get_widget(xml2, "radiobutton6");
+		data = ui_builder_get_widget(builder2, "radiobutton6");
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 		if(options3.dbg_font_name)
 			gtk_label_set_text(GTK_LABEL(font), tmp_name);
-		data = glade_xml_get_widget(xml2, "button9");
+		data = ui_builder_get_widget(builder2, "button9");
 		gtk_widget_set_sensitive(GTK_WIDGET(data), TRUE);
 	}
 
+	g_object_unref(builder2);
 	result = gtk_dialog_run(GTK_DIALOG(dbox));
 	switch (result) 
 	{

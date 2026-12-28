@@ -30,7 +30,6 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
 
 #if GTK_CHECK_VERSION(2,18,0)
@@ -52,6 +51,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -412,21 +412,20 @@ static GtkWidget *notebook;
 */
 GtkWidget* dbgmem_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_mem-2.glade", "dbgmem_window", NULL);
+	if (!builder)
 		g_error("GUI loading failed !\n");
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgmem_window");
+	dbox = ui_builder_get_widget(builder, "dbgmem_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-    notebook = glade_xml_get_widget(xml, "notebook1");
+    notebook = ui_builder_get_widget(builder, "notebook1");
+	g_object_unref(builder);
     gtk_notebook_popup_enable(GTK_NOTEBOOK(notebook));
     
 	notebook_add_page(notebook, "0x000000");
@@ -713,17 +712,16 @@ static void refresh_page(int page, int offset)
 */
 static GtkWidget* display_dbgmem_popup_menu(void)
 {
-	GladeXML *xml2;
+	GtkBuilder *builder2;
 	GtkWidget *menu;
 
-	xml2 = glade_xml_new
-	    (tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_popup",
-	     PACKAGE);
-	if (!xml2)
+	builder2 = ui_builder_new("dbg_mem-2.glade", "dbgmem_popup", NULL);
+	if (!builder2)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml2);
+	gtk_builder_connect_signals(builder2, NULL);
 
-	menu = glade_xml_get_widget(xml2, "dbgmem_popup");
+	menu = ui_builder_get_widget(builder2, "dbgmem_popup");
+	g_object_unref(builder2);
 	return menu;
 }
 
@@ -1085,27 +1083,27 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 */
 gint display_dbgmem_address(uint32_t *addr)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *entry;
 	gint result;
 	gchar *str;
 	gint ret = -1;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_address", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_mem-2.glade", "dbgmem_address", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	entry = glade_xml_get_widget(xml, "entry1");
+	entry = ui_builder_get_widget(builder, "entry1");
 	str = g_strdup_printf("0x%06x", *addr);
 	gtk_entry_set_text(GTK_ENTRY(entry), str);
 	g_free(str);
 
 	gtk_editable_select_region(GTK_EDITABLE(entry), 0, -1);
 	
-	dbox = glade_xml_get_widget(xml, "dbgmem_address");	
+	dbox = ui_builder_get_widget(builder, "dbgmem_address");	
+	g_object_unref(builder);
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 	result = gtk_dialog_run(GTK_DIALOG(dbox));
@@ -1309,30 +1307,30 @@ static void search_next(void)
 
 gint display_dbgmem_search(uint32_t addr)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *entry, *check1, *check2;
 	gint result;
 	gchar *str;
 	gint ret = -1;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_search", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_mem-2.glade", "dbgmem_search", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
     if(old_str == NULL)
          old_str = g_strdup("");
 
-	entry = glade_xml_get_widget(xml, "entry2");
+	entry = ui_builder_get_widget(builder, "entry2");
 	gtk_entry_set_text(GTK_ENTRY(entry), old_str);
 
-    check1 = glade_xml_get_widget(xml, "checkbutton1");    
-    check2 = glade_xml_get_widget(xml, "checkbutton2");
+    check1 = ui_builder_get_widget(builder, "checkbutton1");    
+    check2 = ui_builder_get_widget(builder, "checkbutton2");
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(check2), TRUE);
 
-	dbox = glade_xml_get_widget(xml, "dbgmem_search");
+	dbox = ui_builder_get_widget(builder, "dbgmem_search");
+	g_object_unref(builder);
 	/* Find, Find Next, Cancel */
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_APPLY, GTK_RESPONSE_CANCEL,-1);

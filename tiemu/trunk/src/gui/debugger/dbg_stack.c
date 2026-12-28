@@ -31,7 +31,6 @@
 #include <stdlib.h>
 #include <inttypes.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
 
 #if GTK_CHECK_VERSION(2,18,0)
@@ -42,6 +41,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -158,33 +158,32 @@ static GtkListStore *store2 = NULL;
 */
 GtkWidget* dbgstack_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_stack-2.glade"), "dbgstack_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_stack-2.glade", "dbgstack_window", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgstack_window");
+	dbox = ui_builder_get_widget(builder, "dbgstack_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	notebook = glade_xml_get_widget(xml, "notebook1");
+	notebook = ui_builder_get_widget(builder, "notebook1");
     gtk_notebook_popup_enable(GTK_NOTEBOOK(notebook));
 
-	data = glade_xml_get_widget(xml, "treeview1");
+	data = ui_builder_get_widget(builder, "treeview1");
     store1 = clist_create(data);
 	clist_populate(store1, TARGET_SP, 0);
 
-	data = glade_xml_get_widget(xml, "treeview2");
+	data = ui_builder_get_widget(builder, "treeview2");
     store2 = clist_create(data);
 	clist_populate(store2, TARGET_FP, 0);
 
-    label = glade_xml_get_widget(xml, "label2");
+    label = ui_builder_get_widget(builder, "label2");
+	g_object_unref(builder);
 
 	gtk_tree_view_expand_all(GTK_TREE_VIEW(data));
 
@@ -413,17 +412,16 @@ on_dbgstack_button_press_event     (GtkWidget       *widget,
 */
 static GtkWidget* display_dbgstack_popup_menu(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *menu;
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("dbg_stack-2.glade"), "dbgstack_popup",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_stack-2.glade", "dbgstack_popup", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	menu = glade_xml_get_widget(xml, "dbgstack_popup");
+	menu = ui_builder_get_widget(builder, "dbgstack_popup");
+	g_object_unref(builder);
 	return menu;
 }
 

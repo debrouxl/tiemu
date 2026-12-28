@@ -36,7 +36,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
 
 #if GTK_CHECK_VERSION(2,18,0)
@@ -48,6 +47,7 @@
 #include "paths.h"
 #include "skinops.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "tie_error.h"
@@ -225,19 +225,20 @@ static void set_constraints(void)
 #endif
 }
 
-// Main wnd by loading glade xml file or by executing glade generated code
+// Main wnd by loading its GtkBuilder file
 gint display_main_wnd(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	gchar *title;
 
-	xml = glade_xml_new(tilp_paths_build_glade("calc-2.glade"), "calc_wnd", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("calc-2.glade", "calc_wnd", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	main_wnd = glade_xml_get_widget(xml, "calc_wnd");
-	area = glade_xml_get_widget(xml, "drawingarea1");
+	main_wnd = ui_builder_get_widget(builder, "calc_wnd");
+	area = ui_builder_get_widget(builder, "drawingarea1");
+	g_object_unref(builder);
 
 	gtk_window_move(GTK_WINDOW(main_wnd), options3.calc.rect.x, options3.calc.rect.y);
 	set_constraints();

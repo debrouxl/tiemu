@@ -27,7 +27,6 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <stdlib.h>
 #include <string.h>
 #ifdef __MINGW32__
@@ -36,6 +35,7 @@
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "struct.h"
 #include "version.h"
 #include "popup.h"
@@ -635,55 +635,53 @@ extern int reset_disabled;
 */
 GtkWidget* display_popup_menu(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *menu;
 	GtkWidget *data;
 	gchar *s;
   
 	//menu = create_popup_menu();
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("popup-2.glade"), "popup_menu",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("popup-2.glade", "popup_menu", "image124", "image125", "image126", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	menu = glade_xml_get_widget(xml, "popup_menu");
+	menu = ui_builder_get_widget(builder, "popup_menu");
 
 	// set version
-	data = glade_xml_get_widget(xml, "popup_menu_header");
+	data = ui_builder_get_widget(builder, "popup_menu_header");
 	s = g_strdup_printf("TiEmu, version %s", TIEMU_VERSION);
 	gtk_label_set_text(GTK_LABEL(GTK_BIN(data)->child), s);
 	g_free(s);
 
 	// init check buttons
-	data = glade_xml_get_widget(xml, "recv_file_from_tiemu1");
+	data = ui_builder_get_widget(builder, "recv_file_from_tiemu1");
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), params.recv_file);
-	data = glade_xml_get_widget(xml, "emulate_sound1");
+	data = ui_builder_get_widget(builder, "emulate_sound1");
 #ifdef NO_SOUND
 	gtk_widget_set_sensitive(data, FALSE);
 #else
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), audio_isactive);
 #endif
 
-	data = glade_xml_get_widget(xml, "restrict1");
+	data = ui_builder_get_widget(builder, "restrict1");
 	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_restrict_to_actual_speed1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), params.restricted);
 	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_restrict_to_actual_speed1_activate, NULL);
 
-	data = glade_xml_get_widget(xml, "hw_protection1");
+	data = ui_builder_get_widget(builder, "hw_protection1");
 	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_hw_protection1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), params.hw_protect);
 	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_hw_protection1_activate, NULL);
 
 	// hide the custom view radio button
-	data = glade_xml_get_widget(xml, "custom_view1");
+	data = ui_builder_get_widget(builder, "custom_view1");
 	gtk_widget_hide(data);
-	data = glade_xml_get_widget(xml, "full_view1");
+	data = ui_builder_get_widget(builder, "full_view1");
 	gtk_widget_set_sensitive(data, FALSE);
 
 #ifdef NO_GDB
-	data = glade_xml_get_widget(xml, "debug_file_with_tiemu1");
+	data = ui_builder_get_widget(builder, "debug_file_with_tiemu1");
 	gtk_widget_set_sensitive(data, FALSE);
 #endif
 
@@ -691,19 +689,19 @@ GtkWidget* display_popup_menu(void)
     switch(options.view)
     {
     case VIEW_NORMAL:
-        data = glade_xml_get_widget(xml, "normal_view1");
+        data = ui_builder_get_widget(builder, "normal_view1");
         gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), TRUE);
         break;
     case VIEW_LARGE:
-        data = glade_xml_get_widget(xml, "large_view1");
+        data = ui_builder_get_widget(builder, "large_view1");
         gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), TRUE);
         break;
 	case VIEW_FULL:
-		data = glade_xml_get_widget(xml, "full_view1");
+		data = ui_builder_get_widget(builder, "full_view1");
         gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), TRUE);
 		break;
 	case VIEW_CUSTOM:
-		data = glade_xml_get_widget(xml, "custom_view1");
+		data = ui_builder_get_widget(builder, "custom_view1");
         gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), TRUE);
 		break;
     default:
@@ -712,17 +710,17 @@ GtkWidget* display_popup_menu(void)
 
 	if(params.lcd_rate >= 10 && params.lcd_rate < 40)
 	{
-		data = glade_xml_get_widget(xml, "high_lcd_update1");
+		data = ui_builder_get_widget(builder, "high_lcd_update1");
         gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), TRUE);
 	}
 	else if((params.lcd_rate >= 40 && params.lcd_rate < 70) || params.lcd_rate == -1)
 	{
-		data = glade_xml_get_widget(xml, "med_lcd_update1");
+		data = ui_builder_get_widget(builder, "med_lcd_update1");
         gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), TRUE);
 	}
 	else if(params.lcd_rate >= 70 && params.lcd_rate < 100)
 	{
-		data = glade_xml_get_widget(xml, "low_lcd_update1");
+		data = ui_builder_get_widget(builder, "low_lcd_update1");
         gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), TRUE);
 	}
 
@@ -730,48 +728,49 @@ GtkWidget* display_popup_menu(void)
 	if(dbg_on || !dbg_load)
 	{
 #ifndef NO_GDB
-		data = glade_xml_get_widget(xml, "send_file_to_tiemu1");
+		data = ui_builder_get_widget(builder, "send_file_to_tiemu1");
 		gtk_widget_set_sensitive(data, FALSE);
 
-		data = glade_xml_get_widget(xml, "debug_file_with_tiemu1");
+		data = ui_builder_get_widget(builder, "debug_file_with_tiemu1");
 		gtk_widget_set_sensitive(data, FALSE);
 #endif
 
-		data = glade_xml_get_widget(xml, "recv_file_from_tiemu1");
+		data = ui_builder_get_widget(builder, "recv_file_from_tiemu1");
 		gtk_widget_set_sensitive(data, FALSE);
 
-		data = glade_xml_get_widget(xml, "link_cable1");
+		data = ui_builder_get_widget(builder, "link_cable1");
 		gtk_widget_set_sensitive(data, FALSE);
 
-		data = glade_xml_get_widget(xml, "upgrade_calc1");
+		data = ui_builder_get_widget(builder, "upgrade_calc1");
 		gtk_widget_set_sensitive(data, FALSE);
 
-		data = glade_xml_get_widget(xml, "set_rom1");
+		data = ui_builder_get_widget(builder, "set_rom1");
 		gtk_widget_set_sensitive(data, FALSE);
 
 		if (reset_disabled)
 		{
-			data = glade_xml_get_widget(xml, "reset_calc1");
+			data = ui_builder_get_widget(builder, "reset_calc1");
 			gtk_widget_set_sensitive(data, FALSE);
 		}
 
-		data = glade_xml_get_widget(xml, "calculator_state1");
+		data = ui_builder_get_widget(builder, "calculator_state1");
 		gtk_widget_set_sensitive(data, FALSE);
 	}
 
-	data = glade_xml_get_widget(xml, "start_recording1");
+	data = ui_builder_get_widget(builder, "start_recording1");
 	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_start_recording1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), options.kp_rec_enabled);
 	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_start_recording1_activate, NULL);
 
-	data = glade_xml_get_widget(xml, "start_playing1");
+	data = ui_builder_get_widget(builder, "start_playing1");
 	g_signal_handlers_block_by_func(GTK_OBJECT(data), (VCB)on_start_playing1_activate, NULL);
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), options.kp_ply_enabled);
 	g_signal_handlers_unblock_by_func(GTK_OBJECT(data), (VCB)on_start_playing1_activate, NULL);
 
-	data = glade_xml_get_widget(xml, "copy_to_clipboard1");
+	data = ui_builder_get_widget(builder, "copy_to_clipboard1");
 	gtk_check_menu_item_set_active(GTK_CHECK_MENU_ITEM(data), options2.clipboard);
 
+	g_object_unref(builder);
 	return menu;
 }
 

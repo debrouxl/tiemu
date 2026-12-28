@@ -30,12 +30,12 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "intl.h"
 #include "paths.h"
 #include "ti68k_int.h"
 #include "dbg_bkpts.h"
+#include "ui_builder.h"
 
 enum { 
 	    COL_NUMBER, COL_NAME,
@@ -133,24 +133,23 @@ static void clist_get_selection(GtkWidget *list)
 
 gint dbgvectors_display_dbox(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *data;
 	gint result;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_vectors-2.glade"), "dbgvectors_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_vectors-2.glade", "dbgvectors_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgvectors_dbox");
+	dbox = ui_builder_get_widget(builder, "dbgvectors_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 	gtk_window_resize(GTK_WINDOW(dbox), 320, 240);
 		
-	data = glade_xml_get_widget(xml, "treeview1");
+	data = ui_builder_get_widget(builder, "treeview1");
+	g_object_unref(builder);
     clist_create(data);
 	clist_populate(data);	
 	

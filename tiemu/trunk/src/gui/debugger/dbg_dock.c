@@ -39,7 +39,6 @@
 
 #include <string.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
 
 #if GTK_CHECK_VERSION(2,18,0)
@@ -50,6 +49,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -79,26 +79,25 @@ static void gtk_widget_reparent_(GtkWidget* dst, GtkWidget* src)
 
 GtkWidget* dbgdock_create_window(void)
 {
-	GladeXML  *xml;
+	GtkBuilder  *builder;
 	GtkWidget *dbox;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_dock-2.glade"), "dbgdock_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_dock-2.glade", "dbgdock_window", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "dbgdock_window");
+	dbox = ui_builder_get_widget(builder, "dbgdock_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	dbghb.stack = glade_xml_get_widget(xml, "frame1");
-	dbghb.regs  = glade_xml_get_widget(xml, "frame2");
-	dbghb.bkpts = glade_xml_get_widget(xml, "frame3");
-	dbghb.code  = glade_xml_get_widget(xml, "frame4");
-	dbghb.mem   = glade_xml_get_widget(xml, "frame5");
-	dbghb.heap  = glade_xml_get_widget(xml, "frame6");
+	dbghb.stack = ui_builder_get_widget(builder, "frame1");
+	dbghb.regs  = ui_builder_get_widget(builder, "frame2");
+	dbghb.bkpts = ui_builder_get_widget(builder, "frame3");
+	dbghb.code  = ui_builder_get_widget(builder, "frame4");
+	dbghb.mem   = ui_builder_get_widget(builder, "frame5");
+	dbghb.heap  = ui_builder_get_widget(builder, "frame6");
+	g_object_unref(builder);
 
 	// re-attach window childs to dock and destroy parent window
 	gtk_widget_reparent_(dbghb.stack, dbgw.stack);
