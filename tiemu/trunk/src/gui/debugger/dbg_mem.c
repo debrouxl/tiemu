@@ -278,27 +278,15 @@ static void clist_populate(GtkListStore *store, uint32_t start, int length)
     char ascii[17];
     uint32_t a;
 	GdkColor gray, black, red, white;
-	gboolean success;
     GdkColor *color = &black;
 
     //static uint8_t old[DUMP_SIZE] = { 0 };
     //static uint8_t *old_ptr;
 
 	gdk_color_parse("DarkGray", &gray);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &gray, 1,
-				  FALSE, FALSE, &success);
-
 	gdk_color_parse("Black", &black);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &black, 1,
-				  FALSE, FALSE, &success);
-
 	gdk_color_parse("Red", &red);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &red, 1,
-				  FALSE, FALSE, &success);
-
-    gdk_color_parse("White", &white);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &white, 1,
-				  FALSE, FALSE, &success);
+	gdk_color_parse("White", &white);
 
     //old_ptr = old;
     for(a = start; a < start+length; a += 0x10)
@@ -1209,15 +1197,9 @@ static gint search_highlight(uint32_t blk_beg, uint32_t blk_end, int state)
     gboolean valid;
 
     GdkColor white, green;
-	gboolean success;
 
 	gdk_color_parse("White", &white);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &white, 1,
-				  FALSE, FALSE, &success);
-
 	gdk_color_parse("Green", &green);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &green, 1,
-				  FALSE, FALSE, &success);
 
 	// retrieve addr by tab name
 	tab = gtk_notebook_get_nth_page(nb, page);

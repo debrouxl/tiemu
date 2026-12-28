@@ -274,17 +274,9 @@ GtkWidget* dbgregs_create_window(void)
 		}
 	}
 
-	// Allocate colors
-	{
-		gboolean success;
-
-		gdk_color_parse("Black", &black);
-		gdk_colormap_alloc_colors(gdk_colormap_get_system(), &black, 1,
-				  FALSE, FALSE, &success);
-		gdk_color_parse("Red", &red);
-		gdk_colormap_alloc_colors(gdk_colormap_get_system(), &red, 1,
-				  FALSE, FALSE, &success);
-	}
+	// Set colors
+	gdk_color_parse("Black", &black);
+	gdk_color_parse("Red", &red);
 
 	return dbox;
 }
