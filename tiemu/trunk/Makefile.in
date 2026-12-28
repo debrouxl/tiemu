@@ -376,6 +376,9 @@ SUBDIRS = build glade help misc pedrom pixmaps po skins src \
 	$(am__append_1)
 dist_pkgdata_DATA = COPYING RELEASE AUTHORS LICENSES
 EXTRA_DIST = BUGS README.* TODO docs desktop sdk po/copy.bat po/TRANSLATORS install.bat
+
+# icon of the entry in the applications menu
+icondir = $(datadir)/icons/hicolor/48x48/apps
 all: config.h
 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
 
@@ -874,7 +877,7 @@ ps: ps-recursive
 
 ps-am:
 
-uninstall-am: uninstall-dist_pkgdataDATA
+uninstall-am: uninstall-dist_pkgdataDATA uninstall-local
 
 .MAKE: $(RECURSIVE_CLEAN_TARGETS) $(RECURSIVE_TARGETS) all \
 	ctags-recursive install-am install-strip tags-recursive
@@ -895,13 +898,19 @@ uninstall-am: uninstall-dist_pkgdataDATA
 	installdirs-am maintainer-clean maintainer-clean-generic \
 	mostlyclean mostlyclean-generic mostlyclean-libtool pdf pdf-am \
 	ps ps-am tags tags-recursive uninstall uninstall-am \
-	uninstall-dist_pkgdataDATA
+	uninstall-dist_pkgdataDATA uninstall-local
 
 
-# install hook to install prebuilt Manpage.txt if groff is not available
+# install hook to install prebuilt Manpage.txt if groff is not available, and the menu entry
 install-data-local:
 @USE_GROFF_FALSE@	$(mkinstalldirs) $(DESTDIR)$(pkgdatadir) 
 @USE_GROFF_FALSE@	$(INSTALL_DATA) $(srcdir)/man/Manpage.txt $(DESTDIR)$(pkgdatadir)/Manpage.txt
+	$(mkinstalldirs) $(DESTDIR)$(datadir)/applications $(DESTDIR)$(icondir)
+	$(INSTALL_DATA) $(srcdir)/desktop/tiemu.desktop $(DESTDIR)$(datadir)/applications/tiemu.desktop
+	$(INSTALL_DATA) $(srcdir)/pixmaps/icon.xpm $(DESTDIR)$(icondir)/tiemu.xpm
+
+uninstall-local:
+	rm -f $(DESTDIR)$(datadir)/applications/tiemu.desktop $(DESTDIR)$(icondir)/tiemu.xpm
 
 # custom targets
 install-without-tcl-tk:

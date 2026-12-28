@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=TiEmu Skin Editor
+Name[fr]=Éditeur de skins TiEmu
+GenericName=Skin Editor
+GenericName[fr]=Éditeur de skins
+Comment=Create and edit skins for the TiEmu calculator emulator
+Comment[fr]=Créer et modifier des skins pour l'émulateur de calculatrices TiEmu
+Exec=tiemu-skinedit %f
+Icon=tiemu-skinedit
+Terminal=false
+StartupNotify=true
+Categories=Education;Math;
+Keywords=calculator;emulator;skin;TiEmu;VTi;
+Keywords[fr]=calculatrice;émulateur;skin;TiEmu;VTi;

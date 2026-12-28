@@ -16,12 +16,21 @@ dist_pkgdata_DATA = COPYING RELEASE
 
 EXTRA_DIST = BUGS README.* TODO docs desktop sdk po/copy.bat po/TRANSLATORS install.bat
 
-# install hook to install prebuilt Manpage.txt if groff is not available
+# icon of the entry in the applications menu
+icondir = $(datadir)/icons/hicolor/48x48/apps
+
+# install hook to install prebuilt Manpage.txt if groff is not available, and the menu entry
 install-data-local:
 if !USE_GROFF
 	$(mkinstalldirs) $(DESTDIR)$(pkgdatadir) 
 	$(INSTALL_DATA) $(srcdir)/man/Manpage.txt $(DESTDIR)$(pkgdatadir)/Manpage.txt
 endif
+	$(mkinstalldirs) $(DESTDIR)$(datadir)/applications $(DESTDIR)$(icondir)
+	$(INSTALL_DATA) $(srcdir)/desktop/tiemu.desktop $(DESTDIR)$(datadir)/applications/tiemu.desktop
+	$(INSTALL_DATA) $(srcdir)/pixmaps/icon.xpm $(DESTDIR)$(icondir)/tiemu.xpm
+
+uninstall-local:
+	rm -f $(DESTDIR)$(datadir)/applications/tiemu.desktop $(DESTDIR)$(icondir)/tiemu.xpm
 
 # custom targets
 install-without-tcl-tk:

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=TiEmu
+GenericName=TI Calculator Emulator
+GenericName[fr]=Émulateur de calculatrices TI
+Comment=Emulate the TI-89, TI-92, TI-92 Plus and Voyage 200 calculators
+Comment[fr]=Émuler les calculatrices TI-89, TI-92, TI-92 Plus et Voyage 200
+Exec=tiemu %f
+Icon=tiemu
+Terminal=false
+StartupNotify=true
+Categories=Education;Math;
+Keywords=calculator;emulator;Texas Instruments;TI-89;TI-92;Voyage 200;
+Keywords[fr]=calculatrice;émulateur;Texas Instruments;TI-89;TI-92;Voyage 200;
