@@ -67,6 +67,74 @@ int			img_changed = 0;
 static int get_rom_version(char *ptr, int size, char *version);
 
 /*
+	Raw TIB files (such as PedRom) are handled here and not by libtifiles, which
+	doesn't recognize them (seen with 1.1.8~git20240415): it looks for the
+	signature with a function which clears the buffer from the first null byte.
+*/
+#define TIB_SIGN		"Advanced Mathematics Software"
+#define TIB_SIGN_OFS	22
+#define TIB_DEVICE_OFS	8
+#define TIB_MAX_SIZE	(4 << 20)	// size of the biggest FLASH
+
+static int is_a_raw_tib_file(const char *filename)
+{
+	char buf[TIB_SIGN_OFS + sizeof(TIB_SIGN) - 1];
+	FILE *f;
+	int ret;
+
+	if(!g_file_test(filename, G_FILE_TEST_IS_REGULAR))
+		return 0;
+
+	f = fopen(filename, "rb");
+	if(f == NULL)
+		return 0;
+
+	ret = (fread(buf, 1, sizeof(buf), f) == sizeof(buf)) &&
+		!memcmp(buf + TIB_SIGN_OFS, TIB_SIGN, sizeof(TIB_SIGN) - 1);
+	fclose(f);
+
+	return ret;
+}
+
+// Same as tifiles_file_read_flash: fill 'content', or release it on error
+static int read_raw_tib_file(const char *filename, FlashContent *content)
+{
+	gchar *data;
+	gsize length;
+
+	if(!g_file_get_contents(filename, &data, &length, NULL))
+	{
+		tifiles_content_delete_flash(content);
+		return ERR_CANT_OPEN;
+	}
+
+	// the ROM base address is read from the boot vectors, at offset BO
+	if(length < BO + 256 || length >= TIB_MAX_SIZE)
+	{
+		g_free(data);
+		tifiles_content_delete_flash(content);
+		return ERR_INVALID_UPGRADE;
+	}
+
+	switch(data[TIB_DEVICE_OFS])
+	{
+		case 1:		// TI92+
+		case 8:		// V200
+			content->device_type = DEVICE_TYPE_92P;
+		break;
+		case 3:		// TI89
+		case 9:		// Titanium
+			content->device_type = DEVICE_TYPE_89;
+		break;
+	}
+
+	content->data_part = (uint8_t *)data;
+	content->data_length = length;
+
+	return 0;
+}
+
+/*
 	Utility functions
 */
 int ti68k_is_a_rom_file(const char *filename)
@@ -84,7 +152,7 @@ int ti68k_is_a_rom_file(const char *filename)
 
 int ti68k_is_a_tib_file(const char *filename)
 {
-	return tifiles_file_is_os(filename);
+	return is_a_raw_tib_file(filename) || tifiles_file_is_os(filename);
 }
 
 int ti68k_is_a_img_file(const char *filename)
@@ -266,6 +334,7 @@ int ti68k_get_tib_infos(const char *filename, IMG_INFO *tib, int preload)
 	FlashContent *content;
 	FlashContent *ptr;
 	int nheaders = 0;
+	int raw;
 	int i;
 
 	// No filename, exits
@@ -273,15 +342,16 @@ int ti68k_get_tib_infos(const char *filename, IMG_INFO *tib, int preload)
 	   return ERR_CANT_OPEN;
 
 	// Check valid file
-	if(!tifiles_file_is_ti(filename))
+	raw = is_a_raw_tib_file(filename);
+	if(!raw && !tifiles_file_is_ti(filename))
 		return ERR_NOT_TI_FILE;
 		
-	if(!tifiles_file_is_os(filename))
+	if(!raw && !tifiles_file_is_os(filename))
 		return ERR_INVALID_UPGRADE;
 
 	// Load file
 	content = tifiles_content_create_flash(CALC_TI89);
-	if(tifiles_file_read_flash(filename, content) != 0)
+	if((raw ? read_raw_tib_file(filename, content) : tifiles_file_read_flash(filename, content)) != 0)
         return ERR_INVALID_UPGRADE;
 	
 	// count headers
