@@ -527,13 +527,8 @@ GLADE_CB void
 on_bookmarks1_activate				   (GtkMenuItem		*menuitem,
 										gpointer		user_data)
 {
-#if GTK_CHECK_VERSION(2,12,0)
 	gchar * url = gtk_widget_get_tooltip_text(GTK_WIDGET(menuitem));
 	go_to_bookmark(url);
-#else
-	GtkTooltipsData* data = gtk_tooltips_data_get(GTK_WIDGET(menuitem));
-	go_to_bookmark(data->tip_text);
-#endif
 }
 
 

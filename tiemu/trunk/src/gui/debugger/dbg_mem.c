@@ -32,12 +32,6 @@
 #include <gtk/gtk.h>
 #include <gdk/gdkkeysyms.h>
 
-// Deprecated in GTK 2.22+, but still used by the prototype of the switch-page signal...
-// Our switch-page callback does not use the GtkNotebookPage argument anyway, so let's just make a dummy definition.
-#if GTK_CHECK_VERSION(2,22,0)
-#define GtkNotebookPage GtkNotebook
-#endif
-
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
@@ -610,7 +604,7 @@ dbgmem_button6_clicked                     (GtkButton       *button,
 
 GLADE_CB void
 on_notebook1_switch_page               (GtkNotebook     *notebook2,
-                                        GtkNotebookPage *page,
+                                        GtkWidget       *page,
                                         guint            page_num,
                                         gpointer         user_data)
 {

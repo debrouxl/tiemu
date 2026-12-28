@@ -164,11 +164,7 @@ void dbgromcall_create_window(GtkBuilder *builder)
 
 	// and set storage
 	gtk_combo_box_set_model(combo, model);
-#if GTK_CHECK_VERSION(2,24,0)
 	gtk_combo_box_set_entry_text_column(combo, COL_FULL);
-#else
-	gtk_combo_box_entry_set_text_column(GTK_COMBO_BOX_ENTRY(combo), COL_FULL);
-#endif
 	/* --- */
 
 	// set auto-completion
