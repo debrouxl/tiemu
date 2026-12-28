@@ -61,7 +61,14 @@ static void init_linux_paths(void)
 	inst_paths.pixmap_dir =
 	    g_strconcat(inst_paths.base_dir, "pixmaps/", NULL);
 	inst_paths.help_dir =
-	    g_strconcat(inst_paths.base_dir, "help/", NULL);
+	    g_strconcat(DOC_DIR, "/help/", NULL);
+	if(!g_file_test(inst_paths.help_dir, G_FILE_TEST_IS_DIR))
+	{
+		// installed with the makefiles provided in the sources
+		g_free(inst_paths.help_dir);
+		inst_paths.help_dir =
+			g_strconcat(inst_paths.base_dir, "help/", NULL);
+	}
 	inst_paths.manpage_dir = 
         g_strconcat(inst_paths.base_dir, "", NULL);
 	inst_paths.skin_dir =

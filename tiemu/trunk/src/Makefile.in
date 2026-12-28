@@ -43,6 +43,9 @@ exec_prefix     = @exec_prefix@
 bindir          = @bindir@
 libdir          = @libdir@
 sysconfdir      = @sysconfdir@
+datarootdir     = @datarootdir@
+PACKAGE_TARNAME = @PACKAGE_TARNAME@
+docdir          = @docdir@
 
 .SUFFIXES: .o .c .cpp .h .m .i .S .rc .res
 .NOTPARALLEL:
@@ -67,6 +70,7 @@ endif
 
 DEFS=@DEFS@ \
 	-DSHARE_DIR=\"${prefix}/share/tiemu\" \
+	-DDOC_DIR=\"$(docdir)\" \
 	-DLOCALEDIR=\"${prefix}/share/locale\"
 #	-DSHARE_DIR=\"$(pkgdatadir)\" \
 #	-DLOCALEDIR=\"$(datadir)/locale\"
