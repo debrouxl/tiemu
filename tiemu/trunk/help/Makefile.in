@@ -230,7 +230,7 @@ target_alias = @target_alias@
 top_build_prefix = @top_build_prefix@
 top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
-helpdir = $(pkgdatadir)/help
+helpdir = $(docdir)/help
 dist_help_DATA = *.html *.png *.jpg
 all: all-am
 
@@ -441,9 +441,9 @@ uninstall-am: uninstall-dist_helpDATA
 
 
 uninstall:
-	rm -f $(pkgdatadir)/help/*.html
-	rm -f $(pkgdatadir)/help/*.png
-	rm -f $(pkgdatadir)/help/*.jpg
+	rm -f $(docdir)/help/*.html
+	rm -f $(docdir)/help/*.png
+	rm -f $(docdir)/help/*.jpg
 
 dos2unix:
 	dos2unix
