@@ -29,16 +29,11 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
-
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
 
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -140,22 +135,21 @@ static GtkListStore *store = NULL;
 */
 GtkWidget* dbgheap_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_heap-2.glade"), "dbgheap_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_heap.ui", "dbgheap_window", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgheap_window");
+	dbox = ui_builder_get_widget(builder, "dbgheap_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	data = glade_xml_get_widget(xml, "treeview1");
+	data = ui_builder_get_widget(builder, "treeview1");
+	g_object_unref(builder);
     store = clist_create(data);
 	clist_populate(store);
 
@@ -176,7 +170,7 @@ GtkWidget* dbgheap_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(dbgw.heap));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.heap) && !options3.heap.closed)
+	if(!gtk_widget_get_visible(dbgw.heap) && !options3.heap.closed)
 		gtk_widget_show(dbgw.heap);
 
 	return dbgw.heap;
@@ -234,16 +228,12 @@ on_heap_button_press_event        (GtkWidget       *widget,
 	}
 	else if(l && event->button == 3)
 	{
-		GdkEventButton *bevent;
         GtkWidget *menu;  
 
         // popup menu
-       	bevent = (GdkEventButton *) (event);
         menu = display_dbgheap_popup_menu();
 
-		gtk_menu_popup(GTK_MENU(menu),
-				   NULL, NULL, NULL, NULL,
-				   bevent->button, bevent->time);
+		gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *)event);
 	    gtk_widget_show(menu);
 
 		g_list_foreach (l, (GFunc)gtk_tree_path_free, NULL);
@@ -262,17 +252,16 @@ on_heap_button_press_event        (GtkWidget       *widget,
 */
 static GtkWidget* display_dbgheap_popup_menu(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *menu;
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("dbg_heap-2.glade"), "dbgheap_popup",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_heap.ui", "dbgheap_popup", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	menu = glade_xml_get_widget(xml, "dbgheap_popup");
+	menu = ui_builder_get_widget(builder, "dbgheap_popup");
+	g_object_unref(builder);
 	return menu;
 }
 

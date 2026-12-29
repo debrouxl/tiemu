@@ -25,7 +25,6 @@ Name: "quicklaunchicon"; Description: "Create a &Quick Launch icon"; GroupDescri
 
 [Files]
 ; Glade files
-Source: "C:\tiemu\skinedit\trunk\glade\*.glade"; DestDir: "{app}\glade"; Flags: ignoreversion;
 
 ; Pixmaps files
 Source: "C:\tiemu\skinedit\trunk\pixmaps\*.xpm"; DestDir: "{app}\pixmaps"; Flags: ignoreversion;

@@ -72,7 +72,8 @@ int tiemu_err(int err_code, const char *err_str)
 	}
 
 	tiemu_warning("%s", s);
-	msg_box1(_("Error"), s);
+	if(gdk_display_get_default() != NULL)	// GTK+ may not be started yet
+		msg_box1(_("Error"), s);
 
 	//free(s); // Why not ?
 	return err_code;

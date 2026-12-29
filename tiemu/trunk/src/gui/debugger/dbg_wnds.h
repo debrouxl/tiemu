@@ -77,8 +77,6 @@ void dbgwnds_unminimize_all(int all);
 void dbgwnds_show_all(int all);
 void dbgwnds_hide_all(int all);
 
-#define glade_get(s)		glade_xml_get_widget(xml, (s))
-
 /* Macros */
 
 #define set_renderer_pad(renderer)	\

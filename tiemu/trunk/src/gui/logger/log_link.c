@@ -24,7 +24,6 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include <stdio.h>
 #include <string.h>
@@ -32,6 +31,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_def.h"
 #include "filesel.h"
 
@@ -50,32 +50,31 @@ static void udpate_widgets(GtkWidget *button, GtkWidget *spin)
 
 gint display_loglink_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *text;
 	gpointer data, data2;
 	int i, j;
 
-	xml = glade_xml_new
-		(tilp_paths_build_glade("log_link-2.glade"), "linklog_dbox", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("log_link.ui", "linklog_dbox", "adjustment1", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	text = glade_xml_get_widget(xml, "textview1");
+	text = ui_builder_get_widget(builder, "textview1");
 	txtbuf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(text));
 
-	data = glade_xml_get_widget(xml, "spinbutton1");
+	data = ui_builder_get_widget(builder, "spinbutton1");
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(data), logger.link_size >> 10);
 
-	data = glade_xml_get_widget(xml, "checkbutton1");
+	data = ui_builder_get_widget(builder, "checkbutton1");
 	gtk_toggle_button_set_active(data, logger.link_mask & 1);
 
-	data = glade_xml_get_widget(xml, "checkbutton2");
+	data = ui_builder_get_widget(builder, "checkbutton2");
 	gtk_toggle_button_set_active(data, logger.link_mask & 2);
 
-	data = glade_xml_get_widget(xml, "button10");
-	data2 = glade_xml_get_widget(xml, "spinbutton1");
+	data = ui_builder_get_widget(builder, "button10");
+	data2 = ui_builder_get_widget(builder, "spinbutton1");
 	udpate_widgets(data, data2);
 
 	if(logger.link_buf)
@@ -153,7 +152,8 @@ gint display_loglink_dbox()
 		g_free(str);
 	}
 
-	dbox = glade_xml_get_widget(xml, "linklog_dbox");
+	dbox = ui_builder_get_widget(builder, "linklog_dbox");
+	g_object_unref(builder);
 	gtk_widget_show(dbox);
 
 	return 0;

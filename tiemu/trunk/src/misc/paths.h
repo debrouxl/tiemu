@@ -63,7 +63,7 @@ typedef struct
   char *pixmap_dir;		// pixmaps
   char *img_dir;		// images
   char *skin_dir;		// skins
-  char *glade_dir;		// GUI files
+  char *builder_dir;		// GUI files
   char *home_dir;		// $HOME
   char *rom_dir;		// PedRom tib location
   char *misc_dir;		// resource files
@@ -82,7 +82,7 @@ extern TiemuInstPaths inst_paths;
 
 int initialize_paths(void);
 
-const char *tilp_paths_build_glade(const char *name);
+const char *tilp_paths_build_builder(const char *name);
 
 #endif
 

@@ -10,7 +10,7 @@ REQUIREMENTS
 
  - A UNIX computer (Intel x86 or PPC) and C compiler (gcc, clang)
  - X11 (X Window System)
- - GTK+ 2.6 or higher from <http://www.gtk.org>
+ - GTK+ 3 (3.22 or later) from <http://www.gtk.org>
  - libticonv, libtifiles2, libticables2 and libticalcs2 libraries from the TiLP II project <http://tilp.info>
 
 
@@ -24,8 +24,7 @@ Untar the tiemu-X.XX.tar.bz2 archive (tar -xvjf), change directory to
 tiemu directory.
 
 Go the tiemu directory and type './configure' in order to be sure
-that all it is OK. If you want to use KDE file dialogs, run 
-'./configure --with-kde' instead. 
+that all it is OK.
 Next, type 'make' to make a binary for your machine.
 
 If do not want to use GDB as debugger, run

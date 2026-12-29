@@ -50,18 +50,15 @@ SRCDIR="$HOME/lpg"
 # * zlib development files (zlib1g-dev, zlib-devel)
 # * libusb development files (libusb-dev, libusb-devel)
 #   (libusb 0.1.x preferred, but libticables now has a libusb 1.0 backend activated with "--enable-libusb10", see below)
-# * GTK+ 2.x and Glade development files (libgtk2.0-dev + libglade2-dev, gtk2-devel + libglade2-devel)
+# * GTK+ 3.22 development files (libgtk-3-dev, gtk3-devel)
 # * SDL 1.2 development files (libsdl1.2-dev, SDL-devel)
 # * libncurses 5 development files (libncurses5-dev, ncurses-devel)
 # * GNU gettext
 # * GNU bison, flex
 # * GNU groff, texinfo
 # * XDG utils
-# * Qt 3 development headers.
 #
 # Optional dependencies:
-# * KDE 3.x development files (kdelibs4-dev, kdelibs3-devel), if you want to compile TIEmu with support for the KDE file dialog.
-#   (this implies a slew of development files, among which the Qt development files, and is therefore disabled by default)
 # * DBus-Glib development files (libdbus-glib-1-dev, dbus-devel + dbus-glib-devel), if you want to compile TIEmu with D-Bus support.
 
 
@@ -119,8 +116,7 @@ handle_one_module tilp/libticables --enable-logging || exit 1
 echo "=== libticalcs ==="
 handle_one_module tilp/libticalcs || exit 1
 
-# Useful configure options include --disable-gdb, --with-dbus and --with-kde.
-# Use --with-kde if you want to use the native KDE file dialogs (it defaults to disabled because it requires a slew of development package dependencies).
+# Useful configure options include --disable-gdb and --with-dbus.
 echo "=== tiemu ==="
 handle_one_module tiemu/tiemu --with-dbus || exit 1
 

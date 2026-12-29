@@ -452,6 +452,10 @@ SOURCE=..\..\src\gui\support.c
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\src\gui\ui_builder.c
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\src\gui\wizard.c
 # End Source File
 # End Group

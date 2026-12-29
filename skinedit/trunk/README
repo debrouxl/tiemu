@@ -26,6 +26,12 @@ For documentation about the skin internals and key mapping,
 see the doc directory.
 
 
+REQUIREMENTS (Linux)
+--------------------
+
+ - GTK+ 3 (3.22 or later) from <http://www.gtk.org>
+
+
 REQUIREMENTS (Win32)
 --------------------
 

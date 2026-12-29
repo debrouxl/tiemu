@@ -30,11 +30,11 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <string.h>
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "romcalls.h"
@@ -144,7 +144,7 @@ static void clist_populate(GtkListStore *store)
 
 static GtkListStore *store = NULL;
 
-void dbgromcall_create_window(GladeXML *xml)
+void dbgromcall_create_window(GtkBuilder *builder)
 {
 	GtkTreeModel *model;
 	GtkComboBox *combo;
@@ -152,9 +152,9 @@ void dbgromcall_create_window(GladeXML *xml)
 	GtkEntryCompletion* completion;
 	gpointer data;
 
-	pbar = data = glade_xml_get_widget(xml, "progressbar1");
-	combo = data = glade_xml_get_widget(xml, "comboboxentry1");
-	entry = GTK_ENTRY(GTK_BIN(combo)->child);
+	pbar = data = ui_builder_get_widget(builder, "progressbar1");
+	combo = data = ui_builder_get_widget(builder, "comboboxentry1");
+	entry = GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combo)));
 
 	// create storage
 	store = gtk_list_store_new(CLIST_NCOLS,
@@ -164,11 +164,7 @@ void dbgromcall_create_window(GladeXML *xml)
 
 	// and set storage
 	gtk_combo_box_set_model(combo, model);
-#if GTK_CHECK_VERSION(2,24,0)
 	gtk_combo_box_set_entry_text_column(combo, COL_FULL);
-#else
-	gtk_combo_box_entry_set_text_column(GTK_COMBO_BOX_ENTRY(combo), COL_FULL);
-#endif
 	/* --- */
 
 	// set auto-completion
@@ -216,7 +212,7 @@ static void goto_romcall(const char *str)
 
 GLADE_CB void on_combo_entry1_changed (GtkComboBox *combobox, gpointer user_data)
 {
-	GtkEntry *entry = GTK_ENTRY(GTK_BIN(combobox)->child);
+	GtkEntry *entry = GTK_ENTRY(gtk_bin_get_child(GTK_BIN(combobox)));
 
 	gchar *str = gtk_editable_get_chars(GTK_EDITABLE(entry), 0, -1);
 	goto_romcall(str);

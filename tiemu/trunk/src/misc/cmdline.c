@@ -32,6 +32,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <gtk/gtk.h>
 
 #include "intl.h"
 #include "struct.h"
@@ -221,6 +222,8 @@ int scan_cmdline(int argc, char **argv)
 		int err = ti68k_convert_rom_to_image(rom, inst_paths.img_dir, &dstname);
 		if(err) 
 		{
+			if(!import)
+				gtk_init_check(NULL, NULL);	// for the message box
 			tiemu_err(err, NULL);
 			exit(-1);
 		}
@@ -241,6 +244,8 @@ int scan_cmdline(int argc, char **argv)
 		int err = ti68k_convert_tib_to_image(tib, inst_paths.img_dir, &dstname, -1);
 		if(err) 
 		{
+			if(!import)
+				gtk_init_check(NULL, NULL);	// for the message box
 			tiemu_err(err, NULL);
 			exit(-1);
 		}

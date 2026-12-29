@@ -26,5 +26,5 @@
 
 #include <gtk/gtk.h>
 
-void dbgromcall_create_window(GladeXML *xml);
+void dbgromcall_create_window(GtkBuilder *builder);
 void dbgromcall_refresh_window(void);

@@ -33,17 +33,12 @@
 #include <string.h>
 #include <ctype.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
-
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
 
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -69,7 +64,7 @@ typedef struct
 } WidgetRegs;
 
 static WidgetRegs	wregs = { 0 };
-static GdkColor red, black;
+static GdkRGBA red;
 
 static int validate_value(const char *str, int ndigits)
 {
@@ -90,12 +85,13 @@ static int validate_value(const char *str, int ndigits)
 GLADE_CB void
 on_dbgregs_checkbutton_toggled         (GtkToggleButton *togglebutton,
                                         gpointer         user_data);
+GLADE_CB void
+on_dbgregs_spinbutton_value_changed    (GtkSpinButton   *spinbutton,
+                                        gpointer         user_data);
 
 static void change_widget_color(GtkWidget *widget, int changed)
 {
-#if 1
-	gtk_widget_modify_text(widget, GTK_STATE_NORMAL, changed ? &red : &black);
-#endif
+	gtk_widget_override_color(widget, GTK_STATE_FLAG_NORMAL, changed ? &red : NULL);
 }
 
 static void labels_refresh(void)
@@ -153,35 +149,37 @@ static void labels_refresh(void)
 	// refresh SR
 	ti68k_register_get_sr(&data);
 
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.i), on_dbgregs_spinbutton_value_changed, NULL);
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(wregs.i), (data >> 8) & 7);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.i), on_dbgregs_spinbutton_value_changed, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.t), data & (1 << FLAG_T));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.t), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.s), data & (1 << FLAG_S));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.s), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.x), data & (1 << FLAG_X));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.x), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.n), data & (1 << FLAG_N));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.n), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.z), data & (1 << FLAG_Z));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.z), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.v), data & (1 << FLAG_V));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.v), on_dbgregs_checkbutton_toggled, NULL);
 
-	g_signal_handlers_block_by_func(GTK_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_block_by_func(G_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wregs.c), data & (1 << FLAG_C));
-	g_signal_handlers_unblock_by_func(GTK_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
+	g_signal_handlers_unblock_by_func(G_OBJECT(wregs.c), on_dbgregs_checkbutton_toggled, NULL);
 }
 
 /*
@@ -189,78 +187,79 @@ static void labels_refresh(void)
 */
 GtkWidget* dbgregs_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_regs-2.glade"), "dbgregs2_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_regs.ui", "dbgregs2_window", "adjustment1", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgregs2_window");
+	dbox = ui_builder_get_widget(builder, "dbgregs2_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	wregs.d[0] = glade_xml_get_widget(xml, "entry10");
-	wregs.d[1] = glade_xml_get_widget(xml, "entry11");
-	wregs.d[2] = glade_xml_get_widget(xml, "entry12");
-	wregs.d[3] = glade_xml_get_widget(xml, "entry13");
-	wregs.d[4] = glade_xml_get_widget(xml, "entry14");
-	wregs.d[5] = glade_xml_get_widget(xml, "entry15");
-	wregs.d[6] = glade_xml_get_widget(xml, "entry16");
-	wregs.d[7] = glade_xml_get_widget(xml, "entry17");
+	wregs.d[0] = ui_builder_get_widget(builder, "entry10");
+	wregs.d[1] = ui_builder_get_widget(builder, "entry11");
+	wregs.d[2] = ui_builder_get_widget(builder, "entry12");
+	wregs.d[3] = ui_builder_get_widget(builder, "entry13");
+	wregs.d[4] = ui_builder_get_widget(builder, "entry14");
+	wregs.d[5] = ui_builder_get_widget(builder, "entry15");
+	wregs.d[6] = ui_builder_get_widget(builder, "entry16");
+	wregs.d[7] = ui_builder_get_widget(builder, "entry17");
 
-	wregs.a[0] = glade_xml_get_widget(xml, "entry20");
-	wregs.a[1] = glade_xml_get_widget(xml, "entry21");
-	wregs.a[2] = glade_xml_get_widget(xml, "entry22");
-	wregs.a[3] = glade_xml_get_widget(xml, "entry23");
-	wregs.a[4] = glade_xml_get_widget(xml, "entry24");
-	wregs.a[5] = glade_xml_get_widget(xml, "entry25");
-	wregs.a[6] = glade_xml_get_widget(xml, "entry26");
-	wregs.a[7] = glade_xml_get_widget(xml, "entry27");
+	wregs.a[0] = ui_builder_get_widget(builder, "entry20");
+	wregs.a[1] = ui_builder_get_widget(builder, "entry21");
+	wregs.a[2] = ui_builder_get_widget(builder, "entry22");
+	wregs.a[3] = ui_builder_get_widget(builder, "entry23");
+	wregs.a[4] = ui_builder_get_widget(builder, "entry24");
+	wregs.a[5] = ui_builder_get_widget(builder, "entry25");
+	wregs.a[6] = ui_builder_get_widget(builder, "entry26");
+	wregs.a[7] = ui_builder_get_widget(builder, "entry27");
 
-	wregs.usp = glade_xml_get_widget(xml, "entry31");
-	wregs.ssp = glade_xml_get_widget(xml, "entry32");
-	wregs.pc = glade_xml_get_widget(xml, "entry33");
-	wregs.sr = glade_xml_get_widget(xml, "entry34");
+	wregs.usp = ui_builder_get_widget(builder, "entry31");
+	wregs.ssp = ui_builder_get_widget(builder, "entry32");
+	wregs.pc = ui_builder_get_widget(builder, "entry33");
+	wregs.sr = ui_builder_get_widget(builder, "entry34");
 
-	wregs.t = glade_xml_get_widget(xml, "checkbutton41");
-	wregs.s = glade_xml_get_widget(xml, "checkbutton42");
-	wregs.i = glade_xml_get_widget(xml, "spinbutton44");
-	wregs.x = glade_xml_get_widget(xml, "checkbutton51");
-	wregs.n = glade_xml_get_widget(xml, "checkbutton52");
-	wregs.z = glade_xml_get_widget(xml, "checkbutton53");
-	wregs.v = glade_xml_get_widget(xml, "checkbutton54");
-	wregs.c = glade_xml_get_widget(xml, "checkbutton55");
+	wregs.t = ui_builder_get_widget(builder, "checkbutton41");
+	wregs.s = ui_builder_get_widget(builder, "checkbutton42");
+	wregs.i = ui_builder_get_widget(builder, "spinbutton44");
+	wregs.x = ui_builder_get_widget(builder, "checkbutton51");
+	wregs.n = ui_builder_get_widget(builder, "checkbutton52");
+	wregs.z = ui_builder_get_widget(builder, "checkbutton53");
+	wregs.v = ui_builder_get_widget(builder, "checkbutton54");
+	wregs.c = ui_builder_get_widget(builder, "checkbutton55");
+	g_object_unref(builder);
 
 	// Change for a fixed size font
 	if(!options3.dbg_font_type && options3.dbg_font_name)
 	{
 		PangoContext *context;
 		PangoFontDescription *desc;
-		const gchar *family;
 		int size;
 		int i;
 		
 		context = gtk_widget_get_pango_context(wregs.pc);
-		desc = pango_context_get_font_description(context);
-		family = pango_font_description_get_family(desc);
+		desc = pango_font_description_copy(pango_context_get_font_description(context));
 		size = pango_font_description_get_size(desc);
 
 		pango_font_description_set_family(desc, "Courier");
-		pango_font_description_set_size(desc, (int)(size*0.8));
+		if(pango_font_description_get_size_is_absolute(desc))
+			pango_font_description_set_absolute_size(desc, size*0.8);
+		else
+			pango_font_description_set_size(desc, (int)(size*0.8));
 
-		gtk_widget_modify_font(wregs.pc, desc);
-		gtk_widget_modify_font(wregs.sr, desc);
-		gtk_widget_modify_font(wregs.usp, desc);
-		gtk_widget_modify_font(wregs.ssp, desc);
+		gtk_widget_override_font(wregs.pc, desc);
+		gtk_widget_override_font(wregs.sr, desc);
+		gtk_widget_override_font(wregs.usp, desc);
+		gtk_widget_override_font(wregs.ssp, desc);
 		for(i = 0; i < 8; i++)
 		{
-			gtk_widget_modify_font(wregs.d[i], desc);
-			gtk_widget_modify_font(wregs.a[i], desc);
+			gtk_widget_override_font(wregs.d[i], desc);
+			gtk_widget_override_font(wregs.a[i], desc);
 		}
+		pango_font_description_free(desc);
 	}
 	else
 	{
@@ -269,28 +268,19 @@ GtkWidget* dbgregs_create_window(void)
 
 		desc = pango_font_description_from_string(options3.dbg_font_name);
 
-		gtk_widget_modify_font(wregs.pc, desc);
-		gtk_widget_modify_font(wregs.sr, desc);
-		gtk_widget_modify_font(wregs.usp, desc);
-		gtk_widget_modify_font(wregs.ssp, desc);
+		gtk_widget_override_font(wregs.pc, desc);
+		gtk_widget_override_font(wregs.sr, desc);
+		gtk_widget_override_font(wregs.usp, desc);
+		gtk_widget_override_font(wregs.ssp, desc);
 		for(i = 0; i < 8; i++)
 		{
-			gtk_widget_modify_font(wregs.d[i], desc);
-			gtk_widget_modify_font(wregs.a[i], desc);
+			gtk_widget_override_font(wregs.d[i], desc);
+			gtk_widget_override_font(wregs.a[i], desc);
 		}
 	}
 
-	// Allocate colors
-	{
-		gboolean success;
-
-		gdk_color_parse("Black", &black);
-		gdk_colormap_alloc_colors(gdk_colormap_get_system(), &black, 1,
-				  FALSE, FALSE, &success);
-		gdk_color_parse("Red", &red);
-		gdk_colormap_alloc_colors(gdk_colormap_get_system(), &red, 1,
-				  FALSE, FALSE, &success);
-	}
+	// Set color of the changed values
+	gdk_rgba_parse(&red, "Red");
 
 	return dbox;
 }
@@ -307,7 +297,7 @@ GtkWidget* dbgregs_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(dbgw.regs));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.regs) && !options3.regs.closed)
+	if(!gtk_widget_get_visible(dbgw.regs) && !options3.regs.closed)
 		gtk_widget_show(dbgw.regs);
 
 	return dbgw.regs;
@@ -335,7 +325,7 @@ on_dbgregs_key_press_event             (GtkWidget       *widget,
 	uint32_t value;
 	int n = label[1] - '0';
 
-	if(event->keyval != GDK_Return && event->keyval != GDK_KP_Enter)
+	if(event->keyval != GDK_KEY_Return && event->keyval != GDK_KEY_KP_Enter)
 		return FALSE;
 
 	if(label[0] == 'A')
@@ -458,14 +448,14 @@ on_dbgregs_checkbutton_toggled         (GtkToggleButton *togglebutton,
 
 
 GLADE_CB void
-on_dbgregs_spinbutton_changed          (GtkEditable     *editable,
+on_dbgregs_spinbutton_value_changed    (GtkSpinButton   *spinbutton,
                                         gpointer         user_data)
 {
 	int i;
 	uint32_t data;
 	gchar *str;
 
-	i = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(editable));
+	i = gtk_spin_button_get_value_as_int(spinbutton);
 
 	ti68k_register_get_sr(&data);
 	data &= ~0x700;
@@ -493,7 +483,6 @@ on_dbgregs_button_press_event          (GtkWidget       *widget,
 	}
 	else if (event->button == 3)
     {
-        GdkEventButton *bevent;
         GtkWidget *menu;  
 		const gchar *label = gtk_label_get_text(GTK_LABEL(widget));
 		const gchar *text;
@@ -515,12 +504,9 @@ on_dbgregs_button_press_event          (GtkWidget       *widget,
         sscanf(text, "%x", &value);
 
         // popup menu
-       	bevent = (GdkEventButton *) (event);
         menu = display_dbgregs_popup_menu();
 
-		gtk_menu_popup(GTK_MENU(menu),
-				   NULL, NULL, NULL, NULL,
-				   bevent->button, bevent->time);
+		gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *)event);
 	    gtk_widget_show(menu);
 
 		return TRUE;
@@ -536,17 +522,16 @@ on_dbgregs_button_press_event          (GtkWidget       *widget,
 */
 static GtkWidget* display_dbgregs_popup_menu(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *menu;
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("dbg_regs-2.glade"), "dbgregs_popup",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_regs.ui", "dbgregs_popup", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	menu = glade_xml_get_widget(xml, "dbgregs_popup");
+	menu = ui_builder_get_widget(builder, "dbgregs_popup");
+	g_object_unref(builder);
 	return menu;
 }
 

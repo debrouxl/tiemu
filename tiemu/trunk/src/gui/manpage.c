@@ -24,7 +24,6 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include <stdio.h>
 #include <string.h>
@@ -36,10 +35,11 @@
 #include "manpage.h"
 #include "paths.h"
 #include "engine.h"
+#include "ui_builder.h"
 
 gint display_manpage_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkTextBuffer *txtbuf;
 	GtkWidget *text;
@@ -65,24 +65,24 @@ gint display_manpage_dbox()
 		}
 	}
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("manpage-2.glade"), "manpage_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("manpage.ui", "manpage_dbox", "textbuffer1", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "manpage_dbox");
-	text = glade_xml_get_widget(xml, "textview1");
+	dbox = ui_builder_get_widget(builder, "manpage_dbox");
+	text = ui_builder_get_widget(builder, "textview1");
+	g_object_unref(builder);
 
 	// Change font
 	font_desc = pango_font_description_from_string ("Courier");
-	gtk_widget_modify_font (text, font_desc);
+	gtk_widget_override_font (text, font_desc);
 	pango_font_description_free (font_desc);
 
-	// Set text
+	// Set text, or keep the "Cannot find..." one
 	txtbuf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(text));
-	gtk_text_buffer_set_text(txtbuf, buffer, len);
+	if(len > 0)
+		gtk_text_buffer_set_text(txtbuf, buffer, len);
 
 	while (gtk_events_pending())
 		gtk_main_iteration();

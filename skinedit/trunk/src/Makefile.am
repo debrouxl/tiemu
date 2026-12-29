@@ -9,7 +9,7 @@ bin_PROGRAMS = tiemu-skinedit
 # build instructions
 tiemu_skinedit_CPPFLAGS = \
 	-DPACKAGE_DATA_DIR=\""$(datadir)"\" \
-	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
+	-DPACKAGE_LOCALE_DIR=\""$(localedir)"\" \
 	 @GLIB_CFLAGS@ @GTK_CFLAGS@
 
 tiemu_skinedit_LDADD = \

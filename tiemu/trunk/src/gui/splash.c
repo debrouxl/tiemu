@@ -24,7 +24,6 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -43,7 +42,7 @@ static TilpSplashScreen splashscreen = { 0 };
 GtkWidget *splash_screen_start(void)
 {
 	GtkWidget *image, *vbox;
-	GdkColor color;
+	GdkRGBA white, black;
 	GdkPixbuf *pixbuf;
 
 	if(splashscreen.valid)
@@ -59,13 +58,14 @@ GtkWidget *splash_screen_start(void)
 	gtk_window_set_resizable(GTK_WINDOW(splashscreen.window), FALSE);
 	gtk_window_set_default_size(GTK_WINDOW(splashscreen.window), 150, 150);
 
-	color.red = 65535;
-	color.blue = 65535;
-	color.green = 65535;
-	gtk_widget_modify_bg(splashscreen.window, GTK_STATE_NORMAL,
-			     &color);
+	gdk_rgba_parse(&white, "White");
+	gdk_rgba_parse(&black, "Black");
+	gtk_widget_override_background_color(splashscreen.window,
+			     GTK_STATE_FLAG_NORMAL, &white);
+	gtk_widget_override_color(splashscreen.window,
+			     GTK_STATE_FLAG_NORMAL, &black);
 
-	vbox = gtk_vbox_new(FALSE, 0);
+	vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
 	gtk_container_add(GTK_CONTAINER(splashscreen.window), vbox);
 	gtk_widget_show(vbox);
 

@@ -94,41 +94,36 @@ on_main_window_delete_destroy_event    (GtkWidget       *widget,
                                         gpointer         user_data);
 
 void
-on_tb_properties_clicked               (GtkButton       *button,
+on_tb_properties_clicked               (GtkToolButton   *button,
                                         gpointer         user_data);
 
 void
-on_tb_lcd_pos_clicked                  (GtkButton       *button,
+on_tb_lcd_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data);
 
 void
-on_tb_key_pos_clicked                  (GtkButton       *button,
-                                        gpointer         user_data);
-
-gboolean
-on_filesel_delete_destroy_event        (GtkWidget       *widget,
-                                        GdkEvent        *event,
+on_tb_key_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data);
 
 void
-on_filesel_new_ok_clicked              (GtkButton       *button,
+on_filesel_new_response                (GtkDialog       *dialog,
+                                        gint             response,
                                         gpointer         user_data);
 
 void
-on_filesel_open_ok_clicked             (GtkButton       *button,
+on_filesel_open_response               (GtkDialog       *dialog,
+                                        gint             response,
                                         gpointer         user_data);
 
 void
-on_filesel_save_as_ok_clicked          (GtkButton       *button,
+on_filesel_save_as_response            (GtkDialog       *dialog,
+                                        gint             response,
                                         gpointer         user_data);
 
 void
-on_filesel_vti_export_ok_clicked       (GtkButton       *button,
-					gpointer         version);
-
-void
-on_filesel_cancel_clicked              (GtkButton       *button,
-                                        gpointer         user_data);
+on_filesel_vti_export_response         (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         version);
 
 
 #endif /* !__MAIN_CB_H__ */
@@ -139,8 +134,8 @@ on_drawingarea1_configure_event        (GtkWidget       *widget,
                                         gpointer         user_data);
 
 gboolean
-on_drawingarea1_expose_event           (GtkWidget       *widget,
-                                        GdkEventExpose  *event,
+on_drawingarea1_draw                   (GtkWidget       *widget,
+                                        cairo_t         *cr,
                                         gpointer         user_data);
 
 void

@@ -56,61 +56,37 @@ GtkWidget *lcd_custom_black;
  */
 
 
-gboolean
-on_lcd_color_select_delete_destroy_event       (GtkWidget       *widget,
-                                        GdkEvent        *event,
-                                        gpointer         user_data)
-{
-  gtk_widget_destroy(widget);
-
-  return FALSE;
-}
-
-
 void
-on_lcd_color_ok_clicked                (GtkButton       *button,
+on_lcd_color_response                  (GtkDialog       *dialog,
+                                        gint             response,
                                         gpointer         user_data)
 {
-  GtkWidget *colorsel;
-  GtkColorSelectionDialog *csd;
-  GtkColorSelection *cs;
-  
-  gdouble gcolor[4];
-  unsigned char r, g, b;
-  
-  colorsel = lookup_widget(GTK_WIDGET(button), "lcd_color_select");
-  
-  csd = GTK_COLOR_SELECTION_DIALOG(colorsel);
-  cs = GTK_COLOR_SELECTION(csd->colorsel);
-  gtk_color_selection_get_color(cs, gcolor);
-  
-  r = (unsigned char)(gcolor[0] * 0xff);
-  g = (unsigned char)(gcolor[1] * 0xff);
-  b = (unsigned char)(gcolor[2] * 0xff);
-  
+  GdkRGBA rgba;
+  uint32_t color;
+
+  gtk_color_chooser_get_rgba(GTK_COLOR_CHOOSER(dialog), &rgba);
+  gtk_widget_destroy(GTK_WIDGET(dialog));
+
+  if (response != GTK_RESPONSE_OK)
+    return;
+
+  color = ((uint32_t)(rgba.red * 255 + 0.5) << 16)
+	  | ((uint32_t)(rgba.green * 255 + 0.5) << 8)
+	  | (uint32_t)(rgba.blue * 255 + 0.5);
+
   switch(GPOINTER_TO_UINT(user_data))
     {
     case ACTION_LCD_WHITE:
-      skin_infos.lcd_white = (r << 16) | (g << 8) | b; 
+      skin_infos.lcd_white = color;
       set_lcd_color(lcd_custom_white, skin_infos.lcd_white); 
       break;
     case ACTION_LCD_BLACK:
-      skin_infos.lcd_black = (r << 16) | (g << 8) | b;
+      skin_infos.lcd_black = color;
       set_lcd_color(lcd_custom_black, skin_infos.lcd_black); 
       break;
     default:
       return;
     }
-  
-  gtk_widget_destroy(colorsel);
-}
-
-
-void
-on_lcd_color_cancel_clicked            (GtkButton       *button,
-                                        gpointer         user_data)
-{
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "lcd_color_select"));
 }
 
 /*
@@ -133,6 +109,22 @@ on_prop_dialog_delete_destroy_event            (GtkWidget       *widget,
 
 
 gboolean
+on_lcd_color_draw                      (GtkWidget       *widget,
+                                        cairo_t         *cr,
+                                        gpointer         user_data)
+{
+  guint color = GPOINTER_TO_UINT(g_object_get_data(G_OBJECT(widget), "lcd_color"));
+
+  cairo_set_source_rgb(cr, ((color >> 16) & 0xff) / 255.0,
+		       ((color >> 8) & 0xff) / 255.0,
+		       (color & 0xff) / 255.0);
+  cairo_paint(cr);
+
+  return TRUE;
+}
+
+
+gboolean
 on_lcd_custom_white_button_press_event (GtkWidget       *widget,
                                         GdkEventButton  *event,
                                         gpointer         user_data)
@@ -141,11 +133,9 @@ on_lcd_custom_white_button_press_event (GtkWidget       *widget,
 
   gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(lookup_widget(widget, "lcd_custom")), TRUE);
 
-  colorsel = create_lcd_color_select(GUINT_TO_POINTER(ACTION_LCD_WHITE));
-
-  gtk_window_set_title(GTK_WINDOW(colorsel), _("Select custom WHITE color"));
-
-  //  gtk_color_selection_set_opacity(GTK_COLOR_SELECTION(GTK_COLOR_SELECTION_DIALOG(colorsel)->colorsel), FALSE);
+  colorsel = create_lcd_color_select(_("Select custom WHITE color"), skin_infos.lcd_white,
+				     GUINT_TO_POINTER(ACTION_LCD_WHITE));
+  gtk_window_set_transient_for(GTK_WINDOW(colorsel), GTK_WINDOW(gtk_widget_get_toplevel(widget)));
 
   gtk_widget_show(colorsel);
 
@@ -162,11 +152,9 @@ on_lcd_custom_black_button_press_event (GtkWidget       *widget,
 
   gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(lookup_widget(widget, "lcd_custom")), TRUE);
 
-  colorsel = create_lcd_color_select(GUINT_TO_POINTER(ACTION_LCD_BLACK));
-
-  gtk_window_set_title(GTK_WINDOW(colorsel), _("Select custom BLACK color"));
-  
-  //gtk_color_selection_set_opacity(GTK_COLOR_SELECTION(GTK_COLOR_SELECTION_DIALOG(colorsel)->colorsel), FALSE);
+  colorsel = create_lcd_color_select(_("Select custom BLACK color"), skin_infos.lcd_black,
+				     GUINT_TO_POINTER(ACTION_LCD_BLACK));
+  gtk_window_set_transient_for(GTK_WINDOW(colorsel), GTK_WINDOW(gtk_widget_get_toplevel(widget)));
 
   gtk_widget_show(colorsel);
 

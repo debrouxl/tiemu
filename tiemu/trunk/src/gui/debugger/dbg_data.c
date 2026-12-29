@@ -30,15 +30,15 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "intl.h"
 #include "paths.h"
 #include "ti68k_int.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "dbg_bkpts.h"
 
-static GladeXML *xml;
+static GtkBuilder *builder;
 
 gint dbgdata_display_dbox(gint *mode, gint *type, uint32_t *start, uint32_t *stop)
 {
@@ -49,18 +49,16 @@ gint dbgdata_display_dbox(gint *mode, gint *type, uint32_t *start, uint32_t *sto
 	G_CONST_RETURN gchar *sc_start, *sc_stop;
 	gchar *s_start, *s_stop;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_data-2.glade"), "dbgdata_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_data.ui", "dbgdata_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgdata_dbox");
+	dbox = ui_builder_get_widget(builder, "dbgdata_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 
-	data = glade_xml_get_widget(xml, "radiobutton20");
+	data = ui_builder_get_widget(builder, "radiobutton20");
 	g_signal_emit_by_name(G_OBJECT(data), "toggled");
 
 	// set type
@@ -70,24 +68,24 @@ gint dbgdata_display_dbox(gint *mode, gint *type, uint32_t *start, uint32_t *sto
 	}
 	else 
 	{
-		data = glade_xml_get_widget(xml, "radiobutton10");
+		data = ui_builder_get_widget(builder, "radiobutton10");
 		if(*mode & BK_READ)
 			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 
-		data = glade_xml_get_widget(xml, "radiobutton11");
+		data = ui_builder_get_widget(builder, "radiobutton11");
 		if(*mode & BK_WRITE)
 			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 
-		data = glade_xml_get_widget(xml, "radiobutton12");
+		data = ui_builder_get_widget(builder, "radiobutton12");
 		if((*mode & BK_READ) && (*mode & BK_WRITE))
 			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 
 		if(*type == BK_TYPE_ACCESS)
 		{
-			data = glade_xml_get_widget(xml, "radiobutton20");
+			data = ui_builder_get_widget(builder, "radiobutton20");
 			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 
-			data = glade_xml_get_widget(xml, "comboboxentry1");
+			data = ui_builder_get_widget(builder, "comboboxentry1");
 			if(*mode & BK_BYTE)
 				gtk_combo_box_set_active(GTK_COMBO_BOX(data), 0);
 			else if(*mode & BK_WORD)
@@ -95,22 +93,22 @@ gint dbgdata_display_dbox(gint *mode, gint *type, uint32_t *start, uint32_t *sto
 			else if(*mode & BK_LONG)
 				gtk_combo_box_set_active(GTK_COMBO_BOX(data), 2);
 
-			data = glade_xml_get_widget(xml, "entry3");
+			data = ui_builder_get_widget(builder, "entry3");
 			s_start = g_strdup_printf("0x%06x", *start);
 			gtk_entry_set_text(GTK_ENTRY(data), s_start);
 			g_free(s_start);
 		}
 		else if(*type == BK_TYPE_RANGE)
 		{
-			data = glade_xml_get_widget(xml, "radiobutton21");
+			data = ui_builder_get_widget(builder, "radiobutton21");
 			gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), TRUE);
 
-			data = glade_xml_get_widget(xml, "entry1");
+			data = ui_builder_get_widget(builder, "entry1");
 			s_start = g_strdup_printf("0x%06x", *start);
 			gtk_entry_set_text(GTK_ENTRY(data), s_start);
 			g_free(s_start);
 
-			data = glade_xml_get_widget(xml, "entry2");
+			data = ui_builder_get_widget(builder, "entry2");
 			s_stop = g_strdup_printf("0x%06x", *stop);
 			gtk_entry_set_text(GTK_ENTRY(data), s_stop);
 			g_free(s_stop);
@@ -124,27 +122,27 @@ loop:
 		sc_start = sc_stop = "";
 
 		// Retrieve settings from fields
-		data = glade_xml_get_widget(xml, "radiobutton10");
+		data = ui_builder_get_widget(builder, "radiobutton10");
 		if(gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data)))
 			*mode = BK_READ;
-		data = glade_xml_get_widget(xml, "radiobutton11");
+		data = ui_builder_get_widget(builder, "radiobutton11");
 		if(gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data)))
 			*mode = BK_WRITE;
-		data = glade_xml_get_widget(xml, "radiobutton12");
+		data = ui_builder_get_widget(builder, "radiobutton12");
 		if(gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data)))
 			*mode = BK_READ | BK_WRITE;
 
-		data = glade_xml_get_widget(xml, "radiobutton20");
+		data = ui_builder_get_widget(builder, "radiobutton20");
 		if(gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data)))
 			*type = BK_TYPE_ACCESS;
 
-		data = glade_xml_get_widget(xml, "radiobutton21");
+		data = ui_builder_get_widget(builder, "radiobutton21");
 		if(gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data)))
 			*type = BK_TYPE_RANGE;
 	
 		if(*type == BK_TYPE_ACCESS)
 		{
-			data = glade_xml_get_widget(xml, "comboboxentry1");
+			data = ui_builder_get_widget(builder, "comboboxentry1");
 			switch(gtk_combo_box_get_active(GTK_COMBO_BOX(data)))
 			{
 			case 0: *mode |= BK_BYTE; break;
@@ -152,15 +150,15 @@ loop:
 			case 2: *mode |= BK_LONG; break;
 			}
 
-			data = glade_xml_get_widget(xml, "entry3");
+			data = ui_builder_get_widget(builder, "entry3");
 			sc_start = sc_stop = gtk_entry_get_text(GTK_ENTRY(data));
 		} 
 		else if(*type == BK_TYPE_RANGE)
 		{
-			data = glade_xml_get_widget(xml, "entry1");
+			data = ui_builder_get_widget(builder, "entry1");
 			sc_start = gtk_entry_get_text(GTK_ENTRY(data));
 
-			data = glade_xml_get_widget(xml, "entry2");
+			data = ui_builder_get_widget(builder, "entry2");
 			sc_stop = gtk_entry_get_text(GTK_ENTRY(data));			
 		}
 
@@ -176,9 +174,11 @@ loop:
 		if((*start > *stop) && (*type == 2))
 			goto loop;
 
+		g_object_unref(builder);
 		gtk_widget_destroy(dbox);
 		return 0;
 	default:
+		g_object_unref(builder);
 		gtk_widget_destroy(dbox);
 		return -1;
 	}	
@@ -193,14 +193,14 @@ on_radiobutton20_toggled               (GtkToggleButton *togglebutton,
 {
 	GtkWidget *data;
 
-	data = glade_xml_get_widget(xml, "optionmenu1");
+	data = ui_builder_get_widget(builder, "optionmenu1");
 	gtk_widget_set_sensitive(data, TRUE);
-	data = glade_xml_get_widget(xml, "entry3");
+	data = ui_builder_get_widget(builder, "entry3");
 	gtk_widget_set_sensitive(data, TRUE);
 
-	data = glade_xml_get_widget(xml, "entry1");
+	data = ui_builder_get_widget(builder, "entry1");
 	gtk_widget_set_sensitive(data, FALSE);
-	data = glade_xml_get_widget(xml, "entry2");
+	data = ui_builder_get_widget(builder, "entry2");
 	gtk_widget_set_sensitive(data, FALSE);
 }
 
@@ -210,14 +210,14 @@ on_radiobutton21_toggled               (GtkToggleButton *togglebutton,
 {
 	GtkWidget *data;
 
-	data = glade_xml_get_widget(xml, "optionmenu1");
+	data = ui_builder_get_widget(builder, "optionmenu1");
 	gtk_widget_set_sensitive(data, FALSE);
-	data = glade_xml_get_widget(xml, "entry3");
+	data = ui_builder_get_widget(builder, "entry3");
 	gtk_widget_set_sensitive(data, FALSE);
 
-	data = glade_xml_get_widget(xml, "entry1");
+	data = ui_builder_get_widget(builder, "entry1");
 	gtk_widget_set_sensitive(data, TRUE);
-	data = glade_xml_get_widget(xml, "entry2");
+	data = ui_builder_get_widget(builder, "entry2");
 	gtk_widget_set_sensitive(data, TRUE);
 }
 

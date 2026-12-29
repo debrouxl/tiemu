@@ -30,7 +30,6 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
 
 #include "intl.h"
@@ -140,23 +139,11 @@ static void
 do_popup_menu (GtkWidget *my_widget, GdkEventButton *event)
 {
 	GtkWidget *menu;
-	int event_button, event_time;
 
 	menu = display_popup_menu();
 
-	if (event)
-    {
-      event_button = event->button;
-      event_time = event->time;
-    }
-	else
-    {
-      event_button = 0;
-      event_time = gtk_get_current_event_time ();
-    }
-
-	gtk_menu_popup (GTK_MENU (menu), NULL, NULL, NULL, NULL, 
-                  event_button, event_time);
+	// no event: use the current one (key press)
+	gtk_menu_popup_at_pointer (GTK_MENU (menu), (GdkEvent *)event);
 	gtk_widget_show(menu);
 }
 
@@ -246,27 +233,27 @@ on_calc_wnd_key_press_event        (GtkWidget       *widget,
 	printf(" group:		%u\n", event->group);
 #endif
 
-	if(event->keyval == GDK_Pause || ((event->keyval == 0xffffff) && (event->hardware_keycode == 0x13)))
+	if(event->keyval == GDK_KEY_Pause || ((event->keyval == 0xffffff) && (event->hardware_keycode == 0x13)))
 	{
         on_now1_activate(NULL, NULL);
         return TRUE;
 	}
-        else if(event->keyval == GDK_Menu)
+        else if(event->keyval == GDK_KEY_Menu)
 	{
 		do_popup_menu(widget, NULL);
 		return TRUE;
 	}
-	else  if(event->keyval == GDK_F10)
+	else  if(event->keyval == GDK_KEY_F10)
     {
         on_send_file_to_tiemu1_activate(NULL, NULL);
         return TRUE;
     }
-    else if(event->keyval == GDK_F11)
+    else if(event->keyval == GDK_KEY_F11)
     {
         on_enter_debugger1_activate(NULL, NULL);
         return TRUE;
     }
-    else if(event->keyval == GDK_F12)
+    else if(event->keyval == GDK_KEY_F12)
     {
         on_set_rom1_activate(NULL, NULL);
         return TRUE;

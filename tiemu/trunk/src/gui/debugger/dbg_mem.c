@@ -30,19 +30,7 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
-
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
-
-// Deprecated in GTK 2.22+, but still used by the prototype of the switch-page signal...
-// Our switch-page callback does not use the GtkNotebookPage argument anyway, so let's just make a dummy definition.
-#if GTK_CHECK_VERSION(2,22,0)
-#define GtkNotebookPage GtkNotebook
-#endif
 
 #include <stdio.h>
 #include <stdint.h>
@@ -52,6 +40,7 @@
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -208,11 +197,11 @@ static GtkWidget* clist_create(GtkListStore **st)
                 G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
 				G_TYPE_STRING,
 
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-                GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR, GDK_TYPE_COLOR,
-				G_TYPE_BOOLEAN, GDK_TYPE_COLOR, G_TYPE_STRING, GDK_TYPE_COLOR,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+                GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA, GDK_TYPE_RGBA,
+				G_TYPE_BOOLEAN, GDK_TYPE_RGBA, G_TYPE_STRING, GDK_TYPE_RGBA,
 				-1
             );
     model = GTK_TREE_MODEL(store);
@@ -231,7 +220,7 @@ static GtkWidget* clist_create(GtkListStore **st)
             text[i], renderer, 
             "text", i,
 			"font", COL_FONT,
-			"foreground-gdk", COL_GRAY,
+			"foreground-rgba", COL_GRAY,
 			NULL);
 
     for (i = COL_0; i <= COL_F; i++)
@@ -243,8 +232,8 @@ static GtkWidget* clist_create(GtkListStore **st)
             "text", i, 
 			"font", COL_FONT,
             "editable", COL_EDITABLE,
-            "foreground-gdk", COL_COLOR,
-            "background-gdk", COL_S0 + i - COL_0,
+            "foreground-rgba", COL_COLOR,
+            "background-rgba", COL_S0 + i - COL_0,
             NULL);
 
         g_signal_connect(G_OBJECT(renderer), "edited",
@@ -258,7 +247,7 @@ static GtkWidget* clist_create(GtkListStore **st)
             text[i], renderer, 
             "text", i,
 			"font", COL_FONT,
-			"foreground-gdk", COL_GRAY,
+			"foreground-rgba", COL_GRAY,
 			NULL);
     
     for (i = 0; i < CLIST_NVCOLS; i++) 
@@ -288,28 +277,16 @@ static void clist_populate(GtkListStore *store, uint32_t start, int length)
     gchar *str;
     char ascii[17];
     uint32_t a;
-	GdkColor gray, black, red, white;
-	gboolean success;
-    GdkColor *color = &black;
+	GdkRGBA gray, black, red, white;
+    GdkRGBA *color = &black;
 
     //static uint8_t old[DUMP_SIZE] = { 0 };
     //static uint8_t *old_ptr;
 
-	gdk_color_parse("DarkGray", &gray);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &gray, 1,
-				  FALSE, FALSE, &success);
-
-	gdk_color_parse("Black", &black);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &black, 1,
-				  FALSE, FALSE, &success);
-
-	gdk_color_parse("Red", &red);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &red, 1,
-				  FALSE, FALSE, &success);
-
-    gdk_color_parse("White", &white);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &white, 1,
-				  FALSE, FALSE, &success);
+	gdk_rgba_parse(&gray, "DarkGray");
+	gdk_rgba_parse(&black, "Black");
+	gdk_rgba_parse(&red, "Red");
+	gdk_rgba_parse(&white, "White");
 
     //old_ptr = old;
     for(a = start; a < start+length; a += 0x10)
@@ -412,21 +389,20 @@ static GtkWidget *notebook;
 */
 GtkWidget* dbgmem_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_mem.ui", "dbgmem_window", NULL);
+	if (!builder)
 		g_error("GUI loading failed !\n");
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgmem_window");
+	dbox = ui_builder_get_widget(builder, "dbgmem_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-    notebook = glade_xml_get_widget(xml, "notebook1");
+    notebook = ui_builder_get_widget(builder, "notebook1");
+	g_object_unref(builder);
     gtk_notebook_popup_enable(GTK_NOTEBOOK(notebook));
     
 	notebook_add_page(notebook, "0x000000");
@@ -446,7 +422,7 @@ GtkWidget* dbgmem_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(dbgw.mem));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.mem) && !options3.mem.closed)
+	if(!gtk_widget_get_visible(dbgw.mem) && !options3.mem.closed)
 		gtk_widget_show(dbgw.mem);
 
     return dbgw.mem;
@@ -605,18 +581,15 @@ dbgmem_button6_clicked                     (GtkButton       *button,
                                         gpointer         user_data)
 {
 	GtkWidget *menu;
-	guint butt = 0;
-	guint32 time2;
 
-	time2 = gtk_get_current_event_time();
 	menu = memmap_menu();
-	gtk_menu_popup(GTK_MENU(menu), NULL, NULL, NULL, NULL, butt, time2);
+	gtk_menu_popup_at_pointer(GTK_MENU(menu), NULL);
 	gtk_widget_show(menu);
 }
 
 GLADE_CB void
 on_notebook1_switch_page               (GtkNotebook     *notebook2,
-                                        GtkNotebookPage *page,
+                                        GtkWidget       *page,
                                         guint            page_num,
                                         gpointer         user_data)
 {
@@ -713,17 +686,16 @@ static void refresh_page(int page, int offset)
 */
 static GtkWidget* display_dbgmem_popup_menu(void)
 {
-	GladeXML *xml2;
+	GtkBuilder *builder2;
 	GtkWidget *menu;
 
-	xml2 = glade_xml_new
-	    (tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_popup",
-	     PACKAGE);
-	if (!xml2)
+	builder2 = ui_builder_new("dbg_mem.ui", "dbgmem_popup", NULL);
+	if (!builder2)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml2);
+	gtk_builder_connect_signals(builder2, NULL);
 
-	menu = glade_xml_get_widget(xml2, "dbgmem_popup");
+	menu = ui_builder_get_widget(builder2, "dbgmem_popup");
+	g_object_unref(builder2);
 	return menu;
 }
 
@@ -742,7 +714,6 @@ on_treeview_btn_press_event        (GtkWidget       *widget,
     case GDK_BUTTON_PRESS:	// third button clicked
         if (event->button == 3) 
         {
-            GdkEventButton *bevent;
             GtkWidget *menu;
 
             //--- set cell focus
@@ -757,12 +728,9 @@ on_treeview_btn_press_event        (GtkWidget       *widget,
             //printf("%i %i %i %i (%i)\n", tx, ty, cx, cy, ret);
             //---
 
-		    bevent = (GdkEventButton *) (event);
             menu = display_dbgmem_popup_menu();
 
-		    gtk_menu_popup(GTK_MENU(menu),
-				       NULL, NULL, NULL, NULL,
-				       bevent->button, bevent->time);
+		    gtk_menu_popup_at_pointer(GTK_MENU(menu), (GdkEvent *)event);
 	        gtk_widget_show(menu);
 
 		    return TRUE;
@@ -911,28 +879,28 @@ on_dbgmem_key_press_event              (GtkWidget       *widget,
 
     switch(event->keyval) 
 	{
-	case GDK_F1:
+	case GDK_KEY_F1:
 		dbgmem_button1_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F2:
+	case GDK_KEY_F2:
 		dbgmem_button2_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F3:
+	case GDK_KEY_F3:
 		dbgmem_button3_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F4:
+	case GDK_KEY_F4:
 		dbgmem_button4_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F5:
+	case GDK_KEY_F5:
 		dbgmem_button5_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F6:
+	case GDK_KEY_F6:
 		dbgmem_button6_clicked(NULL, NULL);
 		return TRUE;
-	case GDK_F7:
+	case GDK_KEY_F7:
 		gtk_notebook_next_page(nb);
 		return TRUE;
-	case GDK_F8:
+	case GDK_KEY_F8:
 		gtk_notebook_prev_page(nb);
 		return TRUE;
 	default:
@@ -988,7 +956,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
     switch(event->keyval) 
 	{
-    case GDK_Up:
+    case GDK_KEY_Up:
         if(row_max == -1)
             break;
 
@@ -999,7 +967,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
         return FALSE;
 
-    case GDK_Down:
+    case GDK_KEY_Down:
         if(row_max == -1)
             break;
 
@@ -1015,7 +983,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
         
         return FALSE;
 
-    case GDK_Page_Up:
+    case GDK_KEY_Page_Up:
         if(row_max == -1)
             break;
 
@@ -1029,7 +997,7 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
         return FALSE;
 
-    case GDK_Page_Down:
+    case GDK_KEY_Page_Down:
         if(row_max == -1)
             break;
 
@@ -1045,31 +1013,31 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 
         return FALSE;
 
-    case GDK_n:
+    case GDK_KEY_n:
 		search_next();
 		return TRUE;
 
-    case GDK_a:
-    case GDK_A:
+    case GDK_KEY_a:
+    case GDK_KEY_A:
         if(event->state & GDK_CONTROL_MASK)
         {
             on_go_to_address2_activate((GtkMenuItem *)widget, user_data);
             return TRUE;
         }
 
-    case GDK_f:
-    case GDK_F:
+    case GDK_KEY_f:
+    case GDK_KEY_F:
         if(event->state & GDK_CONTROL_MASK)
         {
             on_find1_activate((GtkMenuItem *)widget, user_data);
             return TRUE;
         }
 
-	case GDK_plus:
+	case GDK_KEY_plus:
 		dbgmem_button1_clicked(NULL, NULL);
 		return FALSE;
 
-	case GDK_minus:
+	case GDK_KEY_minus:
 		dbgmem_button2_clicked(NULL, NULL);
 		return FALSE;
 
@@ -1085,27 +1053,27 @@ on_treeview_key_press_event            (GtkWidget       *widget,
 */
 gint display_dbgmem_address(uint32_t *addr)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *entry;
 	gint result;
 	gchar *str;
 	gint ret = -1;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_address", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_mem.ui", "dbgmem_address", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	entry = glade_xml_get_widget(xml, "entry1");
+	entry = ui_builder_get_widget(builder, "entry1");
 	str = g_strdup_printf("0x%06x", *addr);
 	gtk_entry_set_text(GTK_ENTRY(entry), str);
 	g_free(str);
 
 	gtk_editable_select_region(GTK_EDITABLE(entry), 0, -1);
 	
-	dbox = glade_xml_get_widget(xml, "dbgmem_address");	
+	dbox = ui_builder_get_widget(builder, "dbgmem_address");	
+	g_object_unref(builder);
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 	result = gtk_dialog_run(GTK_DIALOG(dbox));
@@ -1221,16 +1189,10 @@ static gint search_highlight(uint32_t blk_beg, uint32_t blk_end, int state)
     GtkTreeIter iter;
     gboolean valid;
 
-    GdkColor white, green;
-	gboolean success;
+    GdkRGBA white, green;
 
-	gdk_color_parse("White", &white);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &white, 1,
-				  FALSE, FALSE, &success);
-
-	gdk_color_parse("Green", &green);
-	gdk_colormap_alloc_colors(gdk_colormap_get_system(), &green, 1,
-				  FALSE, FALSE, &success);
+	gdk_rgba_parse(&white, "White");
+	gdk_rgba_parse(&green, "Green");
 
 	// retrieve addr by tab name
 	tab = gtk_notebook_get_nth_page(nb, page);
@@ -1309,30 +1271,30 @@ static void search_next(void)
 
 gint display_dbgmem_search(uint32_t addr)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *entry, *check1, *check2;
 	gint result;
 	gchar *str;
 	gint ret = -1;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_mem-2.glade"), "dbgmem_search", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_mem.ui", "dbgmem_search", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
     if(old_str == NULL)
          old_str = g_strdup("");
 
-	entry = glade_xml_get_widget(xml, "entry1");
+	entry = ui_builder_get_widget(builder, "entry2");
 	gtk_entry_set_text(GTK_ENTRY(entry), old_str);
 
-    check1 = glade_xml_get_widget(xml, "checkbutton1");    
-    check2 = glade_xml_get_widget(xml, "checkbutton2");
+    check1 = ui_builder_get_widget(builder, "checkbutton1");    
+    check2 = ui_builder_get_widget(builder, "checkbutton2");
     gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(check2), TRUE);
 
-	dbox = glade_xml_get_widget(xml, "dbgmem_search");
+	dbox = ui_builder_get_widget(builder, "dbgmem_search");
+	g_object_unref(builder);
 	/* Find, Find Next, Cancel */
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_APPLY, GTK_RESPONSE_CANCEL,-1);
@@ -1360,8 +1322,8 @@ gint display_dbgmem_search(uint32_t addr)
         g_free(old_str);
         old_str = g_strdup(str);
 
-        ascii = GTK_TOGGLE_BUTTON(check1)->active;
-        casse = GTK_TOGGLE_BUTTON(check2)->active;
+        ascii = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(check1));
+        casse = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(check2));
 
         gtk_widget_set_sensitive(entry, FALSE);
         while(gtk_events_pending()) gtk_main_iteration();

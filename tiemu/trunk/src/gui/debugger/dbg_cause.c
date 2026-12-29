@@ -30,16 +30,16 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "intl.h"
 #include "paths.h"
 #include "ti68k_int.h"
 #include "dbg_code.h"
+#include "ui_builder.h"
 
 gint dbgcause1_display_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *label;
 	gint result;
@@ -53,42 +53,41 @@ gint dbgcause1_display_dbox()
         return 0;
 	
     // load GUI
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_cause-2.glade"), "dbgcause1_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_cause.ui", "dbgcause1_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgcause1_dbox");
+	dbox = ui_builder_get_widget(builder, "dbgcause1_dbox");
 
 	// set PC
-	label = glade_xml_get_widget(xml, "label21");
+	label = ui_builder_get_widget(builder, "label21");
 	ti68k_register_get_pc(&value);
 	str = g_strdup_printf("0x%06x", value);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 
 	// set type
-	label = glade_xml_get_widget(xml, "label22");
+	label = ui_builder_get_widget(builder, "label22");
 	str = g_strdup_printf("%s", ti68k_bkpt_type_to_string(type));
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 
 	// set mode
-	label = glade_xml_get_widget(xml, "label23");
+	label = ui_builder_get_widget(builder, "label23");
 	str = g_strdup_printf("%s", ti68k_bkpt_mode_to_string(type, mode));
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 
 	// set id
-	label = glade_xml_get_widget(xml, "label24");
+	label = ui_builder_get_widget(builder, "label24");
 	str = g_strdup_printf("%i", id);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 
 	// set target
-	label = glade_xml_get_widget(xml, "label25");
+	label = ui_builder_get_widget(builder, "label25");
+	g_object_unref(builder);
 	switch(type)
 	{
 	case BK_TYPE_ACCESS:
@@ -121,7 +120,7 @@ gint dbgcause1_display_dbox()
 
 gint dbgcause2_display_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *label;
 	gint result;
@@ -137,21 +136,19 @@ gint dbgcause2_display_dbox()
         return 0;
 	
     // load GUI
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_cause-2.glade"), "dbgcause2_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_cause.ui", "dbgcause2_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgcause2_dbox");
+	dbox = ui_builder_get_widget(builder, "dbgcause2_dbox");
 
 	// set exception type
-	label = glade_xml_get_widget(xml, "label41");
+	label = ui_builder_get_widget(builder, "label41");
 	gtk_label_set_text(GTK_LABEL(label), ti68k_exception_to_string(mode));
 
 	// set id
-	label = glade_xml_get_widget(xml, "label42");
+	label = ui_builder_get_widget(builder, "label42");
 	str = g_strdup_printf("%i", id);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
@@ -160,7 +157,7 @@ gint dbgcause2_display_dbox()
 	ti68k_register_get_sp(&sp);
 	sr = mem_rd_long(sp);
 	str = g_strdup_printf("%04x", sr);
-	label = glade_xml_get_widget(xml, "label43");
+	label = ui_builder_get_widget(builder, "label43");
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 
@@ -168,7 +165,8 @@ gint dbgcause2_display_dbox()
 	ti68k_register_get_sp(&sp);
 	pc = mem_rd_long(sp+2);
 	str = g_strdup_printf("%06x", pc);
-	label = glade_xml_get_widget(xml, "label44");
+	label = ui_builder_get_widget(builder, "label44");
+	g_object_unref(builder);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	

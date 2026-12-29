@@ -36,18 +36,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
-
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_STATE
-#define GTK_WIDGET_STATE(wid) (gtk_widget_get_state(wid))
-#endif
 
 #include "intl.h"
 #include "paths.h"
 #include "skinops.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "tie_error.h"
@@ -68,7 +63,7 @@ SKIN_INFOS         skin_infos = { 0 };
 
 extern GdkPixbuf*  lcd_mem;
 extern GdkPixbuf*  lcd;
-extern GdkPixmap*  pixmap;
+extern cairo_surface_t* pixmap;
 
 extern Pc2TiKey*   kbd_keymap;
 extern const char* skn_keymap;
@@ -103,15 +98,6 @@ static void set_scale(int view_mode)
 	}
 	else if(view_mode == VIEW_FULL)
 	{
-		GdkScreen* screen = gdk_screen_get_default();
-		gint sw = gdk_screen_get_width(screen);
-		gint sh = gdk_screen_get_height(screen);
-
-		sf = (float)sw / lr.w;
-		sf = (float)sh / lr.h;
-		//printf("%i %i %f\n", sw, lr.w, sf);
-		//printf("%i %i %f\n", sh, lr.h, sf);
-
 		options.scale = sf = (float)1.0;	// restricted to 3.0, too CPU intensive !
 	}
 }
@@ -169,7 +155,7 @@ static void set_infos(void)	// set window & lcd sizes
 // part 3: set changes on window
 static void set_window(int full_redraw) 
 {
-	if(main_wnd->window == NULL)
+	if(gtk_widget_get_window(main_wnd) == NULL)
 		return;
 
 	// resize window and drawing area
@@ -178,23 +164,20 @@ static void set_window(int full_redraw)
 
 #if defined(__WIN32__) && defined(ALLOW_RESIZE_WIN32)
 	if(!full_redraw)
-		gdk_window_resize(main_wnd->window, wr.w, wr.h);
+		gdk_window_resize(gtk_widget_get_window(main_wnd), wr.w, wr.h);
 #endif
 
 	// reallocate backing pixmap
 	if(pixmap != NULL)
 	{
 		// free current backing pixmap
-		g_object_unref(pixmap);
-		pixmap = NULL;
+		cairo_surface_destroy(pixmap);
 
 		// and allocate a new one
-		pixmap = gdk_pixmap_new(main_wnd->window, wr.w, wr.h, -1);
-		if(pixmap == NULL)
+		pixmap = cairo_image_surface_create(CAIRO_FORMAT_RGB24, wr.w, wr.h);
+		if(cairo_surface_status(pixmap) != CAIRO_STATUS_SUCCESS)
 		{
-			gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
-			tiemu_error(0, s);
-			g_free(s);
+			tiemu_err(0, _("Unable to create the image of the calculator."));
 			return;
 		}
 	}
@@ -210,35 +193,43 @@ static void set_constraints(void)
 	if(1)
 	{
 		GdkGeometry geom = { -1 };
-		GdkWindowHints mask = GDK_HINT_MIN_SIZE | GDK_HINT_ASPECT;
+		GdkWindowHints mask = GDK_HINT_MIN_SIZE | GDK_HINT_BASE_SIZE | GDK_HINT_ASPECT;
 		double r = (float)wr.w / wr.h;
 
 		geom.min_width = 100;
 		geom.min_height = 100;
 
+		// the aspect ratio is computed without the base size, which is
+		// the minimum size by default
+		geom.base_width = 0;
+		geom.base_height = 0;
+
 		geom.min_aspect = r;
 		geom.max_aspect = r;
-		gtk_window_set_geometry_hints(GTK_WINDOW(main_wnd), area, &geom, mask);
+		gtk_window_set_geometry_hints(GTK_WINDOW(main_wnd), NULL, &geom, mask);
 
 		//printf("set_constraints: %i %i %1.2f\n", wr.w, wr.h, r);
 	}
 #endif
 }
 
-// Main wnd by loading glade xml file or by executing glade generated code
+// Main wnd by loading its GtkBuilder file
 gint display_main_wnd(void)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	gchar *title;
 
-	xml = glade_xml_new(tilp_paths_build_glade("calc-2.glade"), "calc_wnd", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("calc.ui", "calc_wnd", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	main_wnd = glade_xml_get_widget(xml, "calc_wnd");
-	area = glade_xml_get_widget(xml, "drawingarea1");
+	main_wnd = ui_builder_get_widget(builder, "calc_wnd");
+	area = ui_builder_get_widget(builder, "drawingarea1");
+	g_object_unref(builder);
 
+	// the drawing area gets this size first
+	gtk_window_set_default_size(GTK_WINDOW(main_wnd), wr.w, wr.h);
 	gtk_window_move(GTK_WINDOW(main_wnd), options3.calc.rect.x, options3.calc.rect.y);
 	set_constraints();
 	gtk_widget_realize(main_wnd);	// set drawing area valid
@@ -254,7 +245,7 @@ gint display_main_wnd(void)
 
 extern void on_exit_without_saving_state1_activate(GtkMenuItem* item, gpointer data);
 
-GLADE_CB void on_calc_wnd_destroy (GtkObject *object, gpointer user_data)
+GLADE_CB void on_calc_wnd_destroy (GtkWidget *object, gpointer user_data)
 {
 	// Uninstall LCD refresh (to avoid earlier use of main_wnd by hid_lcd_update)
 	g_source_remove(tid);
@@ -287,13 +278,21 @@ GLADE_CB gboolean on_drawingarea1_configure_event (GtkWidget       *widget,
 	printf("on_drawingarea1_configure_event: f = %1.2f\n", factor);
 #endif
 
-	// if normal or large view then exits
-	if((factor == 1.0) || (factor == 2.0))
+	// if the size is right then exits
+	if(factor == sf)
 		return FALSE;
 
 	// set scaling factor
 	options.scale = sf = factor;
-	options.view = VIEW_CUSTOM;
+
+	if(gdk_window_get_state(gtk_widget_get_window(main_wnd)) & GDK_WINDOW_STATE_FULLSCREEN)
+		options.view = VIEW_CUSTOM;
+	else if(factor == 1.0)
+		options.view = VIEW_NORMAL;
+	else if(factor == 2.0)
+		options.view = VIEW_LARGE;
+	else
+		options.view = VIEW_CUSTOM;
 
 	// compute sizes
 	set_infos();
@@ -305,16 +304,13 @@ GLADE_CB gboolean on_drawingarea1_configure_event (GtkWidget       *widget,
 	return FALSE;
 }
 
-GLADE_CB gboolean on_drawingarea1_expose_event (GtkWidget       *widget,
-                                                GdkEventExpose  *event,
-                                                gpointer         user_data)
+GLADE_CB gboolean on_drawingarea1_draw (GtkWidget       *widget,
+                                        cairo_t         *cr,
+                                        gpointer         user_data)
 {
-	gdk_draw_pixmap(widget->window,
-	                widget->style->fg_gc[GTK_WIDGET_STATE (widget)],
-	                pixmap,
-	                event->area.x, event->area.y,
-	                event->area.x, event->area.y,
-	                event->area.width, event->area.height);
+	cairo_set_source_surface(cr, pixmap, 0, 0);
+	cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);	// for HiDPI screens
+	cairo_paint(cr);
 
 	return FALSE;
 }
@@ -487,8 +483,8 @@ int hid_init(void)
 	// Load kbd keymap
 	if(keymap_load(options.keys_file) == -1)
 	{
-		gchar *s = g_strdup_printf("unable to load this keymap: <%s>\n", options.keys_file);
-		tiemu_error(0, s);
+		gchar *s = g_strdup_printf(_("Unable to load this keymap: %s"), options.keys_file);
+		tiemu_err(0, s);
 		g_free(s);
 		return -1;
 	}
@@ -499,10 +495,17 @@ int hid_init(void)
 	// Load skin (2 parts)
 	if(skin_load(&skin_infos, options.skin_file) == -1) 
 	{
-		gchar *s = g_strdup_printf("unable to load this skin: <%s>\n", options.skin_file);
-		tiemu_error(0, s);
+		gchar *s = g_strdup_printf(_("Unable to load this skin: %s"), options.skin_file);
+		tiemu_err(0, s);
 		g_free(s);
-		return -1;
+
+		// try the default skin
+		g_free(options.skin_file);
+		options.skin_file = g_strdup("");
+		match_skin(tihw.calc_type);
+
+		if(skin_load(&skin_infos, options.skin_file) == -1)
+			return -1;
 	}
   
 	// Set skin keymap depending on calculator type
@@ -519,9 +522,7 @@ int hid_init(void)
 			break;
 		default:
 		{
-			gchar *s = g_strdup_printf("no skin found for this calc\n");
-			tiemu_error(0, s);
-			g_free(s);
+			tiemu_err(0, _("No skin found for this calculator."));
 			return -1;
 		}
 	}
@@ -538,9 +539,7 @@ int hid_init(void)
 	lcd_mem = gdk_pixbuf_new(GDK_COLORSPACE_RGB, FALSE, 8, LCDMEM_W, LCDMEM_H);
 	if(lcd_mem == NULL)
 	{
-		gchar *s = g_strdup_printf("unable to create LCD pixbuf.\n");
-		tiemu_error(0, s);
-		g_free(s);
+		tiemu_err(0, _("Unable to create the image of the screen."));
 		return -1;
 	}
 
@@ -558,12 +557,10 @@ int hid_init(void)
 	display_main_wnd();
 
 	// Allocate the backing pixmap (used for drawing and refresh)
-	pixmap = gdk_pixmap_new(main_wnd->window, wr.w, wr.h, -1);
-	if(pixmap == NULL)
+	pixmap = cairo_image_surface_create(CAIRO_FORMAT_RGB24, wr.w, wr.h);
+	if(cairo_surface_status(pixmap) != CAIRO_STATUS_SUCCESS)
 	{
-		gchar *s = g_strdup_printf("unable to create backing pixmap.\n");
-		tiemu_error(0, s);
-		g_free(s);
+		tiemu_err(0, _("Unable to create the image of the calculator."));
 		return -1;
 	}
 
@@ -582,7 +579,7 @@ int hid_init(void)
 	gtk_widget_show(main_wnd);	// show wnd here
 
 	if(options.view == VIEW_FULL)
-		gdk_window_fullscreen(main_wnd->window);
+		gdk_window_fullscreen(gtk_widget_get_window(main_wnd));
 
 	lcd_planes[0] = tihw.lcd_adr;
 	lcd_planebufs[0] = &tihw.ram[tihw.lcd_adr];
@@ -610,7 +607,7 @@ int hid_exit(void)
 
 	if(pixmap != NULL)
 	{
-		g_object_unref(pixmap);
+		cairo_surface_destroy(pixmap);
 		pixmap = NULL;
 	}
 
@@ -671,7 +668,7 @@ int hid_switch_fullscreen(void)
 		set_infos();
 		set_window(1);
 		redraw_skin();
-		gdk_window_fullscreen(main_wnd->window);
+		gdk_window_fullscreen(gtk_widget_get_window(main_wnd));
 	}
 
 	return 0;
@@ -685,7 +682,7 @@ int hid_switch_normal_view(void)
 		set_infos();
 		set_window(1);
 		redraw_skin();
-		gdk_window_unfullscreen(main_wnd->window);
+		gdk_window_unfullscreen(gtk_widget_get_window(main_wnd));
 	}
 
     return 0;
@@ -699,7 +696,7 @@ int hid_switch_large_view(void)
 		set_infos();
 		set_window(1);
 		redraw_skin();
-		gdk_window_unfullscreen(main_wnd->window);
+		gdk_window_unfullscreen(gtk_widget_get_window(main_wnd));
 	}
 
 	return 0;
@@ -751,7 +748,7 @@ int  hid_screenshot_single(void)
 	else if((options2.size == IMG_SKIN) && (options2.type == IMG_COL))
 	{
 		// get pixbuf from backing pixmap
-		pixbuf = gdk_pixbuf_get_from_drawable(NULL, pixmap, NULL, 0, 0, 0, 0, wr.w, wr.h);
+		pixbuf = gdk_pixbuf_get_from_surface(pixmap, 0, 0, wr.w, wr.h);
 	}
 	else
 	{

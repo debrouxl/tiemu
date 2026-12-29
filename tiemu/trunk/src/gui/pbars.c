@@ -29,10 +29,10 @@
 
 #include <string.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "pbars.h"
 #include "struct.h"
 #include "tilibs.h"
@@ -52,22 +52,21 @@ static void reset_counters(void)
 /* Create a window with 1 progress bar */
 void create_pbar_type1(const gchar *title)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 
 	reset_counters();
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("pbars-2.glade"), "pbar1_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("pbars.ui", "pbar1_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	pbar_window = glade_xml_get_widget(xml, "pbar1_dbox");
+	pbar_window = ui_builder_get_widget(builder, "pbar1_dbox");
 	gtk_window_set_title(GTK_WINDOW(pbar_window), title);
 
-	p_win.pbar1 = glade_xml_get_widget(xml, "progressbar10");
-	p_win.label_rate = glade_xml_get_widget(xml, "label11");
+	p_win.pbar1 = ui_builder_get_widget(builder, "progressbar10");
+	p_win.label_rate = ui_builder_get_widget(builder, "label11");
+	g_object_unref(builder);
 
 	gtk_widget_show_all(pbar_window);
 }
@@ -76,21 +75,20 @@ void create_pbar_type1(const gchar *title)
 /* Create a window with 1 label */
 void create_pbar_type2(const gchar *title)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 
 	reset_counters();
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("pbars-2.glade"), "pbar2_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("pbars.ui", "pbar2_dbox", NULL);
+	if (!builder)
 		g_error("GUI loading failed !\n");
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	pbar_window = glade_xml_get_widget(xml, "pbar2_dbox");
+	pbar_window = ui_builder_get_widget(builder, "pbar2_dbox");
 	gtk_window_set_title(GTK_WINDOW(pbar_window), title);
 
-	p_win.label = glade_xml_get_widget(xml, "label20");
+	p_win.label = ui_builder_get_widget(builder, "label20");
+	g_object_unref(builder);
 
 	gtk_widget_show_all(pbar_window);
 }
@@ -99,23 +97,22 @@ void create_pbar_type2(const gchar *title)
 /* Create a window with 2 progress bars */
 void create_pbar_type3(const gchar *title)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 
 	reset_counters();
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("pbars-2.glade"), "pbar3_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("pbars.ui", "pbar3_dbox", NULL);
+	if (!builder)
 		g_error("GUI loading failed !\n");
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	pbar_window = glade_xml_get_widget(xml, "pbar3_dbox");
+	pbar_window = ui_builder_get_widget(builder, "pbar3_dbox");
 	gtk_window_set_title(GTK_WINDOW(pbar_window), title);
 
-	p_win.pbar2 = glade_xml_get_widget(xml, "progressbar30");
-	p_win.pbar1 = glade_xml_get_widget(xml, "progressbar31");
-	p_win.label_rate = glade_xml_get_widget(xml, "label32");
+	p_win.pbar2 = ui_builder_get_widget(builder, "progressbar30");
+	p_win.pbar1 = ui_builder_get_widget(builder, "progressbar31");
+	p_win.label_rate = ui_builder_get_widget(builder, "label32");
+	g_object_unref(builder);
 
 	gtk_widget_show_all(pbar_window);
 }
@@ -124,24 +121,23 @@ void create_pbar_type3(const gchar *title)
 /* Create a window with a 1 progress bar and 1 label */
 void create_pbar_type4(const gchar *title)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 
 	reset_counters();
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("pbars-2.glade"), "pbar4_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("pbars.ui", "pbar4_dbox", NULL);
+	if (!builder)
 		g_error("GUI loading failed !\n");
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	pbar_window = glade_xml_get_widget(xml, "pbar4_dbox");
+	pbar_window = ui_builder_get_widget(builder, "pbar4_dbox");
 	gtk_window_set_title(GTK_WINDOW(pbar_window), title);
 
-	p_win.label_part = glade_xml_get_widget(xml, "label41");
-	p_win.label = glade_xml_get_widget(xml, "label42");
-	p_win.pbar1 = glade_xml_get_widget(xml, "progressbar40");
-	p_win.label_rate = glade_xml_get_widget(xml, "label43");
+	p_win.label_part = ui_builder_get_widget(builder, "label41");
+	p_win.label = ui_builder_get_widget(builder, "label42");
+	p_win.pbar1 = ui_builder_get_widget(builder, "progressbar40");
+	p_win.label_rate = ui_builder_get_widget(builder, "label43");
+	g_object_unref(builder);
 
 	gtk_widget_show_all(pbar_window);
 }
@@ -150,25 +146,24 @@ void create_pbar_type4(const gchar *title)
 /* Create a window with 2 progress bars and 1 label */
 void create_pbar_type5(const gchar *title)
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 
 	reset_counters();
 
-	xml = glade_xml_new
-	    (tilp_paths_build_glade("pbars-2.glade"), "pbar5_dbox",
-	     PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("pbars.ui", "pbar5_dbox", NULL);
+	if (!builder)
 		g_error("GUI loading failed !\n");
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	pbar_window = glade_xml_get_widget(xml, "pbar5_dbox");
+	pbar_window = ui_builder_get_widget(builder, "pbar5_dbox");
 	gtk_window_set_title(GTK_WINDOW(pbar_window), title);
 
-	p_win.label_part = glade_xml_get_widget(xml, "label52");
-	p_win.label = glade_xml_get_widget(xml, "label53");
-	p_win.pbar2 = glade_xml_get_widget(xml, "progressbar50");
-	p_win.pbar1 = glade_xml_get_widget(xml, "progressbar51");	
-	p_win.label_rate = glade_xml_get_widget(xml, "label54");
+	p_win.label_part = ui_builder_get_widget(builder, "label52");
+	p_win.label = ui_builder_get_widget(builder, "label53");
+	p_win.pbar2 = ui_builder_get_widget(builder, "progressbar50");
+	p_win.pbar1 = ui_builder_get_widget(builder, "progressbar51");	
+	p_win.label_rate = ui_builder_get_widget(builder, "label54");
+	g_object_unref(builder);
 
 	gtk_widget_show_all(pbar_window);
 }

@@ -27,6 +27,9 @@
 #include <stdlib.h>
 
 
+void
+unload_skin(void);
+
 int
 load_skin(const char *path);
 

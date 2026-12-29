@@ -13,11 +13,8 @@ It has been primarily developed for use by KTIGCC & TIGCC-IDE.
 
 At the time being:
 - Win32 users can use an OLE Automation object (since 2.81c/20061030),
-- Linux users can use a DCOP object (since 2.81/20060524).
-
-A D-Bus interface for use with KTIGCC 2 is also available (since
-2.81c/20061030), but not compiled by default, you can enable it with the
---enable-dbus configure option.
+- Linux users can use a D-Bus object (since 2.81c/20061030). It is not compiled
+  by default, you can enable it with the --with-dbus configure option.
 
 
 How to use it?
@@ -28,8 +25,9 @@ source code and take a look at the 'sdk' folder:
 
 sdk
 |
-+--- dcop:   readme.txt and dcoptest.cpp sample program
-+--- oleaut: readme.txt and oletest.cpp sample program
++--- oleaut: readme.txt and oletest.c sample program
+
+The D-Bus interface is described in src/ipc/dbus/dbus_ipc.xml.
 
 
 Entry points

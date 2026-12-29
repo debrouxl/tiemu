@@ -31,23 +31,18 @@
 
 #include <string.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
-
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
 
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
 #include "bkpts.h"
 #include "handles.h"
 
-static GladeXML *xml = NULL;
+static GtkBuilder *builder = NULL;
 static GtkWidget *wnd = NULL;
 
 enum { 
@@ -361,18 +356,16 @@ GtkWidget* dbgbkpts_create_window(void)
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_bkpts-2.glade"), "dbgbkpts_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_bkpts.ui", "dbgbkpts_window", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgbkpts_window");
+	dbox = ui_builder_get_widget(builder, "dbgbkpts_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 	
-	data = glade_xml_get_widget(xml, "treeview1");
+	data = ui_builder_get_widget(builder, "treeview1");
     store = clist_create(data);
 	clist_populate(store);
 
@@ -393,7 +386,7 @@ GtkWidget* dbgbkpts_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(wnd));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.bkpts) && !options3.bkpts.closed)
+	if(!gtk_widget_get_visible(dbgw.bkpts) && !options3.bkpts.closed)
 		gtk_widget_show(wnd);
 
 	return wnd;
@@ -408,7 +401,7 @@ void dbgbkpts_refresh_window(void)
 		gtk_list_store_clear(store);
 		clist_populate(store);
 
-		display_dbgcause_dbox2(glade_get("statusbar1"));
+		display_dbgcause_dbox2(ui_builder_get_widget(builder, "statusbar1"));
 	}
 
 	WND_TMR_STOP("Breakpoints Refresh Time");
@@ -416,22 +409,21 @@ void dbgbkpts_refresh_window(void)
 
 void dbgbkpts_erase_context(void)
 {
-	display_dbgcause_dbox2(glade_get("statusbar1"));
+	display_dbgcause_dbox2(ui_builder_get_widget(builder, "statusbar1"));
 }
 
 static GtkWidget* display_dbgbkpts_popup_menu(void)
 {
-	GladeXML *xml2;
+	GtkBuilder *builder2;
 	GtkWidget *data;
   
-	xml2 = glade_xml_new
-	    (tilp_paths_build_glade("dbg_bkpts-2.glade"), "dbgbkpts_popup",
-	     PACKAGE);
-	if (!xml)
-		g_error(_("dbg_bkpts-2.glade: GUI loading failed !\n"));
-	glade_xml_signal_autoconnect(xml2);
+	builder2 = ui_builder_new("dbg_bkpts.ui", "dbgbkpts_popup", NULL);
+	if (!builder2)
+		g_error(_("dbg_bkpts.ui: GUI loading failed !\n"));
+	gtk_builder_connect_signals(builder2, NULL);
 
-	data = glade_xml_get_widget(xml2, "dbgbkpts_popup");
+	data = ui_builder_get_widget(builder2, "dbgbkpts_popup");
+	g_object_unref(builder2);
 
 	return data;
 }
@@ -442,12 +434,9 @@ dbgbkpts_button1_clicked                     (GtkButton       *button,
                                         gpointer         user_data)
 {
 	GtkWidget *menu;
-	guint butt = 0;
-	guint32 time2;
 
-	time2 = gtk_get_current_event_time();
 	menu = display_dbgbkpts_popup_menu();
-	gtk_menu_popup(GTK_MENU(menu), NULL, NULL, NULL, NULL, butt, time2);
+	gtk_menu_popup_at_pointer(GTK_MENU(menu), NULL);
 	gtk_widget_show(menu);
 }
 

@@ -250,12 +250,13 @@ ACLOCAL_AMFLAGS = -I m4
 # subdirectories to scan
 SUBDIRS = build man pixmaps po src $(am__append_1)
 EXTRA_DIST = \
-	glade/*.glade	\
-	glade/*.gladep	\
-	glade/*.str	\
+	builder/*.str	\
 	desktop		\
 	docs
 
+
+# icon of the entry in the applications menu
+icondir = $(datadir)/icons/hicolor/48x48/apps
 all: config.h
 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
 
@@ -683,7 +684,7 @@ info: info-recursive
 
 info-am:
 
-install-data-am:
+install-data-am: install-data-local
 
 install-dvi: install-dvi-recursive
 
@@ -729,7 +730,7 @@ ps: ps-recursive
 
 ps-am:
 
-uninstall-am:
+uninstall-am: uninstall-local
 
 .MAKE: $(RECURSIVE_CLEAN_TARGETS) $(RECURSIVE_TARGETS) all \
 	ctags-recursive install-am install-strip tags-recursive
@@ -741,15 +742,25 @@ uninstall-am:
 	distcheck distclean distclean-generic distclean-hdr \
 	distclean-libtool distclean-tags distcleancheck distdir \
 	distuninstallcheck dvi dvi-am html html-am info info-am \
-	install install-am install-data install-data-am install-dvi \
-	install-dvi-am install-exec install-exec-am install-html \
-	install-html-am install-info install-info-am install-man \
-	install-pdf install-pdf-am install-ps install-ps-am \
-	install-strip installcheck installcheck-am installdirs \
-	installdirs-am maintainer-clean maintainer-clean-generic \
-	mostlyclean mostlyclean-generic mostlyclean-libtool pdf pdf-am \
-	ps ps-am tags tags-recursive uninstall uninstall-am
+	install install-am install-data install-data-am \
+	install-data-local install-dvi install-dvi-am install-exec \
+	install-exec-am install-html install-html-am install-info \
+	install-info-am install-man install-pdf install-pdf-am \
+	install-ps install-ps-am install-strip installcheck \
+	installcheck-am installdirs installdirs-am maintainer-clean \
+	maintainer-clean-generic mostlyclean mostlyclean-generic \
+	mostlyclean-libtool pdf pdf-am ps ps-am tags tags-recursive \
+	uninstall uninstall-am uninstall-local
 
+
+# entry in the applications menu
+install-data-local:
+	$(mkinstalldirs) $(DESTDIR)$(datadir)/applications $(DESTDIR)$(icondir)
+	$(INSTALL_DATA) $(srcdir)/desktop/tiemu-skinedit.desktop $(DESTDIR)$(datadir)/applications/tiemu-skinedit.desktop
+	$(INSTALL_DATA) $(srcdir)/pixmaps/icon.xpm $(DESTDIR)$(icondir)/tiemu-skinedit.xpm
+
+uninstall-local:
+	rm -f $(DESTDIR)$(datadir)/applications/tiemu-skinedit.desktop $(DESTDIR)$(icondir)/tiemu-skinedit.xpm
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

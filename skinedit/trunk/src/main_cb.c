@@ -32,11 +32,6 @@
 
 #include <gtk/gtk.h>
 
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_STATE
-#define GTK_WIDGET_STATE(wid) (gtk_widget_get_state(wid))
-#endif
-
 #include "support.h"
 #include "struct.h"
 #include "defs.h"
@@ -80,11 +75,6 @@ on_new_activate                        (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
   GtkWidget *filesel;
-  GSList *formats;
-  gchar *ext_list = NULL;
-  unsigned int i;
-  
-  /* must save & destroy pixbuf */
   
   if (skin_infos.changed)
     {
@@ -100,20 +90,16 @@ on_new_activate                        (GtkMenuItem     *menuitem,
     }
 
   if (lcd_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, lcd_mouse_motion);
 
   if (lcd_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_button_press);
+    g_signal_handler_disconnect(drawingarea1, lcd_button_press);
 
   if (keys_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, keys_mouse_motion);
 
   if (keys_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_button_press);
+    g_signal_handler_disconnect(drawingarea1, keys_button_press);
 
   lcd_mouse_motion = 0;
   lcd_button_press = 0;
@@ -122,42 +108,13 @@ on_new_activate                        (GtkMenuItem     *menuitem,
   keys_button_press = 0;
 
   if (pixbuf != NULL)
-    {
-      g_object_unref(pixbuf);
-      pixbuf = NULL;
-      clear_skin_infos();
-    }
+    erase_rubberbox(drawingarea1);
 
   gtk_statusbar_pop(GTK_STATUSBAR(statusbar), 1);
 
-  filesel = create_filesel();
+  filesel = create_filesel(_("Select JPEG image"), GTK_FILE_CHOOSER_ACTION_OPEN, TRUE);
 
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select JPEG image"));
-
-  ext_list = g_strdup("");
-  formats = gdk_pixbuf_get_formats ();
-  
-  for(i=0; i < g_slist_length(formats); i++)
-    {
-      GSList *elt;
-      GdkPixbufFormat *fmt;
-      gchar **exts;
-      
-      elt = g_slist_nth(formats, i);
-      fmt = (GdkPixbufFormat *)elt->data;
-      exts = gdk_pixbuf_format_get_extensions(fmt);
-      
-      ext_list = g_strconcat(ext_list, "*.", exts[0], "; ", NULL);
-      g_strfreev(exts);
-    }
-  g_slist_free (formats);
-  
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), ext_list);
-  g_free(ext_list);
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-                      GTK_SIGNAL_FUNC(on_filesel_new_ok_clicked),
-                      NULL);
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_new_response), NULL);
 
   gtk_widget_show(filesel);
 }
@@ -168,8 +125,6 @@ on_open_activate                       (GtkMenuItem     *menuitem,
                                         gpointer         user_data)
 {
   GtkWidget *filesel;
-
-  /* must save & destroy pixbuf */
 
   if (skin_infos.changed)
     {
@@ -184,20 +139,16 @@ on_open_activate                       (GtkMenuItem     *menuitem,
     }
 
   if (lcd_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, lcd_mouse_motion);
 
   if (lcd_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_button_press);
+    g_signal_handler_disconnect(drawingarea1, lcd_button_press);
 
   if (keys_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, keys_mouse_motion);
 
   if (keys_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_button_press);
+    g_signal_handler_disconnect(drawingarea1, keys_button_press);
 
   lcd_mouse_motion = 0;
   lcd_button_press = 0;
@@ -206,25 +157,33 @@ on_open_activate                       (GtkMenuItem     *menuitem,
   keys_button_press = 0;
 
   if (pixbuf != NULL)
-    {
-      g_object_unref(pixbuf);
-      pixbuf = NULL;
-      clear_skin_infos();
-    }
+    erase_rubberbox(drawingarea1);
 
   gtk_statusbar_pop(GTK_STATUSBAR(statusbar), 1);
 
-  filesel = create_filesel();
+  filesel = create_filesel(_("Select skin"), GTK_FILE_CHOOSER_ACTION_OPEN, FALSE);
 
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select skin"));
-
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-                      GTK_SIGNAL_FUNC(on_filesel_open_ok_clicked),
-                      NULL);
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_open_response), NULL);
 
   gtk_widget_show(filesel);
+}
+
+
+/* File selector to save the current skin */
+static GtkWidget *
+create_save_filesel(const gchar *title)
+{
+  GtkWidget *filesel = create_filesel(title, GTK_FILE_CHOOSER_ACTION_SAVE, FALSE);
+
+  if (skin_infos.skin_path != NULL)
+    {
+      gchar *name = g_path_get_basename(skin_infos.skin_path);
+
+      gtk_file_chooser_set_current_name(GTK_FILE_CHOOSER(filesel), name);
+      g_free(name);
+    }
+
+  return filesel;
 }
 
 
@@ -256,15 +215,9 @@ on_save_as_activate                    (GtkMenuItem     *menuitem,
   if(pixbuf == NULL)
     return;
 
-  filesel = create_filesel();
+  filesel = create_save_filesel(_("Select destination file"));
   
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select destination file"));
-
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-		      GTK_SIGNAL_FUNC(on_filesel_save_as_ok_clicked),
-		      user_data);
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_save_as_response), user_data);
   
   gtk_widget_show(filesel);
 }
@@ -279,15 +232,10 @@ on_vti_v21_activate                    (GtkMenuItem     *menuitem,
   if(pixbuf == NULL)
     return;
   
-  filesel = create_filesel();
+  filesel = create_save_filesel(_("Select destination file -- VTi v2.1 export"));
   
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select destination file -- VTi v2.1 export"));
-  
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-		      GTK_SIGNAL_FUNC(on_filesel_vti_export_ok_clicked),
-		      GUINT_TO_POINTER(EXPORT_VTI_2_1));
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_vti_export_response),
+		   GUINT_TO_POINTER(EXPORT_VTI_2_1));
   
   gtk_widget_show(filesel);
 }
@@ -302,15 +250,10 @@ on_vti_v25_activate                    (GtkMenuItem     *menuitem,
   if(pixbuf == NULL)
     return;
 
-  filesel = create_filesel();
+  filesel = create_save_filesel(_("Select destination file -- VTi v2.5 export"));
   
-  gtk_window_set_title(GTK_WINDOW(filesel), _("Select destination file -- VTi v2.5 export"));
-
-  gtk_file_selection_complete(GTK_FILE_SELECTION(filesel), "*.skn");
-  
-  gtk_signal_connect (GTK_OBJECT(GTK_FILE_SELECTION(filesel)->ok_button), "clicked",
-		      GTK_SIGNAL_FUNC(on_filesel_vti_export_ok_clicked),
-		      GUINT_TO_POINTER(EXPORT_VTI_2_5));
+  g_signal_connect(filesel, "response", G_CALLBACK(on_filesel_vti_export_response),
+		   GUINT_TO_POINTER(EXPORT_VTI_2_5));
   
   gtk_widget_show(filesel);
 }
@@ -461,20 +404,16 @@ on_lcd_position_activate               (GtkMenuItem     *menuitem,
 
 
   if (lcd_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, lcd_mouse_motion);
 
   if (lcd_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  lcd_button_press);
+    g_signal_handler_disconnect(drawingarea1, lcd_button_press);
 
   if (keys_mouse_motion != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_mouse_motion);
+    g_signal_handler_disconnect(drawingarea1, keys_mouse_motion);
 
   if (keys_button_press != 0)
-    gtk_signal_disconnect(GTK_OBJECT(drawingarea1),
-			  keys_button_press);
+    g_signal_handler_disconnect(drawingarea1, keys_button_press);
 
   lcd_mouse_motion = 0;
   lcd_button_press = 0;
@@ -504,16 +443,14 @@ on_lcd_position_activate               (GtkMenuItem     *menuitem,
 
 
   if (lcd_mouse_motion == 0)
-    lcd_mouse_motion = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					  "motion_notify_event",
-					  (GtkSignalFunc)mouse_motion,
-					  GUINT_TO_POINTER(ACTION_LCD_COORDS));
+    lcd_mouse_motion = g_signal_connect(drawingarea1, "motion_notify_event",
+					 G_CALLBACK(mouse_motion),
+					 GUINT_TO_POINTER(ACTION_LCD_COORDS));
   
   if (lcd_button_press == 0)
-    lcd_button_press = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					  "button_press_event",
-					  (GtkSignalFunc)button_press,
-					  GUINT_TO_POINTER(ACTION_LCD_COORDS));
+    lcd_button_press = g_signal_connect(drawingarea1, "button_press_event",
+					 G_CALLBACK(button_press),
+					 GUINT_TO_POINTER(ACTION_LCD_COORDS));
 }
 
 
@@ -565,22 +502,21 @@ on_key_positions_activate              (GtkMenuItem     *menuitem,
   sel = gtk_tree_view_get_selection(GTK_TREE_VIEW(view));
   gtk_tree_selection_set_mode(sel, GTK_SELECTION_SINGLE);
 
-  gtk_widget_show(list_keys_dialog);
-
   g_signal_connect(G_OBJECT(sel), "changed",
 		   G_CALLBACK(on_list_keys_selection_changed), NULL);
+  select_key(0);
+
+  gtk_widget_show(list_keys_dialog);
 
   if (keys_mouse_motion == 0)
-    keys_mouse_motion = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					   "motion_notify_event",
-					   (GtkSignalFunc)mouse_motion,
-					   NULL);
+    keys_mouse_motion = g_signal_connect(drawingarea1, "motion_notify_event",
+					 G_CALLBACK(mouse_motion),
+					 NULL);
   
   if (keys_button_press == 0)
-    keys_button_press = gtk_signal_connect(GTK_OBJECT(drawingarea1),
-					   "button_press_event",
-					   (GtkSignalFunc)button_press,
-					   NULL);
+    keys_button_press = g_signal_connect(drawingarea1, "button_press_event",
+					 G_CALLBACK(button_press),
+					 NULL);
 }
 
 
@@ -623,7 +559,7 @@ on_main_window_delete_destroy_event            (GtkWidget       *widget,
 
 
 void
-on_tb_properties_clicked               (GtkButton       *button,
+on_tb_properties_clicked               (GtkToolButton   *button,
                                         gpointer         user_data)
 {
   if(pixbuf == NULL)
@@ -634,7 +570,7 @@ on_tb_properties_clicked               (GtkButton       *button,
 
 
 void
-on_tb_lcd_pos_clicked                  (GtkButton       *button,
+on_tb_lcd_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data)
 {
   if(pixbuf == NULL)
@@ -645,7 +581,7 @@ on_tb_lcd_pos_clicked                  (GtkButton       *button,
 
 
 void
-on_tb_key_pos_clicked                  (GtkButton       *button,
+on_tb_key_pos_clicked                  (GtkToolButton   *button,
                                         gpointer         user_data)
 {
   if(pixbuf == NULL)
@@ -659,23 +595,13 @@ on_tb_key_pos_clicked                  (GtkButton       *button,
  * FILESEL
  */
 
-gboolean
-on_filesel_delete_destroy_event                (GtkWidget       *widget,
-						GdkEvent        *event,
-						gpointer         user_data)
-{
-  gtk_widget_destroy(widget);
-
-  return FALSE;
-}
-
-
-static char* convert_image_to_jpeg(char *filename)
+static char* convert_image_to_jpeg(const char *filename)
 {
   GdkPixbuf *img;
   GError *error = NULL;
   gboolean status;
-  gchar *s, *d;
+  gchar *s;
+  const gchar *d;
   
   /* Load image */
   img = gdk_pixbuf_new_from_file(filename, &error);
@@ -699,10 +625,21 @@ static char* convert_image_to_jpeg(char *filename)
       return s;
     }	
   
+  /* JPEG has no transparency: use a white background */
+  if(gdk_pixbuf_get_has_alpha(img))
+    {
+      int w = gdk_pixbuf_get_width(img);
+      int h = gdk_pixbuf_get_height(img);
+      GdkPixbuf *rgb = gdk_pixbuf_new(GDK_COLORSPACE_RGB, FALSE, 8, w, h);
+
+      gdk_pixbuf_fill(rgb, 0xffffffff);
+      gdk_pixbuf_composite(img, rgb, 0, 0, w, h, 0, 0, 1, 1, GDK_INTERP_NEAREST, 255);
+      g_object_unref(img);
+      img = rgb;
+    }
+
   /* Replace filename extension by jpg */
-  s = g_strdup(filename);
-  d = strrchr(s, '.');
-  strcpy(++d, "jpg");
+  s = g_strdup_printf("%.*s.jpg", (int)(d - filename), filename);
   
   /* Save image as JPEG */
   status = gdk_pixbuf_save (img, s, "jpeg", &error, "quality", "100", NULL);
@@ -711,83 +648,93 @@ static char* convert_image_to_jpeg(char *filename)
       fprintf(stderr, "Failed to save pixbuf file: %s: %s\n", filename, error->message);
       g_error_free(error);
       g_object_unref(img);
+      g_free(s);
       return NULL;
     }
   
+  g_object_unref(img);
   return s;
 }
 
 void
-on_filesel_new_ok_clicked                  (GtkButton       *button,
-					    gpointer         user_data)
+on_filesel_new_response                (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         user_data)
 {
   FILE *fp = NULL;
-  const char *fn = NULL;
+  gchar *fn = close_filesel(GTK_WIDGET(dialog), response);
   gchar *s;
 
-  fn = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
-  
-  if (fn != NULL)
+  if (fn == NULL)
+    return;
+
+  unload_skin();
+
+  s = convert_image_to_jpeg(fn);
+  if (s != NULL)
     {
-      s = convert_image_to_jpeg((char *)fn);
-      if(s != NULL)
+      /* show the image as it will be saved in the skin */
+      fp = fopen(s, "rb");
+      if (fp != NULL)
 	{
-	  fp = fopen(fn, "rb");
-	  if (fp != NULL)
+	  if (load_image(fp) == 0)
 	    {
-	      if (load_image(fp) == 0)
-		{
-		  skin_infos.changed = 1;
-		  skin_infos.type = SKIN_TYPE_NEW;
-		  skin_infos.jpeg_path = strdup(s);	//strdup(jpeg);
-		  g_free(s);
-		}
-	      
-	      fclose(fp);
+	      skin_infos.changed = 1;
+	      skin_infos.type = SKIN_TYPE_NEW;
+	      skin_infos.jpeg_path = strdup(s);
 	    }
+
+	  fclose(fp);
 	}
+      g_free(s);
     }
-  
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+
+  if (pixbuf == NULL)
+    {
+      gchar *name = g_path_get_basename(fn);
+
+      sbar_print(_("Unable to load %s"), name);
+      g_free(name);
+    }
+
+  g_free(fn);
   on_properties_activate(NULL ,NULL);
 }
 
 
 void
-on_filesel_open_ok_clicked                  (GtkButton       *button,
-					     gpointer         user_data)
+on_filesel_open_response               (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         user_data)
 {
-  const char *skin = NULL;
+  gchar *skin = close_filesel(GTK_WIDGET(dialog), response);
 
-  skin = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
+  if (skin == NULL)
+    return;
 
-  if (skin != NULL)
-    {
-      if(load_skin(skin) == 0)
-	skin_infos.changed = 1;
-    }
+  if(load_skin(skin) == 0)
+    skin_infos.changed = 1;
 
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+  g_free(skin);
 
   on_properties_activate(NULL, NULL);
 }
 
 
 void
-on_filesel_save_as_ok_clicked                  (GtkButton       *button,
-						gpointer         user_data)
+on_filesel_save_as_response            (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         user_data)
 {
-  const char *path = NULL;
+  gchar *path = close_filesel(GTK_WIDGET(dialog), response);
 
-  path = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
+  if (path == NULL)
+    return;
 
-  if (path != NULL)
-    {
-      if (write_skin_as(path) == 0)
-	skin_infos.changed = 0;
-    }
+  if (write_skin_as(path) == 0)
+    skin_infos.changed = 0;
 
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+  g_free(path);
 
   switch(GPOINTER_TO_UINT(user_data))
     {
@@ -807,12 +754,11 @@ on_filesel_save_as_ok_clicked                  (GtkButton       *button,
 
 
 void
-on_filesel_vti_export_ok_clicked                  (GtkButton       *button,
-						   gpointer         version)
+on_filesel_vti_export_response         (GtkDialog       *dialog,
+                                        gint             response,
+                                        gpointer         version)
 {
-  const char *path = NULL;
-  
-  path = gtk_file_selection_get_filename(GTK_FILE_SELECTION(lookup_widget(GTK_WIDGET(button), "filesel")));
+  gchar *path = close_filesel(GTK_WIDGET(dialog), response);
   
   if (path != NULL)
     {
@@ -823,15 +769,7 @@ on_filesel_vti_export_ok_clicked                  (GtkButton       *button,
 	}
     }
   
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
-}
-
-
-void
-on_filesel_cancel_clicked               (GtkButton       *button,
-                                        gpointer         user_data)
-{
-  gtk_widget_destroy(lookup_widget(GTK_WIDGET(button), "filesel"));
+  g_free(path);
 }
 
 /* Backing pixbuf for drawing area */
@@ -848,39 +786,16 @@ on_drawingarea1_configure_event        (GtkWidget       *widget,
 
 /* Redraw the screen from the backing pixbuf */
 gboolean
-on_drawingarea1_expose_event           (GtkWidget       *widget,
-                                        GdkEventExpose  *event,
+on_drawingarea1_draw                   (GtkWidget       *widget,
+                                        cairo_t         *cr,
                                         gpointer         user_data)
 {
-  GdkRect rect;
-
   if(pixbuf == NULL)
     return FALSE;
 
-  memcpy(&rect, &(event->area), sizeof(GdkRectangle));
-  /*
-  if (rect.x < 0) 
-    rect.x = 0;
-  if (rect.y < 0) 
-    rect.y = 0;	
-  */
-  if (rect.x > (gint)skin_infos.width - 1) 
-    rect.x = (gint)skin_infos.width - 1;
-  if (rect.y > (gint)skin_infos.height - 1) 
-    rect.y = (gint)skin_infos.height - 1;
-
-  if (rect.x + rect.w > (gint)skin_infos.width - 1) 
-    rect.w = (gint)skin_infos.width - rect.x - 1;
-  if (rect.y + rect.h > (gint)skin_infos.height - 1) 
-    rect.h = (gint)skin_infos.height - rect.y - 1;
-  
-  gdk_draw_pixbuf(widget->window,
-		  widget->style->fg_gc[GTK_WIDGET_STATE(widget)],
-		  pixbuf, 
-		  rect.x, rect.y,
-		  rect.x, rect.y,
-		  rect.w, rect.h,
-		  GDK_RGB_DITHER_NONE, 0, 0);
+  gdk_cairo_set_source_pixbuf(cr, pixbuf, 0, 0);
+  cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST); /* for HiDPI screens */
+  cairo_paint(cr);
   
   return TRUE;
 }

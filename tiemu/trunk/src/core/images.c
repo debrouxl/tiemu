@@ -52,6 +52,7 @@
 #include "ti68k_def.h"
 #include "images.h"
 #include "hwpm.h"
+#include "timem.h"
 #include "logging.h"
 
 #define is_num(c)   isdigit(c)
@@ -65,6 +66,74 @@ int			img_loaded = 0;
 int			img_changed = 0;
 
 static int get_rom_version(char *ptr, int size, char *version);
+
+/*
+	Raw TIB files (such as PedRom) are handled here and not by libtifiles, which
+	doesn't recognize them (seen with 1.1.8~git20240415): it looks for the
+	signature with a function which clears the buffer from the first null byte.
+*/
+#define TIB_SIGN		"Advanced Mathematics Software"
+#define TIB_SIGN_OFS	22
+#define TIB_DEVICE_OFS	8
+#define TIB_MAX_SIZE	(4 << 20)	// size of the biggest FLASH
+
+static int is_a_raw_tib_file(const char *filename)
+{
+	char buf[TIB_SIGN_OFS + sizeof(TIB_SIGN) - 1];
+	FILE *f;
+	int ret;
+
+	if(!g_file_test(filename, G_FILE_TEST_IS_REGULAR))
+		return 0;
+
+	f = fopen(filename, "rb");
+	if(f == NULL)
+		return 0;
+
+	ret = (fread(buf, 1, sizeof(buf), f) == sizeof(buf)) &&
+		!memcmp(buf + TIB_SIGN_OFS, TIB_SIGN, sizeof(TIB_SIGN) - 1);
+	fclose(f);
+
+	return ret;
+}
+
+// Same as tifiles_file_read_flash: fill 'content', or release it on error
+static int read_raw_tib_file(const char *filename, FlashContent *content)
+{
+	gchar *data;
+	gsize length;
+
+	if(!g_file_get_contents(filename, &data, &length, NULL))
+	{
+		tifiles_content_delete_flash(content);
+		return ERR_CANT_OPEN;
+	}
+
+	// the ROM base address is read from the boot vectors, at offset BO
+	if(length < BO + 256 || length >= TIB_MAX_SIZE)
+	{
+		g_free(data);
+		tifiles_content_delete_flash(content);
+		return ERR_INVALID_UPGRADE;
+	}
+
+	switch(data[TIB_DEVICE_OFS])
+	{
+		case 1:		// TI92+
+		case 8:		// V200
+			content->device_type = DEVICE_TYPE_92P;
+		break;
+		case 3:		// TI89
+		case 9:		// Titanium
+			content->device_type = DEVICE_TYPE_89;
+		break;
+	}
+
+	content->data_part = (uint8_t *)data;
+	content->data_length = length;
+
+	return 0;
+}
 
 /*
 	Utility functions
@@ -84,7 +153,7 @@ int ti68k_is_a_rom_file(const char *filename)
 
 int ti68k_is_a_tib_file(const char *filename)
 {
-	return tifiles_file_is_os(filename);
+	return is_a_raw_tib_file(filename) || tifiles_file_is_os(filename);
 }
 
 int ti68k_is_a_img_file(const char *filename)
@@ -150,6 +219,58 @@ void ti68k_display_img_infos(IMG_INFO *s)
 }
 
 /*
+	Check that a ROM dump can be used: size, reset vector and ROM base address
+	have to match the calculator.
+*/
+static int check_rom_infos(IMG_INFO *rom)
+{
+	uint32_t ssp = rd_long((uint8_t *)&rom->data[0]);
+	uint32_t pc = rd_long((uint8_t *)&rom->data[4]) & 0xffffff;
+	int size_ok, base_ok;
+
+	switch(rom->calc_type)
+	{
+	case TI92:
+		size_ok = (rom->size <= 2*MB);
+		base_ok = (rom->rom_base == 0x20 || rom->rom_base == 0x40);
+		break;
+	// more than 2 MB: V200 or Titanium ROM, patched for these calculators
+	case TI92p:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_TI92P >> 16);
+		break;
+	case TI89:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_TI89 >> 16);
+		break;
+	// less than 4 MB: will be completed
+	case V200:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_V200 >> 16);
+		break;
+	case TI89t:
+		size_ok = (rom->size >= 2*MB);
+		base_ok = (rom->rom_base == ROM_BASE_TI89T >> 16);
+		break;
+	default:	// unknown hardware ID
+		return ERR_INVALID_ROM;
+	}
+
+	if(!size_ok)
+		return ERR_INVALID_ROM_SIZE;
+
+	// the initial stack has to be in the RAM area, at an even address
+	if((ssp & 1) || ssp >= 2*MB)
+		return ERR_INVALID_ROM;
+
+	// the first instruction has to be in the ROM, at an even address
+	if(!base_ok || (pc & 1) || pc - (rom->rom_base << 16) >= (uint32_t)rom->size)
+		return ERR_INVALID_ROM;
+
+	return 0;
+}
+
+/*
 	Get some information on the ROM dump:
 	- size
 	- ROM base address
@@ -164,6 +285,8 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
 {
   	FILE *file;
     HW_PARM_BLOCK hwblock;
+	long size;
+	int err;
 
 	// No filename, exits
     if(!strcmp(g_basename(filename), ""))
@@ -179,24 +302,29 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
 
   	// Retrieve ROM size
   	fseek(file, 0, SEEK_END);
-  	rom->size = ftell(file);
+  	size = ftell(file);
   	fseek(file, 0, SEEK_SET);
 
-  	if(rom->size < 256) 
-    	return ERR_INVALID_ROM_SIZE;
-	if (rom->size == 8*MB)
+	if (size == 8*MB)
 	{
 	  // TiLP used to dump 8 MB images for HW4, try to load them anyway.
 	  tiemu_info(_("Warning: truncating 8 MB image to 4 MB: <%s>"), filename);
-	  rom->size = 4*MB;
+	  size = 4*MB;
 	}
-  	if (rom->size > 4*MB)
+	if (size != 1*MB && size != 2*MB && size != 4*MB)
+	{
+		fclose(file);
     	return ERR_INVALID_ROM_SIZE;
+	}
+	rom->size = size;
   
 	if(rom->data == NULL)
   		rom->data = malloc(rom->size + 4);
 	if(rom->data == NULL)
+	{
+		fclose(file);
 		return ERR_MALLOC;
+	}
 	memset(rom->data, 0xff, rom->size);
 	if (fread(rom->data, 1, rom->size, file) < (size_t)rom->size)
 	{
@@ -224,7 +352,7 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
     else
     {
         // Get hw param block to determine calc type & hw type
-        if(ti68k_get_hw_param_block((uint8_t*)rom->data, rom->rom_base, 
+        if(ti68k_get_hw_param_block((uint8_t*)rom->data, rom->size, rom->rom_base, 
 				    &hwblock) == -1)
 	    return ERR_INVALID_ROM;
         ti68k_display_hw_param_block(&hwblock);
@@ -242,10 +370,16 @@ int ti68k_get_rom_infos(const char *filename, IMG_INFO *rom, int preload)
         {
             if(hwblock.len < 24)
                 rom->hw_type = HW1;
+            else if(hwblock.gateArray > HW4)
+                return ERR_INVALID_ROM;	// would be refused as an image
             else
                 rom->hw_type = (char)hwblock.gateArray;
         }
     }
+
+	err = check_rom_infos(rom);
+	if(err)
+		return err;
 
 	if(!preload)
 		free(rom->data);
@@ -266,6 +400,7 @@ int ti68k_get_tib_infos(const char *filename, IMG_INFO *tib, int preload)
 	FlashContent *content;
 	FlashContent *ptr;
 	int nheaders = 0;
+	int raw;
 	int i;
 
 	// No filename, exits
@@ -273,15 +408,16 @@ int ti68k_get_tib_infos(const char *filename, IMG_INFO *tib, int preload)
 	   return ERR_CANT_OPEN;
 
 	// Check valid file
-	if(!tifiles_file_is_ti(filename))
+	raw = is_a_raw_tib_file(filename);
+	if(!raw && !tifiles_file_is_ti(filename))
 		return ERR_NOT_TI_FILE;
 		
-	if(!tifiles_file_is_os(filename))
+	if(!raw && !tifiles_file_is_os(filename))
 		return ERR_INVALID_UPGRADE;
 
 	// Load file
 	content = tifiles_content_create_flash(CALC_TI89);
-	if(tifiles_file_read_flash(filename, content) != 0)
+	if((raw ? read_raw_tib_file(filename, content) : tifiles_file_read_flash(filename, content)) != 0)
         return ERR_INVALID_UPGRADE;
 	
 	// count headers
@@ -343,6 +479,25 @@ int ti68k_get_tib_infos(const char *filename, IMG_INFO *tib, int preload)
 }
 
 /*
+	Check the header of an image. The previous versions could write a bad one,
+	from a damaged ROM dump.
+*/
+static int is_img_header_valid(IMG_INFO *ri)
+{
+	switch(ri->calc_type)
+	{
+	case TI92: case TI89: case TI92p: case V200: case TI89t:
+		break;
+	default:
+		return 0;
+	}
+
+	return !strncmp(ri->signature, IMG_SIGN, sizeof(ri->signature)) &&
+		ri->size > 0 && ri->size <= 4*MB && ri->header_size > 0 &&
+		ri->hw_type >= 0 && ri->hw_type <= HW4 && ri->rom_base != 0;
+}
+
+/*
 	Try to get some information on the ROM dump:
 	- size
 	- ROM base address
@@ -386,8 +541,7 @@ int ti68k_get_img_infos(const char *filename, IMG_INFO *ri)
     *ri = ri32;
 
 	// below is patch from Lionel
-    if(strcmp(ri->signature, IMG_SIGN) || ri->size > 4*MB || ri->calc_type > CALC_MAX
-       || ri->header_size == 0 || ri->hw_type > 4 || ri->rom_base == 0)
+    if(!is_img_header_valid(ri))
     {
       // In addition to plain invalid files, this may happen if the image was
       // created on a 64-bit platform with TIEmu <= 3.03.
@@ -413,11 +567,11 @@ int ti68k_get_img_infos(const char *filename, IMG_INFO *ri)
         ri->hw_type = ri64.hw_type;
         ri->rom_base = ri64.rom_base;
           
-        if(strcmp(ri->signature, IMG_SIGN) || ri->size > 4*MB || ri->calc_type > CALC_MAX
-           || ri->header_size == 0 || ri->hw_type > 4 || ri->rom_base == 0)
+        if(!is_img_header_valid(ri))
         {
           // Nope, it still doesn't seem to be a TIEmu image.
           tiemu_warning("Bad image: <%s>\n", filename);
+          fclose(f);
           return ERR_INVALID_UPGRADE;
         }
         else {
@@ -870,9 +1024,9 @@ int ti68k_load_image(const char *filename)
 	{
 		HW_PARM_BLOCK hwblock;
 
-		ti68k_get_hw_param_block((uint8_t *)img->data, img->rom_base, 
-					 &hwblock);
-		ti68k_display_hw_param_block(&hwblock);
+		if(ti68k_get_hw_param_block((uint8_t *)img->data, img->size, img->rom_base, 
+					 &hwblock) == 0)
+			ti68k_display_hw_param_block(&hwblock);
 	}
 #endif
 
@@ -910,7 +1064,7 @@ int ti68k_load_upgrade(const char *filename)
 	err = ti68k_get_tib_infos(filename, &tib, !0);
 	if(err)
     {
-		free(img->data);
+		free(tib.data);	// the data of the image are already released
       	tiemu_info(_("Unable to get information on FLASH upgrade: <%s>"), filename);
       	return err;
     }
@@ -956,6 +1110,8 @@ int ti68k_unload_image_or_upgrade(void)
 /*
     Search for ROM dumps or FLASH upgrades in a given directory 
 	and converts them into images (note: original file is deleted !).
+	The files which can't be converted are kept and skipped: the error of the
+	first one is returned.
 */
 int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
 {
@@ -963,7 +1119,7 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
 	GError *error = NULL;
 	G_CONST_RETURN gchar *dirent;
     gchar *path;
-    int ret;
+    int ret, err = 0;
     gchar *dstname;
 
     // Search for  files and convert them
@@ -985,13 +1141,8 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
         {
             ret = ti68k_convert_rom_to_image(path, dst_dir, &dstname);
 			if(ret)
-				{
-					g_free(dstname);
-					g_free(path);
-					return ret;
-						}
-
-            if(erase)
+				err = err ? err : ret;
+            else if(erase)
                 unlink(path);
 
             g_free(dstname);
@@ -1001,13 +1152,8 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
         {
             ret = ti68k_convert_tib_to_image(path, dst_dir, &dstname, -1);
 			if(ret)
-				{
-					g_free(dstname);
-					g_free(path);
-				return ret;
-					}
-
-            if(erase)
+				err = err ? err : ret;
+            else if(erase)
                 unlink(path);
 
             g_free(dstname);
@@ -1018,7 +1164,7 @@ int ti68k_scan_files(const char *src_dir, const char *dst_dir, int erase)
 
     g_dir_close(dir);
 
-    return 0;
+    return err;
 }
 
 /*
@@ -1076,11 +1222,15 @@ int ti68k_scan_images(const char *dirname, const char *filename)
 				if(ret)
 				{
 					tiemu_warning(_("Can not get ROM/update info: <%s>"), path);
-					break;
+					g_free(path);
+					continue;
 				}
 			}
             else
+			{
+				g_free(path);
 				continue;
+			}
 
 			str = g_strdup_printf("%iKB", (int)(img.size >> 10));
 
@@ -1117,6 +1267,22 @@ int ti68k_scan_images(const char *dirname, const char *filename)
   	- size: the size of the buffer
   	- version: the returned string version
 */
+/* Is this the start of a date like "October 20, 1995"? */
+static int is_month(const char *ptr)
+{
+	static const char *const months[] = {
+		"January ", "February ", "March ", "April ", "May ", "June ", "July ",
+		"August ", "September ", "October ", "November ", "December "
+	};
+	size_t i;
+
+	for(i = 0; i < sizeof(months) / sizeof(months[0]); i++)
+		if(!strncmp(ptr, months[i], strlen(months[i])))
+			return 1;
+
+	return 0;
+}
+
 static int get_rom_version(char *ptr, int size, char *version)
 {
   	int i;
@@ -1149,6 +1315,11 @@ static int get_rom_version(char *ptr, int size, char *version)
 	  is_alnum(ptr[i+6]) && is_alnum(ptr[i+7]) && is_alnum(ptr[i+8]) && 
 	  is_alnum(ptr[i+9]) && is_alnum(ptr[i+10]) && is_alnum(ptr[i+11]))
 	  	break;
+
+      // the shorter months are followed by a space within these 8 characters
+      if (is_num(ptr[i]) && (ptr[i+1]=='.') && is_num(ptr[i+2]) && 
+	  (ptr[i+3]==0) && is_month(ptr+i+4))
+	  	break;
     }
   
   	if (i < size-16) 
@@ -1171,7 +1342,7 @@ static int get_rom_version(char *ptr, int size, char *version)
 }
 
 /*
-    Returns the first found image
+    Returns the first found image which can be loaded
 */
 int ti68k_find_image(const char *dirname, char **dst_name)
 {
@@ -1180,6 +1351,7 @@ int ti68k_find_image(const char *dirname, char **dst_name)
 	G_CONST_RETURN gchar *dirent;
     int ret = 0;
     char *filename;
+	IMG_INFO img;
     
     if(dst_name != NULL)
 	    *dst_name = NULL;
@@ -1203,6 +1375,13 @@ int ti68k_find_image(const char *dirname, char **dst_name)
             continue;
 
         filename = g_strconcat(dirname, dirent, NULL);
+		if(ti68k_get_img_infos(filename, &img))
+		{
+			g_free(filename);
+			filename = NULL;
+			continue;
+		}
+
         ret = !0;
         break;
     }

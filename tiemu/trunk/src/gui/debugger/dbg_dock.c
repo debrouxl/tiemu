@@ -39,17 +39,12 @@
 
 #include <string.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <gdk/gdkkeysyms.h>
-
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
 
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -57,48 +52,37 @@
 
 DbgHandleBoxes dbghb = { 0 };
 
-static GtkWidget* gtk_widget_get_child_(GtkWidget* widget)
-{
-	GtkWidget *child = gtk_bin_get_child(GTK_BIN(widget));
-	return child;
-}
-
 static void gtk_widget_reparent_(GtkWidget* dst, GtkWidget* src)
 {
-	GtkWidget *child = gtk_widget_get_child_(src);
+	GtkWidget *child = gtk_bin_get_child(GTK_BIN(src));
 
-#if 1
-	gtk_widget_reparent(child, dst);
-#else
 	g_object_ref(child);
 	gtk_container_remove(GTK_CONTAINER(src), child);
 	gtk_container_add(GTK_CONTAINER(dst), child);
 	g_object_unref(child);
-#endif
 }
 
 GtkWidget* dbgdock_create_window(void)
 {
-	GladeXML  *xml;
+	GtkBuilder  *builder;
 	GtkWidget *dbox;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_dock-2.glade"), "dbgdock_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_dock.ui", "dbgdock_window", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "dbgdock_window");
+	dbox = ui_builder_get_widget(builder, "dbgdock_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	dbghb.stack = glade_xml_get_widget(xml, "frame1");
-	dbghb.regs  = glade_xml_get_widget(xml, "frame2");
-	dbghb.bkpts = glade_xml_get_widget(xml, "frame3");
-	dbghb.code  = glade_xml_get_widget(xml, "frame4");
-	dbghb.mem   = glade_xml_get_widget(xml, "frame5");
-	dbghb.heap  = glade_xml_get_widget(xml, "frame6");
+	dbghb.stack = ui_builder_get_widget(builder, "frame1");
+	dbghb.regs  = ui_builder_get_widget(builder, "frame2");
+	dbghb.bkpts = ui_builder_get_widget(builder, "frame3");
+	dbghb.code  = ui_builder_get_widget(builder, "frame4");
+	dbghb.mem   = ui_builder_get_widget(builder, "frame5");
+	dbghb.heap  = ui_builder_get_widget(builder, "frame6");
+	g_object_unref(builder);
 
 	// re-attach window childs to dock and destroy parent window
 	gtk_widget_reparent_(dbghb.stack, dbgw.stack);
@@ -156,22 +140,22 @@ void dbgdock_set_sensitivity(int state)
 
 void dbgdock_show_all(int all)
 {
-	if(!GTK_WIDGET_VISIBLE(dbgw.dock) && all)
+	if(!gtk_widget_get_visible(dbgw.dock) && all)
         gtk_widget_show(dbgw.dock);
 
-	if(GTK_WIDGET_VISIBLE(dbgw.iop))
+	if(gtk_widget_get_visible(dbgw.iop))
         gtk_window_iconify(GTK_WINDOW(dbgw.iop));
-	if(GTK_WIDGET_VISIBLE(dbgw.pclog))
+	if(gtk_widget_get_visible(dbgw.pclog))
         gtk_window_iconify(GTK_WINDOW(dbgw.pclog));
 }
 
 void dbgdock_hide_all(int all)
 {
-	if(GTK_WIDGET_VISIBLE(dbgw.dock) && all)
+	if(gtk_widget_get_visible(dbgw.dock) && all)
         gtk_widget_hide(dbgw.dock);
 
-    if(GTK_WIDGET_VISIBLE(dbgw.pclog))
+    if(gtk_widget_get_visible(dbgw.pclog))
         gtk_widget_hide(dbgw.pclog);
-	if(GTK_WIDGET_VISIBLE(dbgw.iop))
+	if(gtk_widget_get_visible(dbgw.iop))
         gtk_widget_hide(dbgw.iop);
 }

@@ -25,11 +25,11 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <string.h>
 
 #include "intl.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "paths.h"
 #include "device.h"
 #include "refresh.h"
@@ -47,25 +47,25 @@ static GtkWidget* comm_port;
 
 gint display_device_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *data;
 	gint result;
 	int err;
 
-	xml = glade_xml_new(tilp_paths_build_glade("device-2.glade"), "device_dbox", PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("device.ui", "device_dbox", "adjustment1", "adjustment2", NULL);
+	if (!builder)
 		g_error(_("comm.c: GUI loading failed !\n"));
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
-	dbox = glade_xml_get_widget(xml, "device_dbox");
+	dbox = ui_builder_get_widget(builder, "device_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 
-	lbl = glade_xml_get_widget(xml, "label7");
+	lbl = ui_builder_get_widget(builder, "label7");
 
 	// Cable  
-	data = comm_cable = glade_xml_get_widget(xml, "combobox1");
+	data = comm_cable = ui_builder_get_widget(builder, "combobox1");
 	switch (linkp.cable_model) 
 	{
 	case CABLE_NUL:
@@ -110,7 +110,7 @@ gint display_device_dbox()
 	}
 
 	// Port
-	data = comm_port = glade_xml_get_widget(xml, "combobox2");
+	data = comm_port = ui_builder_get_widget(builder, "combobox2");
 	switch (linkp.cable_port) 
 	{
 	case PORT_0:
@@ -131,11 +131,11 @@ gint display_device_dbox()
 	}
 
 	// Timeout
-	data = glade_xml_get_widget(xml, "spinbutton_comm_timeout");
+	data = ui_builder_get_widget(builder, "spinbutton_comm_timeout");
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(data), linkp.cable_timeout);
 	
 	// Delay
-	data = glade_xml_get_widget(xml, "spinbutton_comm_delay");
+	data = ui_builder_get_widget(builder, "spinbutton_comm_delay");
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(data), linkp.cable_delay);
 
 	// Data exchange
@@ -151,10 +151,10 @@ gint display_device_dbox()
 	case GTK_RESPONSE_OK:
 		ti68k_linkport_unconfigure();
 
-		data = glade_xml_get_widget(xml, "spinbutton_comm_delay");
+		data = ui_builder_get_widget(builder, "spinbutton_comm_delay");
 		tmp.cable_delay = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(data));
 
-		data = glade_xml_get_widget(xml, "spinbutton_comm_timeout");
+		data = ui_builder_get_widget(builder, "spinbutton_comm_timeout");
 		tmp.cable_timeout =	gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(data));
 
 		memcpy(&linkp, &tmp, sizeof(DeviceOptions));
@@ -177,6 +177,7 @@ gint display_device_dbox()
 	default:
 		break;
 	}
+	g_object_unref(builder);
 	gtk_widget_destroy(dbox);
 	return 0;
 }

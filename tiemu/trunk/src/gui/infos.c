@@ -28,31 +28,29 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "intl.h"
 #include "paths.h"
 #include "skinops.h"
 #include "ti68k_int.h"
+#include "ui_builder.h"
 
 gint display_infos_dbox()
 {
-	GladeXML *xml;
+	GtkBuilder *builder;
 	GtkWidget *dbox;
 	GtkWidget *label;
 	gint result;
 	gchar *str;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("infos-2.glade"), "infos_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("infos.ui", "infos_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "infos_dbox");
+	dbox = ui_builder_get_widget(builder, "infos_dbox");
 
-	label = glade_xml_get_widget(xml, "label20");
+	label = ui_builder_get_widget(builder, "label20");
 	switch(skin_infos.type)
 	{
 	case SKIN_TYPE_TIEMU:	str = g_strdup_printf("%s", "TiEmu v2.00"); break;
@@ -63,12 +61,12 @@ gint display_infos_dbox()
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	
-	label = glade_xml_get_widget(xml, "label21");
+	label = ui_builder_get_widget(builder, "label21");
 	str = g_strdup_printf("%s", skin_infos.name);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	
-	label = glade_xml_get_widget(xml, "label22");
+	label = ui_builder_get_widget(builder, "label22");
 	if(skin_infos.author)
 	    str = g_strdup_printf("%s", skin_infos.author);
 	else
@@ -76,32 +74,33 @@ gint display_infos_dbox()
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	
-	label = glade_xml_get_widget(xml, "label23");
+	label = ui_builder_get_widget(builder, "label23");
 	str = g_strdup_printf("%s", ti68k_calctype_to_string(tihw.calc_type));
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	
-	label = glade_xml_get_widget(xml, "label24");
+	label = ui_builder_get_widget(builder, "label24");
 	str = g_strdup_printf("%s", tihw.rom_version);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	
-	label = glade_xml_get_widget(xml, "label25");
+	label = ui_builder_get_widget(builder, "label25");
 	str = g_strdup_printf("%i KB", tihw.ram_size >> 10);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	
-	label = glade_xml_get_widget(xml, "label26");
+	label = ui_builder_get_widget(builder, "label26");
 	str = g_strdup_printf("%i KB", tihw.rom_size >> 10);
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 	
-	label = glade_xml_get_widget(xml, "label27");
+	label = ui_builder_get_widget(builder, "label27");
 	str = g_strdup_printf("%s", ti68k_romtype_to_string(tihw.rom_flash));
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);
 
-	label = glade_xml_get_widget(xml, "label28");
+	label = ui_builder_get_widget(builder, "label28");
+	g_object_unref(builder);
 	str = g_strdup_printf("%s", ti68k_hwtype_to_string(tihw.hw_type));
 	gtk_label_set_text(GTK_LABEL(label), str);
 	g_free(str);

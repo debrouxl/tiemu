@@ -209,7 +209,6 @@ int fs_send_files(gchar **filenames)
 			!tifiles_file_is_tigroup(*ptr))) 
 		{
 			msg_box1(_("Error"), _("This file is not a valid TI file."));
-			g_strfreev(filenames);
 			return -1;
 		}
 

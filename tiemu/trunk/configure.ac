@@ -18,7 +18,7 @@ AC_CONFIG_FILES([
   Makefile
   build/Makefile
   build/mingw/Makefile
-  glade/Makefile
+  builder/Makefile
   help/Makefile
   man/Makefile
   misc/Makefile
@@ -73,13 +73,9 @@ PKG_CHECK_MODULES(GLIB, glib-2.0 >= 2.6.0)
 AC_SUBST(GLIB_CFLAGS)
 AC_SUBST(GLIB_LIBS)
 
-PKG_CHECK_MODULES(GTK, gtk+-2.0 >= 2.6.0)
+PKG_CHECK_MODULES(GTK, gtk+-3.0 >= 3.22.0)
 AC_SUBST(GTK_CFLAGS)
 AC_SUBST(GTK_LIBS)
-
-PKG_CHECK_MODULES(GLADE, libglade-2.0 >= 2.4.0)
-AC_SUBST(GLADE_CFLAGS)
-AC_SUBST(GLADE_LIBS)
 
 # D-Bus support
 AC_ARG_WITH(dbus, AC_HELP_STRING([--with-dbus], [Compile with D-Bus support]), [dbus=$withval], [dbus=no])
@@ -167,26 +163,6 @@ fi
 AC_SUBST(SDL_CFLAGS)
 AC_SUBST(SDL_LIBS)
 
-# KDE dialogs support
-AC_ARG_WITH(kde, AC_HELP_STRING([--with-kde], [Compile with KDE support]), [kde=$withval], [kde=no])
-if test "x$kde" = "xdefault"; then
-  case $host_os in
-    *mingw*)
-      kde=no
-      ;;
-    *)
-      kde=yes
-      ;;
-  esac
-fi
-if test "x$kde" = "xyes"; then
-        AC_PROG_CXX
-        AC_PATH_KDE
-        AC_DEFINE(WITH_KDE, 1, [Use KDE support])
-fi
-AM_CONDITIONAL(USE_KDE, test "x$kde" = "xyes")
-AC_SUBST(kde)
-
 # Ensure MSVC-compatible struct packing convention is used when
 # compiling for Win32 with gcc.
 # What flag to depends on gcc version: gcc3 uses "-mms-bitfields", while
@@ -267,12 +243,12 @@ case "$host" in
 esac
 LDFLAGS="$LDFLAGS $EXFL"
 
-# On Darwin, libglade chokes on stripped executables.
+# On Darwin, GtkBuilder does not find the callbacks of stripped executables.
 case "$host" in
   *-apple-darwin*)
     case "$CFLAGS $CXXFLAGS $LDFLAGS" in
       *" -s "*|"-s "*|*" -s"|"-s")
-         echo "warning: cannot strip libglade executables on this host"
+         echo "warning: cannot strip GtkBuilder executables on this host"
          CFLAGS=`echo "$CFLAGS"|sed 's/\( -s\)* / /g;s/^-s //g;s/ -s$//g;s/^-s$//g'`
          CXXFLAGS=`echo "$CXXFLAGS"|sed 's/\( -s\)* / /g;s/^-s //g;s/ -s$//g;s/^-s$//g'`
          LDFLAGS=`echo "$LDFLAGS"|sed 's/\( -s\)* / /g;s/^-s //g;s/ -s$//g;s/^-s$//g'`
@@ -282,7 +258,7 @@ case "$host" in
 esac
 
 # some extra flags
-CFLAGS="$CFLAGS -DGTK_DISABLE_DEPRECATED -DDEBUGGER"
+CFLAGS="$CFLAGS -DDEBUGGER"
 CXXFLAGS="$CFLAGS -fno-rtti -fno-exceptions"
 
 AC_SUBST(CFLAGS)

@@ -27,27 +27,19 @@
 #include <gtk/gtk.h>
 
 
-gboolean
-on_lcd_color_select_delete_destroy_event (GtkWidget       *widget,
-					  GdkEvent        *event,
-					  gpointer         user_data);
-
-
 void
-on_lcd_color_ok_clicked                (GtkButton       *button,
-                                        gpointer         user_data);
-
-void
-on_lcd_color_cancel_clicked            (GtkButton       *button,
-                                        gpointer         user_data);
-
-void
-on_lcd_color_help_clicked              (GtkButton       *button,
+on_lcd_color_response                  (GtkDialog       *dialog,
+                                        gint             response,
                                         gpointer         user_data);
 
 gboolean
 on_prop_dialog_delete_destroy_event            (GtkWidget       *widget,
                                         GdkEvent        *event,
+                                        gpointer         user_data);
+
+gboolean
+on_lcd_color_draw                      (GtkWidget       *widget,
+                                        cairo_t         *cr,
                                         gpointer         user_data);
 
 gboolean

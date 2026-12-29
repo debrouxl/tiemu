@@ -29,12 +29,12 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include <sys/stat.h>
 #include <string.h>
 #include <unistd.h> // unlink
 
 #include "support.h"
+#include "ui_builder.h"
 #include "intl.h"
 #include "paths.h"
 #include "ti68k_int.h"
@@ -179,24 +179,23 @@ static void clist_refresh(GtkListStore *store)
 
 gint display_romversion_dbox(gboolean file_only)
 {
-    GladeXML *xml;
+    GtkBuilder *builder;
 	GtkWidget *data;
     gint result;
     GtkListStore *store;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("romversion-2.glade"), "romversion_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("romversion.ui", "romversion_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 
     // display list box
-	dbox = glade_xml_get_widget(xml, "romversion_dbox");
+	dbox = ui_builder_get_widget(builder, "romversion_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
     
-    data = glade_xml_get_widget(xml, "clist1");
+    data = ui_builder_get_widget(builder, "clist1");
+	g_object_unref(builder);
     store = clist_create(data);
 	clist_populate(store);
     

@@ -121,139 +121,139 @@ msgstr "GNU General Public License.\n"
 msgid "Skinedit v%s -- Supported formats : TiEmu v2.00, VTiv2.1, VTiv2.5"
 msgstr "Skinedit v%s -- Formats reconnus : TiEmu v2.00, VTiv2.1, VTiv2.5"
 
-#: src/main_intf.c:73 glade/main.str:7
+#: src/main_intf.c:73 builder/main.str:7
 msgid "Skinedit"
 msgstr "Skinedit"
 
-#: src/main_intf.c:84 glade/main.str:8
+#: src/main_intf.c:84 builder/main.str:8
 msgid "_File"
 msgstr "Fichier"
 
-#: src/main_intf.c:112 glade/main.str:9
+#: src/main_intf.c:112 builder/main.str:9
 msgid "Export"
 msgstr "Exporter"
 
-#: src/main_intf.c:119 glade/main.str:10
+#: src/main_intf.c:119 builder/main.str:10
 msgid "VTi v2.1"
 msgstr "VTi v2.1"
 
-#: src/main_intf.c:123 glade/main.str:11
+#: src/main_intf.c:123 builder/main.str:11
 msgid "VTi v2.5"
 msgstr "VTi v2.5"
 
-#: src/main_intf.c:136 glade/main.str:12
+#: src/main_intf.c:136 builder/main.str:12
 msgid "_Edit"
 msgstr "Edition"
 
-#: src/main_intf.c:152 glade/main.str:13
+#: src/main_intf.c:152 builder/main.str:13
 msgid "_LCD position"
 msgstr "Emplacement LCD"
 
-#: src/main_intf.c:156 glade/main.str:14
+#: src/main_intf.c:156 builder/main.str:14
 msgid "_Key positions"
 msgstr "Emplacements des touches"
 
-#: src/main_intf.c:160 glade/main.str:15
+#: src/main_intf.c:160 builder/main.str:15
 msgid "_Help"
 msgstr "Aide"
 
-#: src/main_intf.c:167 glade/main.str:16
+#: src/main_intf.c:167 builder/main.str:16
 msgid "About"
 msgstr "A propos"
 
-#: src/main_intf.c:190 src/prop_intf.c:134 glade/main.str:17 glade/prop.str:8
+#: src/main_intf.c:190 src/prop_intf.c:134 builder/main.str:17 builder/prop.str:8
 msgid "Properties"
 msgstr "Propriétés"
 
-#: src/main_intf.c:202 glade/main.str:18
+#: src/main_intf.c:202 builder/main.str:18
 msgid "LCD"
 msgstr "LCD"
 
-#: src/main_intf.c:214 src/boxes_intf.c:38 glade/boxes.str:7 glade/main.str:19
+#: src/main_intf.c:214 src/boxes_intf.c:38 builder/boxes.str:7 builder/main.str:19
 msgid "Keys"
 msgstr "Touches"
 
-#: src/main_intf.c:343 glade/main.str:20
+#: src/main_intf.c:343 builder/main.str:20
 msgid "Select File"
 msgstr "Choisissez le fichier"
 
-#: src/prop_intf.c:38 glade/prop.str:7
+#: src/prop_intf.c:38 builder/prop.str:7
 msgid "Select Color"
 msgstr "Choisissez la couleur"
 
-#: src/prop_intf.c:159 glade/prop.str:9
+#: src/prop_intf.c:159 builder/prop.str:9
 msgid "Title : "
 msgstr "Titre : "
 
-#: src/prop_intf.c:166 glade/prop.str:10
+#: src/prop_intf.c:166 builder/prop.str:10
 msgid "Author : "
 msgstr "Auteur : "
 
-#: src/prop_intf.c:202 glade/prop.str:11
+#: src/prop_intf.c:202 builder/prop.str:11
 msgid "TI-73"
 msgstr "TI-73"
 
-#: src/prop_intf.c:210 glade/prop.str:12
+#: src/prop_intf.c:210 builder/prop.str:12
 msgid "TI-82"
 msgstr "TI-82"
 
-#: src/prop_intf.c:218 glade/prop.str:13
+#: src/prop_intf.c:218 builder/prop.str:13
 msgid "TI-83"
 msgstr "TI-83"
 
-#: src/prop_intf.c:226 glade/prop.str:14
+#: src/prop_intf.c:226 builder/prop.str:14
 msgid "TI-83+"
 msgstr "TI-83+"
 
-#: src/prop_intf.c:234 glade/prop.str:15
+#: src/prop_intf.c:234 builder/prop.str:15
 msgid "TI-92"
 msgstr "TI-92"
 
-#: src/prop_intf.c:242 glade/prop.str:16
+#: src/prop_intf.c:242 builder/prop.str:16
 msgid "TI-92 Plus"
 msgstr "TI-92 Plus"
 
-#: src/prop_intf.c:250 glade/prop.str:17
+#: src/prop_intf.c:250 builder/prop.str:17
 msgid "Voyage 200"
 msgstr "Voyage 200"
 
-#: src/prop_intf.c:258 glade/prop.str:18
+#: src/prop_intf.c:258 builder/prop.str:18
 msgid "TI-89"
 msgstr "TI-89"
 
-#: src/prop_intf.c:267 glade/prop.str:19
+#: src/prop_intf.c:267 builder/prop.str:19
 msgid "TI-86"
 msgstr "TI-86"
 
-#: src/prop_intf.c:275 glade/prop.str:20
+#: src/prop_intf.c:275 builder/prop.str:20
 msgid "TI-85"
 msgstr "TI-85"
 
-#: src/prop_intf.c:283 glade/prop.str:21
+#: src/prop_intf.c:283 builder/prop.str:21
 msgid "TI-84+"
 msgstr "TI-84+"
 
-#: src/prop_intf.c:291 glade/prop.str:22
+#: src/prop_intf.c:291 builder/prop.str:22
 msgid "Titanium"
 msgstr "Titanium"
 
-#: src/prop_intf.c:300 glade/prop.str:23
+#: src/prop_intf.c:300 builder/prop.str:23
 msgid "Calc type"
 msgstr "Calculatrice"
 
-#: src/prop_intf.c:318 glade/prop.str:24
+#: src/prop_intf.c:318 builder/prop.str:24
 msgid "High contrast"
 msgstr "Contraste élevé"
 
-#: src/prop_intf.c:327 glade/prop.str:25
+#: src/prop_intf.c:327 builder/prop.str:25
 msgid "Low contrast"
 msgstr "Contraste faible"
 
-#: src/prop_intf.c:335 glade/prop.str:26
+#: src/prop_intf.c:335 builder/prop.str:26
 msgid "Custom"
 msgstr "Personnalisé"
 
-#: src/prop_intf.c:379 glade/prop.str:27
+#: src/prop_intf.c:379 builder/prop.str:27
 msgid "LCD color"
 msgstr "Couleurs du LCD"
 
@@ -262,16 +262,21 @@ msgstr "Couleurs du LCD"
 msgid "Loaded %s (image size : %d x %d, skin version : %s)"
 msgstr "Chargé %s (taille image : %d x %d, version du skin : %s)"
 
+#: src/main_cb.c src/skinops.c
+#, c-format
+msgid "Unable to load %s"
+msgstr "Impossible de charger %s"
+
 #: src/skinops.c:699 src/skinops.c:778
 #, c-format
 msgid "Skin saved (%s)"
 msgstr "Skin enregistré (%s)"
 
-#: src/boxes_intf.c:92 glade/boxes.str:8
+#: src/boxes_intf.c:92 builder/boxes.str:8
 msgid "Save changes ?"
 msgstr "Enregistrer les modifications ?"
 
-#: src/boxes_intf.c:98 glade/boxes.str:12
+#: src/boxes_intf.c:98 builder/boxes.str:12
 msgid ""
 "The current skin has changed.\n"
 "Do you want to save your modifications ?"
@@ -279,7 +284,7 @@ msgstr ""
 "Des modifications ont été effectuées.\n"
 "Voulez-vous les enregistrer ?"
 
-#: src/boxes_intf.c:128 glade/boxes.str:9
+#: src/boxes_intf.c:128 builder/boxes.str:9
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -287,15 +292,15 @@ msgstr "Enregistrer"
 msgid "Discard"
 msgstr "Rejeter modification"
 
-#: src/boxes_intf.c:172 glade/boxes.str:11
+#: src/boxes_intf.c:172 builder/boxes.str:11
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/boxes_intf.c:234 glade/boxes.str:14
+#: src/boxes_intf.c:234 builder/boxes.str:14
 msgid "About... Skinedit"
 msgstr "A propos... Skinedit"
 
-#: src/boxes_intf.c:244 glade/boxes.str:16
+#: src/boxes_intf.c:244 builder/boxes.str:16
 msgid ""
 "Skinedit was written by Julien BLACHE <jb@tilp.info>\n"
 "Improved by Romain Lievin <roms@tilp.info>\n"
@@ -325,11 +330,11 @@ msgstr ""
 "d'ADEQUATION A UNE TACHE QUELCONQUE. Pour\n"
 "plus de détails, voir la GNU GPL."
 
-#: src/boxes_intf.c:249 glade/boxes.str:29
+#: src/boxes_intf.c:249 builder/boxes.str:29
 msgid "Skinedit infos"
 msgstr "Informations sur Skinedit"
 
-#: src/boxes_intf.c:274 glade/boxes.str:15
+#: src/boxes_intf.c:274 builder/boxes.str:15
 msgid "OK !"
 msgstr "OK !"
 
@@ -395,6 +400,6 @@ msgstr "Pixmap introuvable : %s"
 msgid "Skin exported as %s (%s)"
 msgstr "Skin exporté vers %s (%s)"
 
-#: glade/boxes.str:10
+#: builder/boxes.str:10
 msgid "Ignore"
 msgstr "Ignorer"

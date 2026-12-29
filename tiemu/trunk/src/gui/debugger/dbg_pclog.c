@@ -29,16 +29,11 @@
 #endif
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
-
-#if GTK_CHECK_VERSION(2,18,0)
-#undef GTK_WIDGET_VISIBLE
-#define GTK_WIDGET_VISIBLE(wid) (gtk_widget_get_visible(wid))
-#endif
 
 #include "intl.h"
 #include "paths.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "ti68k_int.h"
 #include "struct.h"
 #include "dbg_wnds.h"
@@ -132,22 +127,21 @@ static GtkListStore *store = NULL;
 */
 GtkWidget* dbgpclog_create_window(void)
 {
-	GladeXML *xml = NULL;
+	GtkBuilder *builder = NULL;
 	GtkWidget *dbox;
     GtkWidget *data;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_pclog-2.glade"), "dbgpclog_window",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_pclog.ui", "dbgpclog_window", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgpclog_window");
+	dbox = ui_builder_get_widget(builder, "dbgpclog_window");
 	if(options3.transient)
 		gtk_window_set_transient_for(GTK_WINDOW(dbox), GTK_WINDOW(main_wnd));
 
-	data = glade_xml_get_widget(xml, "treeview1");
+	data = ui_builder_get_widget(builder, "treeview1");
+	g_object_unref(builder);
     store = clist_create(data);
 	clist_populate(store);
 
@@ -168,7 +162,7 @@ GtkWidget* dbgpclog_display_window(void)
 		gtk_window_iconify(GTK_WINDOW(dbgw.pclog));
 #endif
 
-	if(!GTK_WIDGET_VISIBLE(dbgw.pclog) && !options3.pclog.closed)
+	if(!gtk_widget_get_visible(dbgw.pclog) && !options3.pclog.closed)
 		gtk_widget_show(dbgw.pclog);
 
 	return dbgw.pclog;

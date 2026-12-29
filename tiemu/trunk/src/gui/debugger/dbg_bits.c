@@ -25,15 +25,15 @@
 #endif				/*  */
 
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 
 #include "intl.h"
 #include "paths.h"
 #include "ti68k_int.h"
 #include "support.h"
+#include "ui_builder.h"
 #include "dbg_bkpts.h"
 
-static GladeXML *xml;
+static GtkBuilder *builder;
 
 gint dbgbits_display_dbox(uint32_t *address, uint8_t *checks, uint8_t *states)
 {
@@ -43,18 +43,16 @@ gint dbgbits_display_dbox(uint32_t *address, uint8_t *checks, uint8_t *states)
 	gchar *str;
 	gint i;
 	
-	xml = glade_xml_new
-		(tilp_paths_build_glade("dbg_bits-2.glade"), "dbgbits_dbox",
-		 PACKAGE);
-	if (!xml)
+	builder = ui_builder_new("dbg_bits.ui", "dbgbits_dbox", NULL);
+	if (!builder)
 		g_error(_("%s: GUI loading failed!\n"), __FILE__);
-	glade_xml_signal_autoconnect(xml);
+	gtk_builder_connect_signals(builder, NULL);
 	
-	dbox = glade_xml_get_widget(xml, "dbgbits_dbox");
+	dbox = ui_builder_get_widget(builder, "dbgbits_dbox");
 	gtk_dialog_set_alternative_button_order(GTK_DIALOG(dbox), GTK_RESPONSE_OK,
 	                                        GTK_RESPONSE_CANCEL,-1);
 
-	data = glade_xml_get_widget(xml, "entry4");
+	data = ui_builder_get_widget(builder, "entry4");
 	str = g_strdup_printf("0x%06x", *address);
 	gtk_entry_set_text(GTK_ENTRY(data), str);
 	g_free(str);
@@ -62,7 +60,7 @@ gint dbgbits_display_dbox(uint32_t *address, uint8_t *checks, uint8_t *states)
 	for(i = 0; i < 8; i++)
 	{
 		str = g_strdup_printf("checkbutton1%i", i);
-		data = glade_xml_get_widget(xml, str);
+		data = ui_builder_get_widget(builder, str);
 		g_free(str);
 
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), *checks & (1 << i));
@@ -71,7 +69,7 @@ gint dbgbits_display_dbox(uint32_t *address, uint8_t *checks, uint8_t *states)
 	for(i = 0; i < 8; i++)
 	{
 		str = g_strdup_printf("checkbutton2%i", i);
-		data = glade_xml_get_widget(xml, str);
+		data = ui_builder_get_widget(builder, str);
 		g_free(str);
 
 		gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data), *states & (1 << i));
@@ -82,7 +80,7 @@ loop:
 	switch (result) 
 	{
 	case GTK_RESPONSE_OK:
-		data = glade_xml_get_widget(xml, "entry4");
+		data = ui_builder_get_widget(builder, "entry4");
 		str = (gchar *)gtk_entry_get_text(GTK_ENTRY(data));
 		result = sscanf(str, "%x", address);
 		if(result < 1)
@@ -91,7 +89,7 @@ loop:
 		for(*checks = i = 0; i < 8; i++)
 		{
 			str = g_strdup_printf("checkbutton1%i", i);
-			data = glade_xml_get_widget(xml, str);
+			data = ui_builder_get_widget(builder, str);
 			g_free(str);
 
 			*checks |= (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data)) << i);
@@ -100,15 +98,17 @@ loop:
 		for(*states = i = 0; i < 8; i++)
 		{
 			str = g_strdup_printf("checkbutton2%i", i);
-			data = glade_xml_get_widget(xml, str);
+			data = ui_builder_get_widget(builder, str);
 			g_free(str);
 
 			*states |= (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data)) << i);
 		}
 
+		g_object_unref(builder);
 		gtk_widget_destroy(dbox);
 		return 0;
 	default:
+		g_object_unref(builder);
 		gtk_widget_destroy(dbox);
 		return -1;
 	}	
