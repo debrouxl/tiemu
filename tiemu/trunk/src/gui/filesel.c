@@ -58,10 +58,6 @@
 #include <Carbon/Carbon.h>
 #endif
 
-#if WITH_KDE
-#include "kde.h"
-#endif
-
 #include "intl.h"
 #include "filesel.h"
 #include "refresh.h"
@@ -372,49 +368,11 @@ static const gchar* create_fsel_3(gchar *dirname, gchar *filename, gchar *ext, g
 	return NULL;
 }
 
-// KDE
-static const gchar* create_fsel_4(gchar *dirname, gchar *filename, gchar *ext, gboolean save)
-{
-#if WITH_KDE
-	gchar *p;
-	gchar *extspaces = g_strdup(ext);
-
-	p = extspaces;
-	while ((p = strchr(p, ';'))) *p = ' ';
-
-	if(save)
-	{
-		if (filename)
-			dirname = g_strconcat(dirname, "/", filename, NULL);
-		fname = sp_kde_get_write_filename(dirname, extspaces, _("Save file"));
-	}
-	else
-		fname = sp_kde_get_open_filename(dirname, extspaces, _("Open file"));
-
-	g_free(extspaces);
-	return fname;
-#endif
-
-	return NULL;
-}
-
 // Front-end
 const gchar *create_fsel(gchar *dirname, gchar *filename, gchar *ext, gboolean save)
 {
 #if !defined(__WIN32__) && !defined(HAVE_CARBON_CARBON_H)
 	if(options.fs_type == 2)
-	{
-#if WITH_KDE
-		const char *p = getenv("KDE_FULL_SESSION");
-		if (p && *p) // KDE is running
-			options.fs_type = 3;
-		else
-#endif
-			options.fs_type = 1;
-	}
-#endif
-#if !WITH_KDE
-	if(options.fs_type == 3)
 		options.fs_type = 1;
 #endif
 	//printf("%i: <%s> <%s> <%s> %i\n", options.fs_type, dirname, filename, ext, save);
@@ -424,7 +382,6 @@ const gchar *create_fsel(gchar *dirname, gchar *filename, gchar *ext, gboolean s
 	case 0:
 	case 1:	return create_fsel_2(dirname, filename, ext, save);
 	case 2: return create_fsel_3(dirname, filename, ext, save);
-	case 3: return create_fsel_4(dirname, filename, ext, save);
 	default: return NULL;
 	}
 
@@ -691,38 +648,11 @@ static gchar** create_fsels_3(gchar *dirname, gchar *filename, gchar *ext)
 	return NULL;
 }
 
-static gchar** create_fsels_4(gchar *dirname, gchar *filename, gchar *ext)
-{
-#if WITH_KDE
-	gchar *p;
-	gchar *extspaces = g_strdup(ext);
-	p = extspaces;
-	while ((p = strchr(p, ';'))) *p = ' ';
-	filenames = sp_kde_get_open_filenames(dirname, extspaces, _("Open file"));
-	g_free(extspaces);
-	return filenames;
-#endif
-
-	return NULL;
-}
-
 // Front-end
 gchar** create_fsels(gchar *dirname, gchar *filename, gchar *ext)
 {
 #if !defined(__WIN32__) && !defined(HAVE_CARBON_CARBON_H)
 	if(options.fs_type == 2)
-	{
-#if WITH_KDE
-		const char *p = getenv("KDE_FULL_SESSION");
-		if (p && *p) // KDE is running
-			options.fs_type = 3;
-		else
-#endif
-			options.fs_type = 1;
-	}
-#endif
-#if !WITH_KDE
-	if(options.fs_type == 3)
 		options.fs_type = 1;
 #endif
 	//printf("%i: <%s> <%s> <%s>\n", options.fs_type, dirname, filename, ext);
@@ -732,7 +662,6 @@ gchar** create_fsels(gchar *dirname, gchar *filename, gchar *ext)
 	case 0:
 	case 1:	return create_fsels_2(dirname, filename, ext);
 	case 2: return create_fsels_3(dirname, filename, ext);
-	case 3: return create_fsels_4(dirname, filename, ext);
 	default: return NULL;
 	}
 

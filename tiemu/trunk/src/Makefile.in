@@ -7,12 +7,8 @@ CXX       = @CXX@
 CFLAGS    = @CFLAGS@ @TICONV_CFLAGS@ @TICABLES_CFLAGS@ @TIFILES_CFLAGS@ @TICALCS_CFLAGS@ @GLIB_CFLAGS@ @GTK_CFLAGS@ @SDL_CFLAGS@ @INCINTL@
 LDFLAGS   = @LDFLAGS@ @TICONV_LIBS@ @TICABLES_LIBS@ @TIFILES_LIBS@ @TICALCS_LIBS@ @GLIB_LIBS@ @GTK_LIBS@ @LIBZ@ @SDL_LIBS@ $(extra_ldflags)
 CXXFLAGS  = @CXXFLAGS@ @TICABLES_CFLAGS@ @TIFILES_CFLAGS@ @TICALCS_CFLAGS@ @GLIB_CFLAGS@ @GTK_CFLAGS@
-MOC       = @MOC@
-DCOPIDL   = @DCOPIDL@
-DCOPIDL2CPP = @DCOPIDL2CPP@
 RC        = @RC@
 
-kde       = @kde@
 dbus      = @dbus@
 
 #DESTDIR   =
@@ -50,24 +46,6 @@ docdir          = @docdir@
 .SUFFIXES: .o .c .cpp .h .m .i .S .rc .res
 .NOTPARALLEL:
 
-ifeq ($(kde), yes)
-kdeincludes = @all_includes@
-kdelibraries = @LIB_KDECORE@ @LIB_KDEUI@ @LIB_KIO@ @LIB_QT@ @KDE_LDFLAGS@ @QT_LDFLAGS@ @X_LDFLAGS@
-kde_OBJ = kde/kde.o kde/kde-private.o   ipc/dcop/dcop.o ipc/dcop/dcop-private.o ipc/dcop/dcop_skel.o
-kdeprivsources = kde/kde-private.cpp ipc/dcop/dcop-private.cpp ipc/dcop/dcop.kidl ipc/dcop/dcop_skel.cpp
-kde/kde-private.cpp: kde/kde-private.h
-	$(MOC) kde/kde-private.h -o kde/kde-private.cpp
-ipc/dcop/dcop-private.cpp: ipc/dcop/dcop.h
-	$(MOC) ipc/dcop/dcop.h -o ipc/dcop/dcop-private.cpp
-ipc/dcop/dcop.kidl: ipc/dcop/dcop.h
-	$(DCOPIDL) ipc/dcop/dcop.h > ipc/dcop/dcop.kidl
-ipc/dcop/dcop_skel.cpp: ipc/dcop/dcop.kidl
-	$(DCOPIDL2CPP) --no-stub ipc/dcop/dcop.kidl
-FINALLINKCC = $(CXX)
-else
-FINALLINKCC = $(CC)
-endif
-
 DEFS=@DEFS@ \
 	-DSHARE_DIR=\"${prefix}/share/tiemu\" \
 	-DDOC_DIR=\"$(docdir)\" \
@@ -80,8 +58,7 @@ INCLUDES = \
 	-DPREFIX=\"${prefix}\" -I. \
 	-I./core -I./core/uae -I./core/ti_hw -I./core/ti_sw -I./core/dbg \
 	-I./sound -I./gui -I./gui/calc -I./gui/debugger \
-	-I./ipc/dcop -I./ipc/dbus -I./ipc/com \
-	-I./kde \
+	-I./ipc/dbus -I./ipc/com \
 	-I./misc
 
 ifeq ($(dbus), yes)
@@ -246,7 +223,7 @@ tiemu_OBJ = core/uae/newcpu.o \
 	$(sound_OBJ) \
 	$(misc_OBJ) \
 	$(gui_OBJ) $(gui_calc_OBJ) $(gui_debugger_OBJ) $(gui_logger_OBJ) \
-	$(kde_OBJ) $(dbus_OBJ) $(win32_OBJ) \
+	$(dbus_OBJ) $(win32_OBJ) \
 	$(libgdb_A)
 
 #rules:
@@ -276,12 +253,12 @@ endif
 endif
 ifneq (,$(findstring NO_GDB,$(CFLAGS)))
 ifneq (,$(findstring __IPAQ__,$(CFLAGS)))
-	$(FINALLINKCC) $(uae_OBJ) $(tiemu_OBJ) -o tiemu \
-	$(LDFLAGS) $(CFLAGS) $(kdelibraries) \
+	$(CC) $(uae_OBJ) $(tiemu_OBJ) -o tiemu \
+	$(LDFLAGS) $(CFLAGS) \
 	-Wl,--rpath,"$(prefix)/lib"
 else
-	../libtool --mode=link $(FINALLINKCC) $(uae_OBJ) $(tiemu_OBJ) $(RESFILE) \
-	-o tiemu$(EXEEXT) $(LDFLAGS) $(CFLAGS) $(kdelibraries)
+	../libtool --mode=link $(CC) $(uae_OBJ) $(tiemu_OBJ) $(RESFILE) \
+	-o tiemu$(EXEEXT) $(LDFLAGS) $(CFLAGS)
 endif
 else
 # Force static linking for TCL-related stuff on OS X.
@@ -290,14 +267,14 @@ ifneq (,$(findstring __MACOSX__,$(CFLAGS)))
 	mv -f gdb/gdb/libgdb.ldflags.tmp gdb/gdb/libgdb.ldflags
 endif
 ifneq (,$(findstring __IPAQ__,$(CFLAGS)))
-	$(FINALLINKCC) $(uae_OBJ) $(tiemu_OBJ) -o tiemu \
+	$(CC) $(uae_OBJ) $(tiemu_OBJ) -o tiemu \
     `sed <gdb/gdb/libgdb.ldflags 's,^\.\./,gdb/,;s, \.\./, gdb/,g;s, \./\.\./, gdb/,g'` \
-	$(LDFLAGS) $(CFLAGS) $(kdelibraries) \
+	$(LDFLAGS) $(CFLAGS) \
 	-Wl,--rpath,"$(prefix)/lib"
 else
-	../libtool --mode=link $(FINALLINKCC) $(uae_OBJ) $(tiemu_OBJ) $(RESFILE) \
+	../libtool --mode=link $(CC) $(uae_OBJ) $(tiemu_OBJ) $(RESFILE) \
     `sed <gdb/gdb/libgdb.ldflags 's,^\.\./,gdb/,;s, \.\./, gdb/,g;s, \./\.\./, gdb/,g'` \
-	-o tiemu$(EXEEXT) $(LDFLAGS) $(CFLAGS) $(kdelibraries)
+	-o tiemu$(EXEEXT) $(LDFLAGS) $(CFLAGS)
 endif
 endif
 
@@ -307,7 +284,7 @@ endif
 	#-c $(CFLAGS) $< -o $@
 
 .cpp.o:
-	$(CXX) $(INCLUDES) $(DEFS) -c $(CXXFLAGS) $(kdeincludes) $< -o $@
+	$(CXX) $(INCLUDES) $(DEFS) -c $(CXXFLAGS) $< -o $@
 	#../libtool --mode=compile $(CC) $(INCLUDES) $(DEFS) \
 	#-c $(CFLAGS) $< -o $@
 
@@ -319,7 +296,7 @@ clean:
 ifeq (,$(findstring NO_GDB,$(CFLAGS)))
 	@cd gdb && $(MAKE) -k clean || :
 endif
-	@rm -f $(tiemu_OBJ) tiemu tiemu.exe tiemu-rc.o $(kdeprivsources)
+	@rm -f $(tiemu_OBJ) tiemu tiemu.exe tiemu-rc.o
 
 distclean: clean
 	@cd core/uae && $(MAKE) distclean
@@ -330,9 +307,9 @@ endif
 
 distdir: clean
 ifneq (,$(findstring NO_GDB,$(CFLAGS)))
-	cp -rl core kde ipc gui misc sound ../@PACKAGE@-@VERSION@/src
+	cp -rl core ipc gui misc sound ../@PACKAGE@-@VERSION@/src
 else
-	cp -rl core kde ipc gui misc sound \
+	cp -rl core ipc gui misc sound \
 	gdb cleangdbsources.sh	../tiemu-@VERSION@/src
 endif
 	find ../tiemu-@VERSION@/src -name .svn -exec rm -rf "{}" \\; 2>/dev/null

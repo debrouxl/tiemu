@@ -7,7 +7,7 @@ NOTE: This is ONLY about debugging TiEmu itself, NOT about using the TiEmu
 I. Introduction
 
 When built with GDB support enabled, TiEmu is a mixed C and Tcl (with portions
-of C++ for KDE or OLE Automation support) program. Most of TiEmu is C code, this
+of C++ for OLE Automation support) program. Most of TiEmu is C code, this
 can be debugged using GDB or a GDB frontend of your choice. The C++ code can
 also be debugged this way. However, GDB doesn't support debugging interpreted
 languages such as Tcl. Luckily, there's a solution available: the TclPro

@@ -57,11 +57,8 @@ SRCDIR="$HOME/lpg"
 # * GNU bison, flex
 # * GNU groff, texinfo
 # * XDG utils
-# * Qt 3 development headers.
 #
 # Optional dependencies:
-# * KDE 3.x development files (kdelibs4-dev, kdelibs3-devel), if you want to compile TIEmu with support for the KDE file dialog.
-#   (this implies a slew of development files, among which the Qt development files, and is therefore disabled by default)
 # * DBus-Glib development files (libdbus-glib-1-dev, dbus-devel + dbus-glib-devel), if you want to compile TIEmu with D-Bus support.
 
 
@@ -119,8 +116,7 @@ handle_one_module tilp/libticables --enable-logging || exit 1
 echo "=== libticalcs ==="
 handle_one_module tilp/libticalcs || exit 1
 
-# Useful configure options include --disable-gdb, --with-dbus and --with-kde.
-# Use --with-kde if you want to use the native KDE file dialogs (it defaults to disabled because it requires a slew of development package dependencies).
+# Useful configure options include --disable-gdb and --with-dbus.
 echo "=== tiemu ==="
 handle_one_module tiemu/tiemu --with-dbus || exit 1
 

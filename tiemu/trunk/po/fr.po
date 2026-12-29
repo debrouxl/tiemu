@@ -860,11 +860,7 @@ msgstr "Framework version (cables=%s, files=%s, calcs=%s, conv=%s)"
 msgid "comm.c: GUI loading failed !\n"
 msgstr "comm.c : échec du chargement de l'interface graphique !\n"
 
-#: src/gui/filesel.c:389
-msgid "Save file"
-msgstr "Sauver un fichier"
-
-#: src/gui/filesel.c:392 src/gui/filesel.c:701 builder/quicksend.str:9
+#: builder/quicksend.str:9
 msgid "Open file"
 msgstr "Ouvrir un fichier"
 
@@ -952,17 +948,9 @@ msgstr ""
 msgid "Initializing GTK+..."
 msgstr "Initialisation de GTK+..."
 
-#: src/gui/main.c:191
-msgid "Initializing KDE..."
-msgstr "Initialisation de KDE..."
-
-#: src/gui/main.c:192 builder/device.str:15 builder/popup.str:78
+#: builder/device.str:15 builder/popup.str:78
 msgid "TiEmu"
 msgstr "TiEmu"
-
-#: src/gui/main.c:192
-msgid "TI calculator emulator"
-msgstr "Emulateur de calculatrice TI"
 
 #: src/gui/main.c:198
 msgid "Initializing D-Bus..."
@@ -2745,3 +2733,12 @@ msgstr "Notez aussi que l'image obtenue n'a pas de bloc de démarrage."
 
 #~ msgid "I0"
 #~ msgstr "I0"
+
+#~ msgid "Save file"
+#~ msgstr "Sauver un fichier"
+
+#~ msgid "Initializing KDE..."
+#~ msgstr "Initialisation de KDE..."
+
+#~ msgid "TI calculator emulator"
+#~ msgstr "Emulateur de calculatrice TI"

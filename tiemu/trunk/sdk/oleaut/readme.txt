@@ -18,5 +18,5 @@ In order to use TiEmu through OLE Automation:
 
 For your convenience, sample code (oletest.c) is provided under the GPL.
 
-IMPORTANT: This is for Win32 only. For *nix, please look at the DCOP interface,
-           as defined in the dcopsdk directory.
+IMPORTANT: This is for Win32 only. For *nix, please look at the D-Bus interface,
+           as defined in src/ipc/dbus/dbus_ipc.xml.

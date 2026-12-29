@@ -767,11 +767,7 @@ msgstr ""
 msgid "comm.c: GUI loading failed !\n"
 msgstr ""
 
-#: src/gui/filesel.c:389
-msgid "Save file"
-msgstr ""
-
-#: src/gui/filesel.c:392 src/gui/filesel.c:701 builder/quicksend.str:9
+#: builder/quicksend.str:9
 msgid "Open file"
 msgstr ""
 
@@ -849,16 +845,8 @@ msgstr ""
 msgid "Initializing GTK+..."
 msgstr ""
 
-#: src/gui/main.c:191
-msgid "Initializing KDE..."
-msgstr ""
-
-#: src/gui/main.c:192 builder/device.str:15 builder/popup.str:78
+#: builder/device.str:15 builder/popup.str:78
 msgid "TiEmu"
-msgstr ""
-
-#: src/gui/main.c:192
-msgid "TI calculator emulator"
 msgstr ""
 
 #: src/gui/main.c:198

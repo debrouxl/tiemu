@@ -1,4 +1,0 @@
-This directory contains mime types for KDE integration.
-You have to copy:
-- x-skinedit.desktop to 
-	$HOME/.kde/share/mimelnk/application or /usr/share/mimelnk/application
